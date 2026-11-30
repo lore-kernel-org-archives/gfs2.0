@@ -1,71 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795920437;
-	b=LN7ioR/YpNDskI6M25gcjv87OT1XQXKgPHaHDIScDND/pBa95lkqxbLpBynQfHwgPzSQ
-	 e3KWMlkW/3KoVcU8PhmE5e+Rx3ZC58AdTMhA73HvniNR8yy8BwSthcXstI/ExY69deGzH
-	 MOwNPaUTOEBeuub76xPo0U1RpI209GUuQ9bQC37AfsUfsN6Eiiwgp6yUomcOAhHkmWKRj
-	 SIoYye7jEXnxxeseiUw3nERHAsdPW2S4Bk0n1/b4/QLb76azI/mIzIdykGFMCMW12lv+l
-	 w6/c2Hpyh+Iln8u52l9T3KipIfh7olz7qY5DFcIQsXSguUsDekIGtub1LpdxaYflrCg==
+	t=1796060511;
+	b=VbJoz121JAdUKanGXvWTHIyFlayZmIgaLh8vgwn4oK70XsQVZrb/Owobq0pFxYpFY/bA
+	 fWUJ8T4foS2acZfpqqPRhTTC+Ccf7OJ2Xr0/bIM5SwOi1UC16ERZVSHW1ttQkisfa1kq9
+	 I6zhHU0TYNEOC/o0FyLYXH5VnFy/66IX85qDdTtBoujgcB7/7Os/7/kwVtjI0z9qKbMHm
+	 FB8I/BG9srdw88b2kBxk9whzVXZ8CMloA0oBvbA8CD8CbwT/n/CG9IrzsS04jSHiy0uzt
+	 d4fPaDTHbR8hLU2EM85cS+hH1I8jQB4pNoTKc3Ap/pTjfZmZmmyLIqyalApnWjqihaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795920437;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060511;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=gjxLeUKQii+de4rhGqRfnQnw95eCprseDubP2B9Y6bU=;
-	b=LKOiVoq9aNDBwtKdo5CWlmaMMe7SrhwJzUuMQMHEdPjmlu5znMBGIMASKwlAma6jUGv4
-	 c1JVDwQ1q80qjFB/aEZHF4YRM2u4GI0kzdxEdgBsdrHCKismvoGDaDD16tO/Uy2hmTIWx
-	 4FVV6lgqbBoXvCklxZuKoQTQ0nA62eHV7HWapSe+nyINkhhiapa4Q1JOCj9bhfoTK4ffp
-	 dEdWdNWFmX/nSI6cGXkLGy/NknDV9uW/WzlRPudDFcNCH1erTJ6gbbWGoy1+k6t9Rkigc
-	 H/sx+A+pnKnIQ//ENAkID+F7EbF1q+n0f1Hs3H0ft9G52VdG6ewNrKnZzIunG8LqvCw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=f6h62TE+23AsrhhG79hNJOuY0MhEwQSnuEDAUDvbTpw=;
+	b=i8gf6Kh8bacxScc8czkEB9Q81XrmKudY121BFXuPbwA91LPabCd/0fcJ1lgfvhgSABrg
+	 HQXA6Q9oy3tw7mMI7dRUyTA8rbuEay8s6yJkZheNbANd/7qgnkYV8oEmkGJlpDr467lr9
+	 5vtOz8oZE+PzLEY9D7PK9pzw41hAtTtVFX2DFLSl1zZgOOnJAQwJGKAmWxdq/AaAcaZuO
+	 D+9oUP7jtXDZjozVc3J4IdGkZ0It5Va1KUfjRifADwmKMAGA3Sr0kdN0cincHI7PhK/mZ
+	 OZidrAsCnk4DsA6YdCndNg6FpOsJHLAH5hCwABe3wfBe05LMUpPFqGK5UCdx9GWSY8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iMpAz7H0;
-	arc=none smtp.remote-ip=209.85.216.70
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CCF+qdBr;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2932606A31C
-	for <gfs2@lists.linux.dev>; Sun, 29 Nov 2026 02:47:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2932606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6D5E606A327
+	for <gfs2@lists.linux.dev>; Mon, 30 Nov 2026 17:41:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6D5E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iMpAz7H0
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b505a2bb1cso2807238a91.2
-        for <gfs2@lists.linux.dev>; Sat, 28 Nov 2026 18:47:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CCF+qdBr
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8b5e5e64494so5669081b3a.1
+        for <gfs2@lists.linux.dev>; Mon, 30 Nov 2026 09:41:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1795920436; x=1796525236; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gjxLeUKQii+de4rhGqRfnQnw95eCprseDubP2B9Y6bU=;
-        b=iMpAz7H0Re58RmGp3o+R8dGszlzzmqU+GlDfjpTvXoZERWKB/pSoVFuvajpMZgAzXi
-         b6jpHVsBDJQwpyN64IHcaQ1W3iCxQws8rXRanh4QWPil7t70jKzIqqPqglHXIR4rv0Z5
-         YhhnaNjW9gD8o9pYx3Nk0yyepqoXKbmC3yApd8GCArrv2vUqYEwhxPj0Hm1iZ1+vpN4k
-         2GLlEagrDX1nx+GQdjzMnxkcetcjhh2XQThIQtsl5uI/Rt4zgYKOVnfcf+WuL8v84j8s
-         yWc1QZBfelnZ4box9HyS0G5zf5iIgZZZyoyBApP8jjCSosywg8xRxWN2IszxPFywJFPr
-         a0gA==
+        d=gmail.com; s=20260707; t=1796060509; x=1796665309; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=f6h62TE+23AsrhhG79hNJOuY0MhEwQSnuEDAUDvbTpw=;
+        b=CCF+qdBrnTqx1/M8JYl6J2A3Qbz5NOm5ty69GCpfOB7w7OKH5va7f1NL48xJmJl91V
+         Spd0gd7paEM4EbDr1zObWPeXELbbiQbtlmVevYGrjikH73GD6z/9G4gL/vdq4L58gDnk
+         Rft9sjFQMyWE4LmJn50llLMjckdEt+Qnfb0AASzgoJb34D+wzJtcEp7iul3uUvl5FvVW
+         9Owyt0FBhqK0xBNOBXXxzoSwYIzQNnoYipoTeCIwtxHvu6jo/yByVW2pWP550DYixXT/
+         BQAPyvp0YKe9tjEee2Zn733rywlGe/FulhHN4OBwVee92ARmHwOGQipfmv0QM0AiozFe
+         6GRw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795920436; x=1796525236;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gjxLeUKQii+de4rhGqRfnQnw95eCprseDubP2B9Y6bU=;
-        b=O7uXrYKd8YF0TgzaiC7DzLLkpPtmmyd7IPKk1l2DnqSKiylG1vl9zf4ov7Dk4mL+DZ
-         QPaHsa2Pe1QvDnNl62vu/3LbQiCseBWKq5ZJdH9kM67rwjVVsTCPZFjbaF7q/k62mdcG
-         GvIiZNOIAtHPZOqaQtEtYQ/r+T/U6pzW8HxWfMRHuxfSO/+/A3Eh/uTBRtSSiz9SBAUJ
-         Ll2nucw9XuBuE0nWwBxM3HR1Ltlf5x0bnOqLHrruICeZ52diMqstSJ36fCG6a7rEGVaQ
-         sPohwMGvXNvUpuSWAcJGpIHwavE1H78NCPzGNRfQD73WDCIeu31vnfN0zaFJg3y6jilQ
-         crjw==
-X-Gm-Message-State: APuU4Z9WLTKgAMW2/azOz5zy31VoCq+TgRKWDarA0YMEB2zoCKvKsZEJ
-	XbEAOyJD74ZLQWpVq3SAqIvekKM8XCY0yPHJnoP8G56HNG1WtQ0LedFqTbuuBMEQdm5uxiR1LRM
-	Spql69lWW1N/HaPFILXTyR7+s4ClXQQ==
-X-Received: from pjbml3.prod.google.com ([2002:a17:90b:3603:b0:3b4:e149:2f8])
- (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:53ce:b0:3b4:6097:8e86 with SMTP id 98e67ed59e1d1-3b46097927emr23146465a91.44.1795920436117;
- Sat, 28 Nov 2026 18:47:16 -0800 (PST)
-Date: Sun, 29 Nov 2026 02:47:15 +0000
+        d=1e100.net; s=20260707; t=1796060509; x=1796665309;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=f6h62TE+23AsrhhG79hNJOuY0MhEwQSnuEDAUDvbTpw=;
+        b=Gm6rtYLh8j6quJFu8Kxbga9YKjCDbX9hxUCOHVfVK7Q1iqLxYtRyHFyN5KZ58s9ujk
+         vOPvT4YVDg6SVHOjtnyjISU+fqwDHCTmZOU8L7VO5LYiYboW8nFfgUjehsE9LUTT0Qqj
+         9YLXlxaQcuw5boL2rbvkWu7mIh9LJF2ufARCOfjoPenGPe5lXP6aTOyIAifQwXf4sdrT
+         2GOArI/2+mdR4hDUaAUZ0ohBHMfZEawkb4iZngTDiFe8dgc+VP+H94k9gr9WBDc0z2vM
+         JfJNXqfTGMnQcGwDVEXf9gbQPqQsWKJda3oP13+vcTsIbD7zdGdQe5j7s/fUP+EmscWn
+         Cpxw==
+X-Gm-Message-State: APuU4Z8lfeW7SIx+EnCxvrEHPjwgLrhfHLtgUTWXSR3CPSFOZMctCNo/
+	TSrvmI4jc4RENBq/9zi23IY9q+ZSa8BBn4Aey+AgFWBl8dpp/auxQsY2
+X-Gm-Gg: AZFdTZdlgwqLNmww4qX9dwpqupw0C0SNsNUftnp2kkmbi37jQO5knUJVLPXU4OdOSF/
+	7ccTRXO0/GNZaKAEvVRUnyGlOKnKNem6WzZOocGZx5L3nAuYG2nFTpS1lco9tbRqKu6oT58OqI3
+	EaQjOLsVyvqc0aRBMdxvbxGIS56HT2FazMpgiHXgDEwsZ/+X7i8yuw18G+YVRXhgFkQZ+tpGgml
+	gtxj1K3bTWBRNq1rk0/Msxmu+mghbP1oSVAYCkFFSM6Hgnw4piXmwVL4KMDmSaSLyW82YJDKsJF
+	VCmLYeCv48rVMfQpsrVQJi3VS5Ryf1Qa3QM5PyfHTUKhHGJkHZWK2tgzzVBEc1VxXDoT/P7yOW0
+	7jmpvESOyxfulBDNkys97Zz9E+XRRcThoUrQ47jAx9dmGjKeMFZ9YiTTKHEeAO176GP8I8A4STf
+	sskBkJtiVMgfWYeyscN0wDeCKVyjn4vnsWWqKYHeNhtfBnfQye0foMXFmV3948rCtiXOr7iJfdo
+	a82g7RDGLGzOAy8Toy1JJ18cUo2ju+m76E1D+Kw0yW4K4Fecpcfv9978Gemmi9ZMlCI28EGIuDI
+	QCdmFbI4XA/eJDHdn08nrbG9xTcLbwsg0RWHQ479MOT0
+X-Received: by 2002:a05:6a20:c70e:b0:3f1:456d:c018 with SMTP id adf61e73a8af0-4014b56458dmr35112680637.17.1796060508829;
+        Mon, 30 Nov 2026 09:41:48 -0800 (PST)
+Received: from localhost.localdomain ([61.255.248.240])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d03adafsm18846484a12.23.2026.11.30.09.41.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 09:41:48 -0800 (PST)
+From: Song jeonghak <thdwjdgkr123@gmail.com>
+To: Andreas Gruenbacher <agruenba@redhat.com>
+Cc: gfs2@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Song jeonghak <thdwjdgkr123@gmail.com>,
+	syzbot+70f4e455dee59ab40c80@syzkaller.appspotmail.com,
+	Zheng Zheng <fengaojigui88@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] gfs2: stop the slow statfs walk after one pass over the rgrps
+Date: Tue,  1 Dec 2026 02:39:35 +0900
+Message-ID: <20261130173935.226991-1-thdwjdgkr123@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -74,92 +95,101 @@ List-Subscribe: <mailto:gfs2+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261129024715.280149-1-zhenwenliang@google.com>
-Subject: [PATCH] gfs2: Fix a lost wakeup in gfs2_clear_glop_pending()
-From: Zhenwen Liang <zhenwenliang@google.com>
-To: Andreas Gruenbacher <agruenba@redhat.com>
-Cc: gfs2@lists.linux.dev, NeilBrown <neil@brown.name>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-gfs2_clear_glop_pending() clears GIF_GLOP_PENDING with
-clear_bit_unlock() and then calls wake_up_bit(), which checks for
-waiters with a lockless waitqueue_active(). clear_bit_unlock() is a
-release operation: it orders earlier accesses before the clear, but it
-does not order the clear before the later load of the wait queue head.
-The comment on wake_up_bit() requires a full barrier after the bit is
-cleared and before wake_up_bit() is called.
+gfs2_statfs_slow() stops queueing glock requests once
+gfs2_rgrpd_get_next() returns NULL. Since the resource groups were
+moved into an rbtree, gfs2_rgrpd_get_next() wraps around to the first
+resource group instead, so with two or more of them the walk can
+request the first resource group's glock again while still holding it:
 
-The waiter is gfs2_evict_inode(). After glock_clear_object(), it calls
-wait_on_bit_io(&ip->i_flags, GIF_GLOP_PENDING, TASK_UNINTERRUPTIBLE),
-which adds the task to the wait queue, sets the task state (a full
-barrier) and then tests the bit again. The waker can therefore see an
-empty wait queue while the waiter still sees the bit set. The wakeup is
-then lost, and inode eviction sleeps uninterruptibly with no timeout.
-This can happen when gfs2_evict_inode() waits for GIF_GLOP_PENDING while
-a glock operation on the inode finishes and calls
-gfs2_clear_glop_pending().
+  gfs2: fsid=vda.0: original: statfs_by_dentry+0x8a/0xe0
+  gfs2: fsid=vda.0: new: statfs_by_dentry+0x8a/0xe0
+  kernel BUG at fs/gfs2/glock.c:1490!
 
-We analysed the path in which inode_go_sync() runs for an inode that is
-not a regular file and whose glock is clean, so that it goes directly to
-gfs2_clear_glop_pending(). The other paths (a dirty glock, and
-inode_go_inval()) end in the same function, but we did not model them.
+This path is used when mounting with statfs_quantum=0 or after setting
+tune/statfs_slow in sysfs.
 
-syzbot has reported a hang at the same wait ("INFO: task
-kworker/NUM:0H:NUM blocked in I/O wait for more than NUM seconds.",
-extid cbe76ae6ba264c7a9bb4). That hang has a different cause: the waker,
-inode_go_inval(), is itself blocked in lock_buffer(), so the bit has not
-been cleared yet. This patch does not address it.
+Remember the first resource group and stop when the walk returns to it,
+as set_rgrp_preferences() already does.
 
-Use clear_and_wake_up_bit(), which is clear_bit_unlock(), then
-smp_mb__after_atomic(), then wake_up_bit(): the existing code plus the
-missing barrier. The gfs2 glock code already uses this ordering for
-GLF_LOCK and GLF_DEMOTE (commit 4928c36536d2 ("gfs2: Do not cancel
-internal demote requests") and commit a098f26d3b80 ("gfs2: Get rid of
-sd_async_glock_wait")).
+Tested in QEMU with lock_nolock filesystems: before the change, one
+statfs() after mounting with statfs_quantum=0 hit the BUG with 2, 9 and
+63 resource groups and did not return with 64, 65 and 96; after it,
+statfs() returns the same values as with the default mount.
 
-The same conversion was proposed by NeilBrown in 2024 as part of a
-tree-wide RFC that replaced such open-coded sequences with
-clear_and_wake_up_bit(); that patch was dropped from later versions of
-the series and was not merged.
+Claude (Anthropic) was used to help with code analysis, testing and
+review. The fix was written by the submitter.
 
-The outcome is allowed by the Linux kernel memory model for a litmus
-test derived from the code, and by the AArch64 and PPC models for a
-litmus test of the same pattern. With smp_mb__after_atomic() added
-between the clear and the wait queue load, herd7 forbids it in the
-pattern tests (AArch64 and PPC models).
-
-The problem was independently rediscovered, and this patch prepared,
-with the help of a formal analysis tool we are developing that uses AI
-assistance; I have reviewed the analysis and the patch.
-
-Compile-tested with clang on arm64 and x86-64 with W=1, and checked that
-the barrier is emitted between the clear and wake_up_bit() in arm64
-object code; not runtime-tested.
-
-Fixes: 4fd1a5795214 ("gfs2: Get rid of flush_delayed_work in gfs2_evict_inode")
-Link: https://lore.kernel.org/all/20240819053605.11706-10-neilb@suse.de/
-Cc: NeilBrown <neil@brown.name>
-Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+Fixes: 7c9ca621137c ("GFS2: Use rbtree for resource groups and clean up bitmap buffer ref count scheme")
+Reported-by: syzbot+70f4e455dee59ab40c80@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=70f4e455dee59ab40c80
+Reported-by: Zheng Zheng <fengaojigui88@gmail.com>
+Closes: https://lore.kernel.org/all/CAO-4RZ2nS7ToE6rJxbTJM7CXHVY84YL4zqysFZA7=UzYg3SB0g@mail.gmail.com/
+Cc: stable@vger.kernel.org
+Signed-off-by: Song jeonghak <thdwjdgkr123@gmail.com>
 ---
- fs/gfs2/glops.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Testing details: next-20261126 with lockdep in QEMU, lock_nolock
+filesystems made with mkfs.gfs2 3.5.1 (-r 32), statfs() after mount.
 
-diff --git a/fs/gfs2/glops.c b/fs/gfs2/glops.c
-index 2597e1cf2315..d2f680eb1c2d 100644
---- a/fs/gfs2/glops.c
-+++ b/fs/gfs2/glops.c
-@@ -273,8 +273,7 @@ static void gfs2_clear_glop_pending(struct gfs2_inode *ip)
- 	if (!ip)
- 		return;
+                                        before         after
+  2 rgrps, statfs_quantum=0             BUG (3 of 3)   ok (3 of 3)
+  9 rgrps, statfs_quantum=0             BUG (3 of 3)   ok (3 of 3)
+  9 rgrps, tune/statfs_slow=1           BUG (3 of 3)   ok (3 of 3)
+  9 rgrps, remount,statfs_quantum=0     BUG            ok
+  63 rgrps, statfs_quantum=0            BUG            ok
+  64, 65 and 96 rgrps, statfs_quantum=0 no return      ok
+                                        in ~78 s
+  1 rgrp (rindex edited by hand)        ok             ok
+  default mount                         ok             ok
+
+The BUG stops at 63 resource groups: with 64 or more, the first pass
+fills all 64 holder slots, and the first holder is released just
+before the walk requests it again, so statfs() keeps going instead.
+
+After the change, the values from the slow path match those from the
+default mount, also after creating and deleting files and writing
+40 MiB. No lockdep or other warnings were seen. Not tested with
+lock_dlm.
+
+Zheng, your report mentions that the reproducer depends on earlier
+state; on next-20261126 a mount with statfs_quantum=0 (or writing 1 to
+tune/statfs_slow) followed by one statfs() was enough.
+
+ fs/gfs2/super.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/fs/gfs2/super.c b/fs/gfs2/super.c
+index 77a1f0a28e04..f1f687c43a99 100644
+--- a/fs/gfs2/super.c
++++ b/fs/gfs2/super.c
+@@ -884,6 +884,7 @@ static int gfs2_statfs_slow(struct gfs2_sbd *sdp, struct gfs2_statfs_change_host
+ {
+ 	struct gfs2_rgrpd *rgd_next;
+ 	struct gfs2_holder *gha, *gh;
++	struct gfs2_rgrpd *rgd_first;
+ 	unsigned int slots = 64;
+ 	unsigned int x;
+ 	int done;
+@@ -897,6 +898,7 @@ static int gfs2_statfs_slow(struct gfs2_sbd *sdp, struct gfs2_statfs_change_host
+ 		gfs2_holder_mark_uninitialized(gha + x);
  
--	clear_bit_unlock(GIF_GLOP_PENDING, &ip->i_flags);
--	wake_up_bit(&ip->i_flags, GIF_GLOP_PENDING);
-+	clear_and_wake_up_bit(GIF_GLOP_PENDING, &ip->i_flags);
- }
+ 	rgd_next = gfs2_rgrpd_get_first(sdp);
++	rgd_first = rgd_next;
  
- /**
+ 	for (;;) {
+ 		done = 1;
+@@ -928,6 +930,9 @@ static int gfs2_statfs_slow(struct gfs2_sbd *sdp, struct gfs2_statfs_change_host
+ 							   GL_ASYNC,
+ 							   gh);
+ 				rgd_next = gfs2_rgrpd_get_next(rgd_next);
++				/* gfs2_rgrpd_get_next() wraps around */
++				if (rgd_next == rgd_first)
++					rgd_next = NULL;
+ 				done = 0;
+ 			}
+ 
 -- 
-2.56.1.839.g22a8290db9-goog
+2.43.0
 
