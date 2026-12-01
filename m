@@ -1,95 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133257;
-	b=gv0erBdEzQgMnlFgnPgAXtT34IdWJ5yvqlZDNquDr7oN5UMna9zi0DeyNHcWkUdGxU+6
-	 BS0b5WHoxDql/yX+1roO4ewH6rwEADUXOxnirp2/xFRFwXsEB1NKhEJnmxEHoAf8r/7ev
-	 c/UpmB2eEnescoNKT3TxjaJKTnl9YXXcJnYoj07ttU65Iv0MxzE3ZRLmwqQg6C+9OwADT
-	 l6LWmIOv5dyUWsf3IHwmC/JAFkjG08BdUjqUWl8UQMip5b82Zlp8/OdMHBssweCxBxQ+o
-	 FWgVNT2LVU+NVgx6wQEj7aGHIDqh1O7WCyktrNWDEJiuYX5lFIacBICr+Urm/tKKyZA==
+	t=1796134911;
+	b=tCaRvXeNhknEorthLU3MWjAThvPytLk8kHK4gABbbPsvS2dYGyFcHYZH8+4V7zv3H4m+
+	 vfW80TlpE68W8AMu2V2k3oUj01mnmQ7XuM31EBt2hcjw24gAPB+o8lR9Dfvvy4jFmr9yC
+	 8tqoBS1uNeh7Vi7pinRo5ZYMf6WEFVo912McKr3+6T5OxIl1grM1HeDVciGg/i3ZO2mbw
+	 Ggye7PipUwCSRW9A6KRcLQ+1XU6F5uIjzu9yxb5zwLTXb2Y4+GQfW620ZQrepHb7bIA+C
+	 fQ4HG68QPVzwVLP77BgM4UGqIshBCgDaOT2dPCizlh1BXk4BQC5rRV8lJNlOg023Llg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133257;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=4WvA8mf1z/D+jPBbEyANTQ7dOf+rAHqE2CYU0smuugY=;
-	b=1wQl2+Qo/Vuh4ZOJyIu9xGfM5/o2jXiW/1R2fXyMuQfG16Zu6+G0gIVqKwx+oH5G0ti4
-	 1ETmw4YbS/YrMrQqK+ouzvpi2QOJtxdAYtujD3NRrVX9ylg99cc7DRmdO9qYEhBJQ2lo0
-	 EHm2i3zHeZaapBLE5LS547/u7jB4FDaJdOFYJtyzjwUO+uu2Oep0zq8VsjJvZ0+T774LA
-	 PwMuQWN1RXGDT43e5t3lbgp9gPezAVSxch2Nf+jJW7Rk8y8BlC+r2haLIYRMmvktuF7Gj
-	 xF3TlygdUXqSoaTnFahL8p+vhD054UrTU2OJ8d+PeJXKnnWuhdW5mVywsqluhnU7RAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134911;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=BKUcJS4A0xtghTRD9ykNqZSov/JmywiZBKImLMyGR20=;
+	b=yD9GSBRp7hHrUB7xBAiniezzhlfqr3SHL6yNCpioI2nBpIG7DtSm61wkYv7GxfdHL6fc
+	 ZQpA4N3SU1rxKE1Xglb5Y2t+0svsSMh+u6cfFU55PhhfRzSGJUlWA8H8GYCe6agE4Kf1I
+	 j8wy/6DwAv13LXXkZ8ZEWo0/Vo9MNHG195GJIDSXmqD06HmfNwWmEvqz+sJChW+QWsbdU
+	 mTCDAngnxgwLcRqWpZt4Hgd+99d6fY4eJTK6RNTAcFI4/k0AuuFgVsU7VXV9YQwTw7vqq
+	 TK1IzP/f9J3VWqhX99UDbr5x494R4OWm4e9kO5nOPo4XlJILr3Vd0Lk+ce3FsuuBTzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qgc7QJ3Q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=cZeKa597;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=La5OGaJm;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=cZeKa597;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=La5OGaJm;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79E29606A320;
-	Tue,  1 Dec 2026 13:54:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66003606A322;
+	Tue,  1 Dec 2026 14:21:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66003606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qgc7QJ3Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA04C1F0089B;
-	Tue,  1 Dec 2026 13:54:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796133257;
-	bh=4WvA8mf1z/D+jPBbEyANTQ7dOf+rAHqE2CYU0smuugY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Qgc7QJ3Q3njY5YKUu1XCuVrv/EENTkIfOFxZL34o2ICg18oUdpSxQznq7uL3kz2wM
-	 ISJA6+oNyqumag8qbt0wlCa45NcSGFEmmVbJufzcsgPVLdiXZzOon/Ha98HFhMlriG
-	 tFw3N5V/71rxDUYdbED2L0WfFl/kwZrxiHx/aGap+1hYgubahJj9/zdendxEY1wmuc
-	 WiyXiOSJy/iT0bX81apxK5QLUw7wvu+SCtJBMNlVnhApRtet9KnjwNDcnurUPljo7l
-	 ce7OOjhW9ZVyVzLSKZywwjS8jLfNaJOeXK3+kgi1321jP27gMzvPiwYJZLBjkRKDZy
-	 6nPQn/iCm9tow==
-Message-ID: <sashiko-outbox-243428@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] fs: return ERR_PTR() from iget_locked() and friends
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Konstantin Adzer" <info@massivetech.ru>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Christian
- Brauner" <brauner@kernel.org>
-Cc: "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, "Dan Williams" <djbw@kernel.org>, "Vishal
- Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
- Schofield" <alison.schofield@intel.com>, "Eric Van Hensbergen" <ericvh@kernel.org>, "Latchesar
- Ionkov" <lucho@ionkov.net>, "Dominique Martinet" <asmadeus@codewreck.org>, "Christian
- Schoenebeck" <linux_oss@crudebyte.com>, "David Sterba" <dsterba@suse.com>, "David
- Howells" <dhowells@redhat.com>, "Marc Dionne" <marc.dionne@auristor.com>, "Luis
- de Bethencourt" <luisbg@kernel.org>, "Salah Triki" <salah.triki@gmail.com>, "Chris
- Mason" <mason@kernel.org>, "Ilya Dryomov" <idryomov@gmail.com>, "Alex
- Markuze" <amarkuze@redhat.com>, "Xiubo Li" <xiubo.li@clyso.com>, "Viacheslav
- Dubeyko" <slava@dubeyko.com>, "Jan Harkes" <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, "Nicolas
- Pitre" <nico@fluxnic.net>, "Tyler Hicks" <code@tyhicks.com>, "Gao Xiang" <xiang@kernel.org>, "Chao
- Yu" <chao@kernel.org>, "Yue Hu" <zbestahu@gmail.com>, "Jingbo Xu" <jefflexu@163.com>, "Sandeep
- Dhavale" <dhavale@google.com>, "Hongbo Li" <hongbohbli@tencent.com>, "Chunhai
- Guo" <guochunhai@vivo.com>, "Jan Kara" <jack@suse.cz>, =?utf-8?b?VGhl?=
- =?utf-8?b?b2RvcmUgVHMnbw==?= <tytso@mit.edu>, "Andreas Dilger" <adilger.kernel@dilger.ca>, "Baokun
- Li" <libaokun@linux.alibaba.com>, "Ojaswin Mujoo" <ojaswin@linux.ibm.com>,
- =?utf-8?b?Uml0ZXNoIEhhcmphbmkgKElCTSk=?= <ritesh.list@gmail.com>, "Zhang Yi" <yi.zhang@huawei.com>, "Jaegeuk
- Kim" <jaegeuk@kernel.org>, "Miklos Szeredi" <miklos@szeredi.hu>, "Andreas
- Gruenbacher" <agruenba@redhat.com>, "John Paul Adrian Glaubitz" <glaubitz@physik.fu-berlin.de>, "Yangtao
- Li" <frank.li@vivo.com>, "Richard Weinberger" <richard@nod.at>, "Anton
- Ivanov" <anton.ivanov@cambridgegreys.com>, "Johannes Berg" <johannes@sipsolutions.net>, "Mikulas
- Patocka" <mikulas@artax.karlin.mff.cuni.cz>, "David Woodhouse" <dwmw2@infradead.org>, "Dave
- Kleikamp" <shaggy@kernel.org>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Tejun
- Heo" <tj@kernel.org>, "Trond Myklebust" <trondmy@kernel.org>, "Anna
- Schumaker" <anna@kernel.org>, "Ryusuke Konishi" <konishi.ryusuke@gmail.com>, "Namjae
- Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee" <hyc.lee@gmail.com>, "Konstantin
- Komarov" <almaz.alexandrovich@paragon-software.com>, "Mark Fasheh" <mark@fasheh.com>, "Joel
- Becker" <jlbec@evilplan.org>, "Joseph Qi" <joseph.qi@linux.alibaba.com>, "Heming
- Zhao" <heming.zhao@suse.com>, "Mike Marshall" <hubcap@omnibond.com>, "Martin
- Brandenburg" <martin@omnibond.com>, "Amir Goldstein" <amir73il@gmail.com>, "Anders
- Larsen" <al@alarsen.net>, "Paulo Alcantara" <pc@manguebit.org>, "Ronnie
- Sahlberg" <ronniesahlberg@gmail.com>, "Shyam Prasad N" <sprasad@microsoft.com>, "Tom
- Talpey" <tom@talpey.com>, "Bharath SM" <bharathsm@microsoft.com>, "Phillip
- Lougher" <phillip@squashfs.org.uk>, "Zhihao Cheng" <chengzhihao1@huawei.com>, "Jori
- Koolstra" <jkoolstra@xs4all.nl>, "Damien Le Moal" <dlemoal@kernel.org>, "Naohiro
- Aota" <naohiro.aota@wdc.com>, "Johannes Thumshirn" <jth@kernel.org>, "Johannes
- Weiner" <hannes@cmpxchg.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, v9fs@lists.linux.dev, codalist@coda.cs.cmu.edu, linux-ext4@vger.kernel.org, gfs2@lists.linux.dev, linux-mtd@lists.infradead.org, devel@lists.orangefs.org, samba-technical@lists.samba.org, dsterba@suse.cz, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>
-In-Reply-To: <367d7105e3efbc364ff4feb2facd723ad5ab0cc3.1796132090.git.info@massivetech.ru>
-References: <cover.1796132090.git.info@massivetech.ru>
- <367d7105e3efbc364ff4feb2facd723ad5ab0cc3.1796132090.git.info@massivetech.ru>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 13:54:13 +0000
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=cZeKa597;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=La5OGaJm;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=cZeKa597;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=La5OGaJm
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 854042228D;
+	Tue,  1 Dec 2026 14:21:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796134909; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BKUcJS4A0xtghTRD9ykNqZSov/JmywiZBKImLMyGR20=;
+	b=cZeKa597oJT8SBK4Q9FVzOiksVul23pYkOP/2zH2H7Jd2TrXMF5gxYRGr0uOxZLDyLsJVY
+	O/hK3wVwKgQFdGNp875EDyZa74hxQd4oHMDYTbOly/FVdcZDEdi7girVYGcQK4SX+741gn
+	VfbjEy1TwCyMcn6n2IvitxFklS+pdjc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796134909;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BKUcJS4A0xtghTRD9ykNqZSov/JmywiZBKImLMyGR20=;
+	b=La5OGaJm32vN60GrtwgIHPXHbB8g5DOxvHXx83rtmi5+yz9rKK5OQvTHzVkLASJQdvm7aY
+	TejYR1tCRuymKsCw==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796134909; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BKUcJS4A0xtghTRD9ykNqZSov/JmywiZBKImLMyGR20=;
+	b=cZeKa597oJT8SBK4Q9FVzOiksVul23pYkOP/2zH2H7Jd2TrXMF5gxYRGr0uOxZLDyLsJVY
+	O/hK3wVwKgQFdGNp875EDyZa74hxQd4oHMDYTbOly/FVdcZDEdi7girVYGcQK4SX+741gn
+	VfbjEy1TwCyMcn6n2IvitxFklS+pdjc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796134909;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BKUcJS4A0xtghTRD9ykNqZSov/JmywiZBKImLMyGR20=;
+	b=La5OGaJm32vN60GrtwgIHPXHbB8g5DOxvHXx83rtmi5+yz9rKK5OQvTHzVkLASJQdvm7aY
+	TejYR1tCRuymKsCw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 5A516134E9;
+	Tue,  1 Dec 2026 14:21:49 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id yB/iDf3XDmtRRwAAD6G6ig
+	(envelope-from <jack@suse.cz>); Tue, 01 Dec 2026 14:21:49 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id D212351533; Tue, 01 Dec 2026 15:21:44 +0100 (CET)
+Date: Tue, 1 Dec 2026 15:21:44 +0100
+From: Jan Kara <jack@suse.cz>
+To: Christian Brauner <brauner@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, 
+	Andreas Gruenbacher <agruenba@redhat.com>, gfs2@lists.linux.dev, Mike Marshall <hubcap@omnibond.com>, 
+	Martin Brandenburg <martin@omnibond.com>, devel@lists.orangefs.org, Dave Kleikamp <shaggy@kernel.org>, 
+	jfs-discussion@lists.sourceforge.net, Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org, 
+	David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
+	linux-afs@lists.infradead.org, Miklos Szeredi <miklos@szeredi.hu>, fuse-devel@lists.linux.dev, 
+	linux-block@vger.kernel.org, Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
+	linux-nfs@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>, 
+	Jaegeuk Kim <jaegeuk@kernel.org>, linux-fscrypt@vger.kernel.org, Jan Kara <jack@suse.cz>
+Subject: Re: [PATCH v3 0/13] fs: Various I_DIRTY_* state handling fixes
+Message-ID: <dm257r2kyljya5gvan334iievzvfdh5pk7zjjr7r6lv5yqh7ip@tt6ti5afh7tp>
+References: <20261123085601.21199-1-jack@suse.cz>
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -98,113 +115,69 @@ List-Subscribe: <mailto:gfs2+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261123085601.21199-1-jack@suse.cz>
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-12.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	ARC_NA(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[24];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_DN_SOME(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email]
+X-Spam-Score: -12.80
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 2 related pre-existing issues it does not
-introduce:
-- [High] isofs: missing error code in out_toomany path of
-  isofs_read_level3_size() [1]
-- [High] ufs: division-by-zero in ufs_iget() [2]
---
+Hi Christian!
 
-commit adb88fb457bfb90375b2b0cdbe62297aa9ce6146
-Author: Konstantin Adzer <info@massivetech.ru>
+Can you please pick up this series? Only drop patch 13/13 because that does
+more harm than good but otherwise this looks ready to go... Thanks!
 
-fs: return ERR_PTR() from iget_locked() and friends
+								Honza
 
-This commit changes iget_locked(), iget5_locked(), iget5_locked_rcu(),
-and inode_insert5() to return an ERR_PTR() instead of NULL on failure,
-and updates their callers across the tree to check IS_ERR().
-
-[ ... ]
-
-> diff --git a/fs/isofs/inode.c b/fs/isofs/inode.c
-> index 4824e42995ccf..47212eed8269f 100644
-> --- a/fs/isofs/inode.c
-> +++ b/fs/isofs/inode.c
-> @@ -1504,8 +1504,8 @@ struct inode *__isofs_iget(struct super_block *sb,
->  	inode =3D iget5_locked(sb, hashval, &isofs_iget5_test,
->  				&isofs_iget5_set, &data);
-> =20
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
-> =20
->  	if (inode_state_read_once(inode) & I_NEW) {
->  		ret =3D isofs_read_inode(inode, relocated);
-
-[Severity: High]
-This problem wasn't introduced by this patch, but can
-isofs_read_level3_size() return 0 on the out_toomany error path when
-called from isofs_read_inode() [1]?
-
-fs/isofs/inode.c:isofs_read_level3_size() {
-	...
-		i++;
-		if (i > 100)
-			goto out_toomany;
-	} while (more_entries);
-out:
-	kfree(tmpde);
-	brelse(bh);
-	return 0;
-	...
-out_toomany:
-	printk(KERN_INFO "%s: More than 100 file sections ?!?, aborting...\n"
-		"isofs_read_level3_size: inode=3D%llu\n",
-		__func__, inode->i_ino);
-	goto out;
-}
-
-When an image has a file with more than 100 sections, out_toomany jumps
-to out and returns 0, so isofs_read_inode() treats the malformed inode as
-valid and unlocks it with truncated size.
-
-[ ... ]
-
-> diff --git a/fs/ufs/inode.c b/fs/ufs/inode.c
-> index fec701330d67f..9d00e75c8fab2 100644
-> --- a/fs/ufs/inode.c
-> +++ b/fs/ufs/inode.c
-> @@ -653,8 +653,8 @@ struct inode *ufs_iget(struct super_block *sb, unsign=
-ed long ino)
->  	}
-> =20
->  	inode =3D iget_locked(sb, ino);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  	if (!(inode_state_read_once(inode) & I_NEW))
->  		return inode;
-> =20
-
-[Severity: High]
-This problem wasn't introduced by this patch, but can ufs_inotofsba()
-divide by zero right after this check when mounting a corrupted UFS image
-[2]?
-
-fs/ufs/inode.c:ufs_iget() {
-	...
-	ufsi =3D UFS_I(inode);
-
-	bh =3D sb_bread(sb, uspi->s_sbbase + ufs_inotofsba(inode->i_ino));
-}
-
-fs/ufs/ufs_fs.h:
-#define	ufs_inotocg(x)		((unsigned int)(x) / uspi->s_ipg)
-#define	ufs_inotocgoff(x)	((unsigned int)(x) % uspi->s_ipg)
-#define	ufs_inotofsba(x)	(((u64)ufs_cgimin(ufs_inotocg(x))) + ufs_inotocgof=
-f(x) / uspi->s_inopf)
-
-ufs_fill_super() populates uspi->s_ipg and uspi->s_inopf from the on-disk
-superblock without checking that they are non-zero, so loading the root
-inode in ufs_iget() triggers a divide error if either field is zero.
-
-[1] https://sashiko.dev/#/bug/linux-03286deb-aa65-44af-9d0a-7ac38844847c
-[2] https://sashiko.dev/#/bug/linux-6bde18a6-cee5-4787-b073-9e622fcafcd9
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796132090.gi=
-t.info@massivetech.ru?part=3D3
+On Mon 23-11-26 10:00:35, Jan Kara wrote:
+> Hello,
+> 
+> this series is a result of my audit of I_DIRTY_* state handling fixes. Over the
+> years some pointless code or code with smaller or larger bugs has accumulated
+> in filesystems around handling of inode dirty state. In particular testing
+> for I_DIRTY_PAGES is very subtle (and racy without holding i_lock), some places
+> forget that I_DIRTY_TIME also means inode has dirty metadata etc. So this
+> patch set removes direct checks of dirtiness state from filesystems and either
+> change them to directly testing PAGECACHE_TAG_DIRTY or to a helper function
+> which performs appropriate dirtiness check reliably. I think this has gathered
+> enough feedback to enter VFS tree now.
+> 
+> Changes since v2:
+> * Added Reviewed-by tags
+> * Improved commit messages
+> 
+> Changes since v1:
+> * Fixed orangefs checking of inode dirtiness
+> * Added Reviewed-by & Acked-by tags
+> * Added Fixes tags
+> * Made gfs2_fsync() conversion more bug-to-bug compatible
+> 
+> 
+> 								Honza
+> Previous versions:
+> Link: http://lore.kernel.org/r/20261113083336.15152-1-jack@suse.cz # v1
+> Link: http://lore.kernel.org/r/20261116171044.6938-1-jack@suse.cz # v2
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
