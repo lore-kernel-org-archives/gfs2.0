@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796089596;
-	b=LNhlS2qbiZUsUyeAM0VzGPLPieGkmN78qfYx4yC7nFl2VkOpkxEIlEIZSALCIVsd8BJ7
-	 SRAPHnBRuqyvvitnTOj2puMGMKREFwLdhVRYnNtjkrfzRo4iHQjtm6p2KRste1irWSYRA
-	 RQeGGcirm6Rgy7+zHYFU4R06oggK0Wr+RzrYZguU/vRdvIQinMK4JNxOK7yhOSPvSRpEQ
-	 snjqiR9957HKfxc1Okc5iZDCm2h15fmX40tMvHr1FFHd5Y3nZqHyGKhPk7OUNEuMY2mVe
-	 QOEYWulJEjp6GD09I0hPJbV25179aqTqr1hdpmghAGwImlLX0QISfrqmG1VwVwp8KyA==
+	t=1796107626;
+	b=O8T6q0H5q4vAbDmSQU1/uOK9yLtTUlBAV4nMIO5YPNymaWB37HhUlzFj7OLevbw7G79v
+	 1+sR1MHO/UviXG0vWtbTgX21Br50s+jyQ5R3JoCZBODDtjgoY0jmRzESaju9x9rGCIZq1
+	 NnsCWPErkQ0JCHLYDIsMQe6oQk2h6cTGtuLJqLruFqpr45N7QFtwXvbqG6UeGDkg4j3Eb
+	 uRKxyGWsyaHf7M4ktX9c4tanZHTR3j9w/dxFbCx6hk/TBqL9u99STGwmrR3A8lx2Lqx63
+	 vnHWqgDj2nHBVtjbMgsesoeTF8fH/IzWnv5Q51f9C6yNbSar8U+bFOiXLAoseBQHmOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796089596;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=/bmUNcAugLfoyBt54B5rCsw8fcDLckLYBeRq3B+rJfs=;
-	b=VE267WYZaH+F0tCcZOvEAxyNl+lGGb7vASzMwDTHeyTb5p55G6BN1CioE01nKT/IAK81
-	 mKHgN4swUs0yZ6wbqANpj8WQn3lKlcFI7bgmIlHgQkmE6OIC4a8xAEktQ2lipawUd93Cg
-	 4yviNkYhYZoIxWJRZRGucvydBFkaItK1MqemT6fZKZtwp6zJL2HBsaq8ETpH/CEGOhE/3
-	 G3EWJeXtHrMa0AwUR01NGN8zglfVXVETtxGOQQ/+y3BZ9nFreNp2nKvsq/zsqlu7TdEhl
-	 B5aO4fLXy2h0z65zVYQr8la7wuFiVi8Pz1wxp0DEu3lqaQl3NyoN/RwU3GpK2c8iwwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107626;
+	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
+	bh=UlJ+8XVFAwlztIpLcrpu1L3/6OLf+hOyd5CcerVph9A=;
+	b=ILr/JZ6oux1zgKTV4iKZClD35btC1wtupBfDcFT7LOIJn94h4o7OGcDyoUSP+OVCQBxt
+	 0IKO86jD2f3Q46VWCveEV8UFsX0OSpUURzg6n/Z5IiOjv7/h4twqOjf6Sz/yoKhXrw7Ss
+	 lpSyP0tiqlB5Ioh4FYTmd0NUerDUKHDASY6kklJGNCPDD6SamsA9+Yzl/m20GnlmumxOE
+	 eZ7kBZqbmxS6FpjZ8euvBOSP3Dw3CrjaZrrEqJcaCs8jII6UqaqSebXX5/dnc8O3KKrur
+	 76Q/6h1pVsvZyHZmJzscPNsQLBn89BttYooxmY0cwbW4PdMvBdp1PrfeCp+gpKWzVRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBd1Czhn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B975606A31A
-	for <gfs2@lists.linux.dev>; Tue,  1 Dec 2026 01:46:36 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBd1Czhn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EA691F000C1;
-	Tue,  1 Dec 2026 01:46:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796089596;
-	bh=/bmUNcAugLfoyBt54B5rCsw8fcDLckLYBeRq3B+rJfs=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=IBd1CzhnUoxXvsVosd2iaMKyj1KvqjdWdmJl2aqw60Too1xfN1HSuhw0dwBIj3yXP
-	 WxTvy+0i0TukYWwFE4zRUzC9MrENQDbqKCtQ8DSUXmVWWclotuJu/hPSl5lb5MtEh/
-	 Zd0BnQT8kcI1wZRs4XDzdwRxIg0OnD8CRvc9R1YBWyPtn6x811iOkglNY2sgVo6+3W
-	 pCqcTe28peOBGggUXwUQt0hF+uHOfxbKBXWur4f9WEuUr2ccYSk7g3j6zrJGQvCk+N
-	 G+Lc7Y8iPYcyS2TLPAncpUvfMlmCxg6xEKorawLrUz9DjZagOjhdglzakfEDUN3DYO
-	 4pYA95eibZA6A==
-Message-ID: <sashiko-outbox-242341@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] gfs2: fix withdraw after SDF_JOURNAL_LIVE clearing
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andreas Gruenbacher" <agruenba@redhat.com>, gfs2@lists.linux.dev
-In-Reply-To: <20261201012531.1996842-1-agruenba@redhat.com>
-References: <20261201012531.1996842-1-agruenba@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 01:46:35 +0000
+	dmarc=pass header.from=hygon.cn;
+	spf=pass smtp.mailfrom=hygon.cn;
+	arc=none smtp.remote-ip=101.204.27.37
+Received: from spam01.hygon.cn (unknown [101.204.27.37])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9501B606A31A
+	for <gfs2@lists.linux.dev>; Tue,  1 Dec 2026 06:47:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9501B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
+Received: from maildlp2.hygon.cn (unknown [127.0.0.1])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jdrz460p7zVcB5;
+	Tue,  1 Dec 2026 14:46:56 +0800 (CST)
+Received: from maildlp2.hygon.cn (unknown [172.23.18.61])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jdrz34w4HzVcB5;
+	Tue,  1 Dec 2026 14:46:55 +0800 (CST)
+Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
+	by maildlp2.hygon.cn (Postfix) with ESMTPS id 84289327E0C6;
+	Tue,  1 Dec 2026 14:45:33 +0800 (CST)
+Received: from hsj-2U-Workstation.hygon.cn (172.19.24.226) by
+ cncheex04.Hygon.cn (172.23.18.114) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.1544.36; Tue, 1 Dec 2026 14:46:48 +0800
+From: Huang Shijie <huangsj@hygon.cn>
+To: <viro@zeniv.linux.org.uk>, <brauner@kernel.org>, <jack@suse.cz>,
+	<hch@infradead.org>, <agruenba@redhat.com>, <axboe@kernel.dk>
+CC: <gnoack@google.com>, <paul@paul-moore.com>, <jmorris@namei.org>,
+	<serge@hallyn.com>, <legion@kernel.org>, <aleksa@amutable.com>,
+	<libaokun@linux.alibaba.com>, <ebiggers@kernel.org>, <djwong@kernel.org>,
+	<sandeen@redhat.com>, <zhongyuan@hygon.cn>, <fangbaoshun@hygon.cn>,
+	<yingzhiwei@hygon.cn>, <wujianyong@hygon.cn>, <shijie8@gmail.com>,
+	<wangfengyu@hygon.cn>, <linux-fsdevel@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-block@vger.kernel.org>,
+	<gfs2@lists.linux.dev>, Huang Shijie <huangsj@hygon.cn>
+Subject: [PATCH v5 00/10] vfs: add for_each_inode()
+Date: Tue, 1 Dec 2026 14:46:29 +0800
+Message-ID: <20261201064639.811114-1-huangsj@hygon.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -57,38 +63,116 @@ List-Subscribe: <mailto:gfs2+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: cncheex06.Hygon.cn (172.23.18.116) To cncheex04.Hygon.cn
+ (172.23.18.114)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] gfs2: missing Fixes trailer for commit 83348905e413 in
-  do_withdraw()
---
+Two macros replace the open-coded sb->s_inodes walks in the VFS.  The
+details stay inside the macro while the loop itself is written by the
+caller, so ending the walk early needs nothing special:
 
-commit e8478a0e2bf9bcae7296c6bc3fd323129678af6e
-Author: Andreas Gruenbacher <agruenba@redhat.com>
+        for_each_inode(inode, sb) {
+                /* inode is referenced and unlocked here */
+        }
 
-> gfs2: fix withdraw after SDF_JOURNAL_LIVE clearing
->
-> Right now, we can end up with the following sequence of events: the log
-> is non-empty when __gfs2_log_flush() clears the SDF_JOURNAL_LIVE flag,
-> the filesystem is withdrawn, do_withdraw() doesn't wait for the log to
-> clear because it sees that the SDF_JOURNAL_LIVE flag isn't set, the
-> filesystem is unmounted, gfs2_put_super() doesn't wait for the log to
-> clear because it sees that the filesystem is already marked read-only,
-> and it destroys the filesystem caches while objects in those caches are
-> still active.
->
-> Fix that by waiting for the log to clear even when the SDF_JOURNAL_LIVE
-> flag is no longer set in do_withdraw().
->
-> Signed-off-by: Andreas Gruenbacher <agruenba@redhat.com>
+        for_each_inode(inode, sb, cond) {
+                /* cond was true for this inode */
+        }
 
-[Severity: Low]
-Since this fixes the early return on !test_bit(SDF_JOURNAL_LIVE,
-&sdp->sd_flags) in do_withdraw(), should it include:
+        for_each_inode_locked(inode, sb) {
+                /* the list lock is held here */
+        }
 
-  Fixes: 83348905e413 ("gfs2: Clean up SDF_JOURNAL_LIVE flag handling")
+The first two forms take a reference on each inode and drop
+sb->s_inode_list_lock before the body runs.  @cond is expanded at the
+call site, so it can use the caller's own variables, and it sees the
+candidate in @inode.  It is evaluated with both sb->s_inode_list_lock
+and inode->i_lock held, and before the reference is paid for, so it may
+look at state that is only valid while the inode is locked.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201012531.1996=
-842-1-agruenba@redhat.com?part=3D1
+The iterator is a cleanup class, so it goes out of scope as soon as the
+loop ends, including through break and return.
+
+for_each_inode_locked() serves the walks that must not take a reference.
+It keeps sb->s_inode_list_lock held for the whole walk, so the body has
+an existence guarantee only, runs in atomic context, and has to do its
+own inode state checks.
+
+Two walks are intentionally left as they are.  evict_inodes() only takes
+inodes whose reference count has already reached zero, pins each one by
+setting I_FREEING, and runs dispose_list() with the list lock dropped.
+landlock's hook_sb_delete() needs its own ihold()/iput_not_last()
+protocol.
+
+  Patch 1 renames the jffs2 local for_each_inode() macro out of the way.
+  Patch 2 adds for_each_inode().
+  Patch 3 adds for_each_inode_locked().
+  Patch 4-6 convert the callers which cannot use referenced inodes
+          (nr_blockdev_pages(), dquot removal and the
+          generic_shutdown_super() poisoning loop).
+  Patch 7-10 convert the remaining callers (sync_bdevs,
+          drop_pagecache_sb, add_dquot_ref and gfs2_evict_inodes()).
+
+
+BTW:
+  This series is based on v7.4-rc4, and applies on top of the last commit
+  of that base, which is the small patch this series depends on:
+
+      v7.4-rc4-588-gaf7b783302f2
+      commit af7b783302f2 ("fs/drop_caches: skip filesystems without page cache writeback")
+
+  That patch was posted as:
+      https://lore.kernel.org/all/20260923070116.3226846-1-huangsj@hygon.cn/
+
+v4-->v5:
+   -the interface is redone as macros that expand to a for loop, as
+    Andreas asked for.  The caller-owned cursor of v4, along with
+    sb_inode_iter_next(), is gone.
+
+   -there are no flags.  The walks that need something other than a
+    referenced inode get their own macro instead of a flag.
+
+   -there is no error channel: a caller that wants to stop simply breaks
+    out of the loop.
+
+   -the precondition is passed as the third argument of for_each_inode()
+    and expanded in place, so it can use the caller's local variables
+    without a context argument.
+
+   -evict_inodes() and landlock's hook_sb_delete() are left at their
+    baseline, as agreed.
+
+   -the jffs2 local macro is renamed in a separate patch, so that the
+    generic macro can be introduced without touching that file again.
+
+   v4: https://lore.kernel.org/all/20261125091157.1822521-1-huangsj@hygon.cn/
+   v3: https://lore.kernel.org/all/20261120031305.3561045-1-huangsj@hygon.cn/
+   v2: https://lore.kernel.org/all/20261113115702.586594-1-huangsj@hygon.cn/
+   v1: https://lore.kernel.org/all/20261015093854.2082600-1-huangsj@hygon.cn/
+
+Huang Shijie (10):
+  jffs2: rename the local for_each_inode() macro
+  vfs: add for_each_inode()
+  vfs: add for_each_inode_locked()
+  block: convert nr_blockdev_pages() to for_each_inode_locked()
+  fs/quota: convert remove_dquot_ref() to for_each_inode_locked()
+  fs: convert generic_shutdown_super() poison loop
+  block: convert sync_bdevs() to for_each_inode()
+  fs/drop_caches: convert drop_pagecache_sb() to for_each_inode()
+  fs/quota: convert add_dquot_ref() to for_each_inode()
+  gfs2: convert gfs2_evict_inodes() to for_each_inode()
+
+ block/bdev.c         |  43 ++------------
+ fs/drop_caches.c     |  31 +++--------
+ fs/gfs2/ops_fstype.c |  26 ++-------
+ fs/jffs2/build.c     |  12 ++--
+ fs/quota/dquot.c     |  42 ++------------
+ fs/super.c           |   4 +-
+ include/linux/fs.h   | 130 +++++++++++++++++++++++++++++++++++++++++++
+ 7 files changed, 162 insertions(+), 126 deletions(-)
+
+-- 
+2.34.1
+
