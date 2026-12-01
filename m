@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107699;
-	b=VjreN8tt6SJsWjX4ZjrAZ433Zwh/4znZBuLggGcOVA3nTdU2czsoiA10k6/YsnFoK3M7
-	 zzP4s0F0snDu3pAxh7LJIOWE0JzgUdgD96j82emlVMHA/VbKYXjwSJvJkTyrsBLIdPqTh
-	 DLiSACjcqEtiZ0qm/NTWPTdBgSpOLjpOS6559s/Vo7rh7+7ar7/azTPIh5II13d59zpY4
-	 acwrxXVyjNkCTVdjCFpzDY0s/GZLa8FwC7bkQnEYUpRRzKIEeAXsg642iUUQ37zLXbBN4
-	 w6VtPAZRkxL+UTikNCF1s7g2hSHUZThur3EQt4BEXdKhTYZl8ZQQiV/kF/SNwCl+plw==
+	t=1796107708;
+	b=oPFYtYpC8kveTljY5Yat5IMIO1ZawZxiwXys0b/bOUXt8o32Sifryf4q85rzxxl3BoIA
+	 1oR47m8I2iAkfO9mPzwIlhdPIbUkVX9gja+UaG3oF8GQyRiDzSVbXBxkPsMs8rVYvqbJN
+	 gjRqApIp2IrJsa+5zBgf5jQL+rXeH3asB135D9T2WjLFXiNYlJnwaGE8Nr6fHHhQ6sem1
+	 VK42aDqHd/j641vVUKYhmJuR9Hf8KWSykL2Q9GBjktuy7NxoBIeGE7of2Ff7EQuefPz3Y
+	 IuGitw3aOqlsgb5Xf/X4XlNp5B1U13BxZU8vL2/YS1A/fqBJtMnQ/EELAxTGEMSlYdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107699;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107708;
 	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=lEdg1ahJHm2JLkn5AtqK/AK+hgyGQobaNwK/9Pj3ScM=;
-	b=fvTIAgSK0bLPONqhPGN5OUj+FzFhjGyb9nQII8ezzD4OOLPX6v4vNXN6FiRJvFzyj+sP
-	 8XN7DfoXumFwzsq7pavJvg6ACcrcOAsCbCsNxkXrweGc2vpYGRfyVXnPLuMVx4vJIKBNz
-	 ARt5hi3Ocnl4Cg80et0aJkN+zST9at3vFOtVKUw9wfdD7IPvWzDSW51KbuHT4MhocBZZr
-	 1xrAiWxAtuaM8tDXKNY8ScJXp7dR4nukWb9BdeJ0fFFcxg1fS2v4Dd4cakv6lSGS8FG4a
-	 H+EZcPKzVb81C5elsryzLlzbnBOtXRYicSXwo+riGEXlUY3Ezf9JdRm4TvaD3BD5wKg==
+	bh=LHVM2d16sFtvmqCp9+hnBeop/Ft6gSCPcb2He3iJSkE=;
+	b=zgKi6BPBfkoiJH+q9CQQM/59945tJhZfgeAsDO76upXRhnFGNq2xKaiKiwN0ek8K9Puv
+	 wnUlByeffLxT5wTCm3OgHC1hyCLYsICHgE17LxqTCC/DWhWxZDk2LtbJebIZQ9zeDb1i2
+	 mlgrc3YXgbb5Fg2dBP4TsLEtnJwlWDCsLaRr3bUMkGak/T66vykUjjCzKkrXafpGx5Fiz
+	 DocGG6xkYivvZgQ01Az47uZXMivJCJj2/Q9yl4KbdGlJSVI/mttitKS/pS4oeGulpB+K9
+	 Af5DhsgN4TJBaq0CY19IPIumxq1/MguG3c332ts0Vr2e2oFRZwRqTR3nDoKMRy2Em/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hygon.cn;
 	spf=pass smtp.mailfrom=hygon.cn;
 	arc=none smtp.remote-ip=101.204.27.37
 Received: from spam01.hygon.cn (unknown [101.204.27.37])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6139A606A325
-	for <gfs2@lists.linux.dev>; Tue,  1 Dec 2026 06:48:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6139A606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DB15B606A320
+	for <gfs2@lists.linux.dev>; Tue,  1 Dec 2026 06:48:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB15B606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
-Received: from maildlp1.hygon.cn (unknown [127.0.0.1])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jds0Z63hPzVcBJ;
-	Tue,  1 Dec 2026 14:48:14 +0800 (CST)
-Received: from maildlp1.hygon.cn (unknown [172.23.18.60])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jds0Y57WFzVhfS;
-	Tue,  1 Dec 2026 14:48:13 +0800 (CST)
+Received: from maildlp2.hygon.cn (unknown [127.0.0.1])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jds0l643HzVcBM;
+	Tue,  1 Dec 2026 14:48:23 +0800 (CST)
+Received: from maildlp2.hygon.cn (unknown [172.23.18.61])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jds0k3Wj4zVcBD;
+	Tue,  1 Dec 2026 14:48:22 +0800 (CST)
 Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
-	by maildlp1.hygon.cn (Postfix) with ESMTPS id 97FB51180C;
-	Tue,  1 Dec 2026 14:48:09 +0800 (CST)
+	by maildlp2.hygon.cn (Postfix) with ESMTPS id 54C36327E0ED;
+	Tue,  1 Dec 2026 14:47:00 +0800 (CST)
 Received: from hsj-2U-Workstation.hygon.cn (172.19.24.226) by
  cncheex04.Hygon.cn (172.23.18.114) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.1544.36; Tue, 1 Dec 2026 14:48:06 +0800
+ 15.2.1544.36; Tue, 1 Dec 2026 14:48:14 +0800
 From: Huang Shijie <huangsj@hygon.cn>
 To: <viro@zeniv.linux.org.uk>, <brauner@kernel.org>, <jack@suse.cz>,
 	<hch@infradead.org>, <agruenba@redhat.com>, <axboe@kernel.dk>
@@ -52,9 +52,9 @@ CC: <gnoack@google.com>, <paul@paul-moore.com>, <jmorris@namei.org>,
 	<wangfengyu@hygon.cn>, <linux-fsdevel@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>, <linux-block@vger.kernel.org>,
 	<gfs2@lists.linux.dev>, Huang Shijie <huangsj@hygon.cn>
-Subject: [PATCH v5 09/10] fs/quota: convert add_dquot_ref() to for_each_inode()
-Date: Tue, 1 Dec 2026 14:46:38 +0800
-Message-ID: <20261201064639.811114-10-huangsj@hygon.cn>
+Subject: [PATCH v5 10/10] gfs2: convert gfs2_evict_inodes() to for_each_inode()
+Date: Tue, 1 Dec 2026 14:46:39 +0800
+Message-ID: <20261201064639.811114-11-huangsj@hygon.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261201064639.811114-1-huangsj@hygon.cn>
 References: <20261201064639.811114-1-huangsj@hygon.cn>
@@ -72,39 +72,40 @@ Content-Type: text/plain
 X-ClientProxiedBy: cncheex06.Hygon.cn (172.23.18.116) To cncheex04.Hygon.cn
  (172.23.18.114)
 
-Convert add_dquot_ref() to for_each_inode().
+Convert gfs2_evict_inodes() to for_each_inode().
 
-No functional change.
+The original code also handed out an inode which was already being torn
+down when need_resched() was set.  That is not preserved: taking a
+reference on an I_FREEING inode whose count has already reached zero
+lets a second iput() run on it once the reference is dropped again.
 
 Signed-off-by: Huang Shijie <huangsj@hygon.cn>
 ---
- fs/quota/dquot.c | 38 +++++---------------------------------
- 1 file changed, 5 insertions(+), 33 deletions(-)
+ fs/gfs2/ops_fstype.c | 26 ++++++--------------------
+ 1 file changed, 6 insertions(+), 20 deletions(-)
 
-diff --git a/fs/quota/dquot.c b/fs/quota/dquot.c
-index af32ce73cdd0..f88c0168645d 100644
---- a/fs/quota/dquot.c
-+++ b/fs/quota/dquot.c
-@@ -1059,57 +1059,29 @@ static int dqinit_needed(struct inode *inode, int type)
- 	return 0;
- }
- 
- /* This routine is guarded by s_umount semaphore */
- static int add_dquot_ref(struct super_block *sb, int type)
+diff --git a/fs/gfs2/ops_fstype.c b/fs/gfs2/ops_fstype.c
+index 6ec47376aecf..22bb50509904 100644
+--- a/fs/gfs2/ops_fstype.c
++++ b/fs/gfs2/ops_fstype.c
+@@ -1736,37 +1736,23 @@ static int gfs2_meta_init_fs_context(struct fs_context *fc)
+  * version of evict_inodes() avoids that.
+  *
+  * Modeled after drop_pagecache_sb().
+  */
+ static void gfs2_evict_inodes(struct super_block *sb)
  {
--	struct inode *inode, *old_inode = NULL;
-+	struct inode *inode;
- #ifdef CONFIG_QUOTA_DEBUG
- 	int reserved = 0;
- #endif
- 	int err = 0;
+-	struct inode *inode, *toput_inode = NULL;
+ 	struct gfs2_sbd *sdp = sb->s_fs_info;
++	struct inode *inode __maybe_unused;
+ 
+ 	set_bit(SDF_EVICTING, &sdp->sd_flags);
  
 -	spin_lock(&sb->s_inode_list_lock);
 -	list_for_each_entry(inode, &sb->s_inodes, i_sb_list) {
 -		spin_lock(&inode->i_lock);
--		if ((inode_state_read(inode) & (I_FREEING | I_WILL_FREE | I_NEW)) ||
--		    !atomic_read(&inode->i_writecount) ||
--		    !dqinit_needed(inode, type)) {
+-		if ((inode_state_read(inode) & (I_FREEING | I_WILL_FREE | I_NEW)) &&
+-		    !need_resched()) {
 -			spin_unlock(&inode->i_lock);
 -			continue;
 -		}
@@ -112,42 +113,25 @@ index af32ce73cdd0..f88c0168645d 100644
 -		spin_unlock(&inode->i_lock);
 -		spin_unlock(&sb->s_inode_list_lock);
 -
-+	for_each_inode(inode, sb, atomic_read(&inode->i_writecount) &&
-+		       dqinit_needed(inode, type)) {
- #ifdef CONFIG_QUOTA_DEBUG
- 		if (unlikely(inode_get_rsv_space(inode) > 0))
- 			reserved = 1;
- #endif
--		iput(old_inode);
- 		err = __dquot_initialize(inode, type);
--		if (err) {
--			iput(inode);
--			goto out;
--		}
+-		iput(toput_inode);
+-		toput_inode = inode;
 -
--		/*
--		 * We hold a reference to 'inode' so it couldn't have been
--		 * removed from s_inodes list while we dropped the
--		 * s_inode_list_lock. We cannot iput the inode now as we can be
--		 * holding the last reference and we cannot iput it under
--		 * s_inode_list_lock. So we keep the reference and iput it
--		 * later.
--		 */
--		old_inode = inode;
-+		if (err)
-+			break;
++	/*
++	 * Nothing to do with each inode: we only want to bounce it through
++	 * iput() so that it is evicted while the list lock is dropped.
++	 */
++	for_each_inode(inode, sb)
  		cond_resched();
 -		spin_lock(&sb->s_inode_list_lock);
- 	}
+-	}
 -	spin_unlock(&sb->s_inode_list_lock);
--	iput(old_inode);
--out:
- #ifdef CONFIG_QUOTA_DEBUG
- 	if (reserved) {
- 		quota_error(sb, "Writes happened before quota was turned on "
- 			"thus quota information is probably inconsistent. "
- 			"Please run quotacheck(8)");
- 	}
+-	iput(toput_inode);
+ }
+ 
+ static void gfs2_kill_sb(struct super_block *sb)
+ {
+ 	struct gfs2_sbd *sdp = sb->s_fs_info;
+ 
 -- 
 2.34.1
 
