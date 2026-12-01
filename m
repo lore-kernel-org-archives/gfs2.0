@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107645;
-	b=Lmh+bpFq5I4eHMUzDcVCp9dFgzQdHcUJnIxDyHK1HIjJC65Jqk8EH1t0wL1EQicUTROh
-	 DyZINBCTo/K1cPpxB8/jn22IJRYBro82ghWSHS+6qsYNexrdFgc8Ny+K8dYJu8FBg8apl
-	 NBau6Zo57Kafo310D3D/ojSjPc++EKQxj1jnzmFQmZLuh1S85M2/OuTLNrwPD/dwmyGYV
-	 NEs2KlB+3K4eCgFJvBv+SSF6ymrEhPQnaS2F0Gml6eJDtGDvt9dsx6K9wLNX2SpKSWVmC
-	 D1dhz/nfSb0lspp+27rsCSIzDqgM65OWYPch5b9xqr3K59oR6/52d58H30feOQwDl8w==
+	t=1796107658;
+	b=MnSVEcFRxBB6PrJkL2S0tUsqJU8yKT0YIdetxXOTEMcQ+AIoHVv2D15HpQen+Q1yv5+H
+	 v5INRf/Qx0Mos2BKFC+Wr0mIAg80KeeMv29C8xTMAHubkGa/KRlhqr3p9tzZuGW2xPRkz
+	 rmDngbWL3vOlP6nOzyrzoZEr1SeXfO7O7m0d9EC6EK9J2whaGC0uc9w8Uj7Ff6PykpsP/
+	 RZm/wnCF4qmvlfTCZPfTe29zFiPZtgXiklozIsG+X30pO6bTsPe8TS/ACSXNeDGqvINWw
+	 dAYjmnjzjEkPuol+Cs6g0vk3LTMX+p4B0Xt99gz2cSNTUKdnQ6vB4pD3DUidMc5070A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107645;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107658;
 	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=plnPoz41ethIyiifi8l6jsz42CSLpc3Hj3zaI470OT0=;
-	b=r38qpMTvwt8T0GgM3s/UUSOwdfdTW2r2/XPraXq6AQ3EQQD+z/p5Z6/w3fDgxOCoVqqX
-	 lAJm/G6AycWlQd7O88wtNp46w8iOpTiipEwJ+aZ+RKIroflFSYmMo3pw5xH+A+F0oR5/a
-	 6TZRc9rI4HV5flToo8G8c3ibGwsae/l5Y8Ja+qgPVYb/v5NAu6PEoxUEq17iG9CGPVo/f
-	 wlGcYpNxEiggSBhfWZfiiQ8fTBqv6UTxDPbreSoFQ9nGU0IDfO9uSTFUuk5WZwxMqJJYQ
-	 zQe55quiWiZ2RnAz97YJV4/n1WHUSrRXFtNkd0NNTysPKcVzFUv4BY68D4CU6MOwbIg==
+	bh=aLq1plA5gYVtzAJ/AxSS/f16C6A3+Vx0j04JqmaPtug=;
+	b=wEpO/WJI/K9wlP5as4H9IACOiCzglFG0sc7kywfK0RTxEyWzHdjTR5UeB86/qEolxvLb
+	 aTVeWdX8ZQLnTkgxctrwYP1YYTSlP+OYjfWQyiHcAMS/VfYgGMw/QEjp8yw9lH1ddLa7B
+	 THho60ycCMjKVDxWsQzcVMb2Ma79VS11lzKtkVpKckjb4w7Qu58uGyvZ1mVEeh9UcmzQc
+	 32cgthMTBumCwU+j0sQQN6hzoBCk5GIze00ewr3IV5/OhArYgdlHMSNypVdcguuLozfzH
+	 Tvu3f2FJtZC6Xsy2cBbs/PXX/+8ZYx9GOOXuxRDEJyrSRyacKdbRhHtKKjEg+rSLuSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hygon.cn;
 	spf=pass smtp.mailfrom=hygon.cn;
 	arc=none smtp.remote-ip=101.204.27.37
 Received: from spam01.hygon.cn (unknown [101.204.27.37])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9C8B9606A32A
-	for <gfs2@lists.linux.dev>; Tue,  1 Dec 2026 06:47:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C8B9606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED3F0606A32E
+	for <gfs2@lists.linux.dev>; Tue,  1 Dec 2026 06:47:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED3F0606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
-Received: from maildlp2.hygon.cn (unknown [127.0.0.1])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jdrzX61hbzVcBP;
-	Tue,  1 Dec 2026 14:47:20 +0800 (CST)
-Received: from maildlp2.hygon.cn (unknown [172.23.18.61])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jdrzX4ZCXzVcBB;
-	Tue,  1 Dec 2026 14:47:20 +0800 (CST)
+Received: from maildlp1.hygon.cn (unknown [127.0.0.1])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jdrzm6231zVcB9;
+	Tue,  1 Dec 2026 14:47:32 +0800 (CST)
+Received: from maildlp1.hygon.cn (unknown [172.23.18.60])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jdrzk1tr3zVcBD;
+	Tue,  1 Dec 2026 14:47:30 +0800 (CST)
 Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
-	by maildlp2.hygon.cn (Postfix) with ESMTPS id 79167327E0C6;
-	Tue,  1 Dec 2026 14:45:58 +0800 (CST)
+	by maildlp1.hygon.cn (Postfix) with ESMTPS id 291FC11815;
+	Tue,  1 Dec 2026 14:47:26 +0800 (CST)
 Received: from hsj-2U-Workstation.hygon.cn (172.19.24.226) by
  cncheex04.Hygon.cn (172.23.18.114) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.1544.36; Tue, 1 Dec 2026 14:47:13 +0800
+ 15.2.1544.36; Tue, 1 Dec 2026 14:47:21 +0800
 From: Huang Shijie <huangsj@hygon.cn>
 To: <viro@zeniv.linux.org.uk>, <brauner@kernel.org>, <jack@suse.cz>,
 	<hch@infradead.org>, <agruenba@redhat.com>, <axboe@kernel.dk>
@@ -52,9 +52,9 @@ CC: <gnoack@google.com>, <paul@paul-moore.com>, <jmorris@namei.org>,
 	<wangfengyu@hygon.cn>, <linux-fsdevel@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>, <linux-block@vger.kernel.org>,
 	<gfs2@lists.linux.dev>, Huang Shijie <huangsj@hygon.cn>
-Subject: [PATCH v5 03/10] vfs: add for_each_inode_locked()
-Date: Tue, 1 Dec 2026 14:46:32 +0800
-Message-ID: <20261201064639.811114-4-huangsj@hygon.cn>
+Subject: [PATCH v5 04/10] block: convert nr_blockdev_pages() to for_each_inode_locked()
+Date: Tue, 1 Dec 2026 14:46:33 +0800
+Message-ID: <20261201064639.811114-5-huangsj@hygon.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261201064639.811114-1-huangsj@hygon.cn>
 References: <20261201064639.811114-1-huangsj@hygon.cn>
@@ -72,102 +72,38 @@ Content-Type: text/plain
 X-ClientProxiedBy: cncheex06.Hygon.cn (172.23.18.116) To cncheex04.Hygon.cn
  (172.23.18.114)
 
-Some walkers of sb->s_inodes cannot take a reference on the inode they
-are looking at.
+Convert nr_blockdev_pages() to for_each_inode_locked().
 
-Give them their own iterator, which keeps sb->s_inode_list_lock held
-for the whole walk and takes no reference:
-
-        for_each_inode_locked(inode, sb) {
-                /* inode is only guaranteed to exist */
-        }
-
-The body runs in atomic context, must not block and must do its own
-inode state checks.  The lock is dropped after the loop on every exit
-path, so the body must not release or reacquire it.
-
-No caller is converted yet, so this is a no-op.
+No functional change.
 
 Signed-off-by: Huang Shijie <huangsj@hygon.cn>
 ---
- include/linux/fs.h | 58 ++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
+ block/bdev.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 383f41c022ec..1f444ad89c17 100644
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@ -3736,12 +3736,70 @@ DEFINE_CLASS(sb_inode_iter, struct sb_inode_iter,
- 	     !__it.done && __sb_inode_iter_step(&__it, inode, true);)
+diff --git a/block/bdev.c b/block/bdev.c
+index f20f91b3176e..ebc54a3e48a6 100644
+--- a/block/bdev.c
++++ b/block/bdev.c
+@@ -560,17 +560,14 @@ void bdev_drop(struct block_device *bdev)
  
- #define __for_each_inode_3(inode, sb, cond)	\
- 	for (CLASS(sb_inode_iter, __it)(sb);	\
- 	     !__it.done && __sb_inode_iter_step(&__it, inode, cond);)
- 
-+struct sb_inode_iter_locked {
-+	struct super_block	*sb;
-+	struct inode		*cursor;
-+	bool			done;
-+};
-+
-+static inline struct sb_inode_iter_locked
-+sb_inode_iter_locked_init(struct super_block *sb)
-+{
-+	spin_lock(&sb->s_inode_list_lock);
-+	return (struct sb_inode_iter_locked){ .sb = sb };
-+}
-+
-+static inline void sb_inode_iter_locked_end(struct sb_inode_iter_locked *it)
-+{
-+	spin_unlock(&it->sb->s_inode_list_lock);
-+}
-+
-+static inline struct inode *
-+sb_inode_iter_locked_next(struct sb_inode_iter_locked *it)
-+{
-+	struct inode *inode;
-+
-+	if (it->done)
-+		return NULL;
-+
-+	if (it->cursor)
-+		inode = list_next_entry(it->cursor, i_sb_list);
-+	else
-+		inode = list_first_entry(&it->sb->s_inodes, struct inode,
-+					 i_sb_list);
-+
-+	if (list_entry_is_head(inode, &it->sb->s_inodes, i_sb_list)) {
-+		it->done = true;
-+		return NULL;
-+	}
-+
-+	it->cursor = inode;
-+	return inode;
-+}
-+
-+DEFINE_CLASS(sb_inode_iter_locked, struct sb_inode_iter_locked,
-+	     sb_inode_iter_locked_end(&_T),
-+	     sb_inode_iter_locked_init(sb),
-+	     struct super_block *sb)
-+
-+/*
-+ * Walk the inodes of @sb with sb->s_inode_list_lock held.
-+ * -- @inode is not referenced: the body only gets an existence
-+ *     guarantee, so it must do its own inode state checks.
-+ * -- The body runs in atomic context and must not block.
-+ * -- The lock is released after the loop on every exit path, so the body
-+ *     must not release or reacquire it.
-+ */
-+#define for_each_inode_locked(inode, sb)		\
-+	for (CLASS(sb_inode_iter_locked, __it)(sb);	\
-+	     ((inode) = sb_inode_iter_locked_next(&__it));)
-+
- static inline bool extensible_ioctl_valid(unsigned int cmd_a,
- 					  unsigned int cmd_b, size_t min_size)
+ long nr_blockdev_pages(void)
  {
- 	if (_IOC_DIR(cmd_a) != _IOC_DIR(cmd_b))
- 		return false;
- 	if (_IOC_TYPE(cmd_a) != _IOC_TYPE(cmd_b))
+ 	struct inode *inode;
+ 	long ret = 0;
+ 
+-	spin_lock(&blockdev_superblock->s_inode_list_lock);
+-	list_for_each_entry(inode, &blockdev_superblock->s_inodes, i_sb_list)
++	for_each_inode_locked(inode, blockdev_superblock)
+ 		ret += inode->i_mapping->nrpages;
+-	spin_unlock(&blockdev_superblock->s_inode_list_lock);
+-
+ 	return ret;
+ }
+ 
+ /**
+  * bd_may_claim - test whether a block device can be claimed
+  * @bdev: block device of interest
 -- 
 2.34.1
 
