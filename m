@@ -1,95 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181377;
-	b=kh3DddBoLc8OnSWsMP/DPIrXbtFIh8/T6ZQTDMXZ3/mPTQcz1DXsokHU/ZDYO6Iu1jO0
-	 pvsDsNdWn95qldQ4s0ro0UwrDjBF7cwfseupcFePdmwkH/fFNkw0wv/FzEBI5HChItbZw
-	 Df1pDaQmKcKefzmYAUvwH7SoLu1q1I1FkW+ViziARmGp7TNLQ1orDJaF7TAqax1DKOxzf
-	 SHYILHUQmlsBbznaoqIzPzrDEyicrCeUPhqpWN0eH0bg46N5Y1y7f/nf1lCLXGxmnrRXL
-	 0HJaTp4kgZdNtTXcYXhARswgYahHXcYxQJwfJ8CJKTT/WY81poOgQ02hM4B4jTKXTIw==
+	t=1796200250;
+	b=TeRKja/TQnwWStheXdQuzuTnHOEMQmDVBOca5ESwpPLHbYB/yor8YkGU7eYAdHZFIPzC
+	 AwP4lMlcgINPHidRS/vy5dmtnUXkWFzD6b9VvBkjjQ47hbaj0kRcQFdR3V7StDbPwMaH7
+	 f1vUpqAT+5TGHIltjFRVKD5t9u14sjWpAtwnYKcTvJXTvZDWDYQq988DrhMnx2KHraufu
+	 coPwcc2DUiwGbcvPwpTrQ3GbLHRf2r9aUGGdLDKQr+C+WYlAwkiIAqUiGkJyUH8eNKjey
+	 26cUYVHq6UxoeteK7ZuahD1Tj02QcQFbNRL0UEmER42XdZc1MN+EWLzcJVNCfmo/c9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181377;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6RhpodHcFhR4atoBM9YdqyJPojWi5y/TOvm22ym0nfw=;
-	b=LEa7r1df4RLkjBvzu2JXMkv2jHELPv2EfDPqvtryhM93jUTgKsYolGspsHtfsz017in2
-	 lToq6U2VOZ2ZRxHX07gnr4mB1tt/Gtteh0UcSJt9JFxEcdPAIIc2PRwpX750G3zECQpmC
-	 ldotrgSb8o9CpIVqnNTQBf/Gz6MmHX6bxzfriL6pe6yqdIsOJV/GE5nZh/7OqzW+YmiKx
-	 IcToH1jcS5fZgMmF84C4A9beZfnE4erEZy+9C0WO4A3roZiIkgxertzeFAQNJeluvbBbM
-	 X/4/Aqw3UIBQPADExey+SYsUskbvcUXpk6KWhacjxUWntAGprhpud87kZUO/Rio2Qgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200250;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=f7oM8ppR7a19BnQF7ecB+QIh78AD+JTEg9GfOb6XMbw=;
+	b=zMaMLXV0bb0DHf870FuJbcUChTp3IXpEHaTL+EzILQS53jNm4HLRhCkraOSxaKesMeZb
+	 XwT64+1CgyCbs4h7QM0qJ2PiQCGRFdlCRf2UshHZxiLl0mIJtyzCmhG5ZZBbW0JEV7+5f
+	 yl6Rfi+k2t8EZPWl2OO2JmwYfCfIHS1nfhRy6YmJ/IdJ8EMGjV+Szyn1zEhFBZb1MGGzy
+	 TFMMT0iuXJF3ktpv/6vRuLNBfglQ4coeAIaMVVQGNbfk+2g0h3xrl3AzmMANLJaTiHBl7
+	 ymcyuRDYC7ZFYwn0ZeBRt2pTAiKyYOtC3fhwqNWPl8DzkSAM9t1xgqwC7QbJVrN53ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uNmYPUsZ;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8f37uJT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B696606A687
-	for <gfs2@lists.linux.dev>; Wed,  2 Dec 2026 03:16:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B696606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4443606A322;
+	Wed,  2 Dec 2026 08:30:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uNmYPUsZ
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so94048125e9.3
-        for <gfs2@lists.linux.dev>; Tue, 01 Dec 2026 19:16:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181375; x=1796786175; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6RhpodHcFhR4atoBM9YdqyJPojWi5y/TOvm22ym0nfw=;
-        b=uNmYPUsZqjS2TXJfDEEX8cKLCzkvw80ezQRViTDV+4X8oG8IhKiSZLqdoO3acpND94
-         Yn0JXyo+snud7aTbklFHkNdl/3EP30G3MICXXwewFiP8WewCy584jydn0w5ks/MPAwc6
-         z4wwNZC8hBXRs4S6on7+bbQDRPLojNlwy9qMqrCiI/SuymBcSo5sTNy9grTWMMLdvU59
-         JSvzc/mReadV0jA5EHqJY2QYpx88JE4nm6Wk3TqdYuExTuDMyfSL9wAB1lyHYN2rMV7Z
-         a/RM1fTKlA1j1XCw5J3S/3M3bNc+tzdvQwJSnpyMuvLdd1UQa5GZBhqEPc6sNlT8ms+O
-         ZptQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181375; x=1796786175;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6RhpodHcFhR4atoBM9YdqyJPojWi5y/TOvm22ym0nfw=;
-        b=PTNFTg8SGnB8wXA+zaCCu5pwbjMTLdfr6l2arUAOZe3yw5NirIGd5iZXTbNtQrCCts
-         RToYOeJajtbOAJldJs5wD7aDtnQf74pHiUvHa0TrdpzjltuyIuy8DrUG4jYuu7bNA3vM
-         FkKUgpLNDBEUGM2eNIbhmanX430ps1H3RdZ9HsXpB9hLEsPPrCbLKCzVa1+RSKEnbJhU
-         vPDMdeWtRyhA6bMyUV80YPZXcnV2bAlJzv9pvj8Kxar9Sph9u7V3bw9mwB5alSe+mMK8
-         rTttKfefxfY/kMDXEwaFT8Bc92NbLLxwLkmohOzHaeVKzRS4EZ1GKou2VL9RxqQMvu77
-         E45A==
-X-Forwarded-Encrypted: i=1; AL+hErH6ulG6u8uBRPG5orwX2+xO1BFXBt4WCsaHFLoIyWKT7/PdyY0z59zzNWNCcIqSPIQPr1Hz@lists.linux.dev
-X-Gm-Message-State: APuU4Z8szcYZHtBmbwd0cpIE4hJHOqU5bHzMvpqHnZOmGretQy5wyC1P
-	68DXZpZ0AjrdltSy7pM+CrywAq9x/by6BLpFACk8Vlr0Q2fR3jVg9IeB
-X-Gm-Gg: AZFdTZdBAdCyfGsh5lNfMatiG/1Wvpr1Z4rk10tT80+8J9gSl0EHWAsliBxCRhhwRUT
-	u4FQAwr75ozhPmU8YiWvQR404eImxhQonifZ6G2g4LFeAySJaUxlekgRwt5kTg68kEu7Xxb7AEu
-	uTEqHSwTu9A8AK/LaJo60/BiiVP0Ii7eocT4Zm1i+aJEgEg/+hs5BHQbI5fiOB8UJ8nKFLXgBYd
-	qFFF0NKyL7hegXGEfVeRIdqBjoaVjW3cI9vkOJcCjezAA6I1QLnySImp9lHgqKoxvlQ029W2VLu
-	79XHhaEAzl0wTj4W8Nk/WQ/ujaSZ13P62FvIyYiJBEpPFFrAqHKIABj+pFOK5gM/QeU/MBLn+89
-	HhhrTP6eVMtDUyJVzkpt7FOyfeSl1WMNNcmqXQo7h8LKI4eieK2xg76QRRS9Ny5HFAQrbd2ZTnr
-	xnoiADCg8xV49TzIzMhn72KlY0uIKbFKkLdaFeWKd2IP1njsa9geE101IbR1A6SMdxzcaViuZsK
-	KR4Ila237s1gjXdnGIyaTeSZGN8NRZmHvBJc8rJxKhRO1HCsY0Hpt9CCGmsf8Az2Z7qqR2G8IUf
-	gndXTmS1jE1Y++TZzd7dxnLjrg/J3qukw0ZE7g==
-X-Received: by 2002:a05:600c:4e16:b0:4bb:69b2:d3df with SMTP id 5b1f17b1804b1-4bb88813024mr774135375e9.25.1796181374953;
-        Tue, 01 Dec 2026 19:16:14 -0800 (PST)
-Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm73334766f8f.4.2026.12.01.19.16.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:16:13 -0800 (PST)
-From: Eric Curtin <ericcurtin17@gmail.com>
-To: linux-kernel@vger.kernel.org
-Cc: Eric Curtin <eric.curtin@docker.com>,
-	Alexander Aring <aahringo@redhat.com>,
-	David Teigland <teigland@redhat.com>,
-	gfs2@lists.linux.dev
-Subject: [RFC PATCH v2 13/22] dlm: Use PAGE_SIZE_MIN in the lowcomms buffer size build check
-Date: Wed,  2 Dec 2026 03:15:16 +0000
-Message-ID: <20261202031533.1665444-14-ericcurtin17@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202031533.1665444-1-ericcurtin17@gmail.com>
-References: <20261202031533.1665444-1-ericcurtin17@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8f37uJT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3C2B1F00893;
+	Wed,  2 Dec 2026 08:30:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796200250;
+	bh=f7oM8ppR7a19BnQF7ecB+QIh78AD+JTEg9GfOb6XMbw=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=W8f37uJTyxw5BY2lI8U/SECWMxpRAi6ZuIc3VRfSs+otm50dEt41O7hYlChtj6bUW
+	 zozPAKKXht6gJQ7XT9wWprSME08hXNeVDUD963rPS6+0kp0OknhPP3JTh46FH6U1UY
+	 UUi9YsJ0B1os0tjycbBivTlRpH9t21yzs9ow9nCsSd/5QAcGW+iSWvF/Wta0RlM8jF
+	 EQ6H1bGR5mg0B21uJXJCBPpPsGeYKLe4HR8U+Qv4xPrpoYeYKHNrs1awNdeSbuKc1y
+	 tNyR6K2IYxl81YuEeAmNup6AasSMDfeLDrP3yZb4tM9GA7zJ7DerNl9lWO2Fb2erhz
+	 nO9/eMVZgQSzA==
+From: Christian Brauner <brauner@kernel.org>
+To: Jan Kara <jack@suse.cz>
+Cc: linux-fsdevel@vger.kernel.org, 
+ Andreas Gruenbacher <agruenba@redhat.com>, gfs2@lists.linux.dev, 
+ Mike Marshall <hubcap@omnibond.com>, 
+ Martin Brandenburg <martin@omnibond.com>, devel@lists.orangefs.org, 
+ Dave Kleikamp <shaggy@kernel.org>, jfs-discussion@lists.sourceforge.net, 
+ Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org, 
+ David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
+ linux-afs@lists.infradead.org, Miklos Szeredi <miklos@szeredi.hu>, 
+ fuse-devel@lists.linux.dev, linux-block@vger.kernel.org, 
+ Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
+ linux-nfs@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>, 
+ Jaegeuk Kim <jaegeuk@kernel.org>, linux-fscrypt@vger.kernel.org
+In-Reply-To: <20261123085601.21199-1-jack@suse.cz>
+References: <20261123085601.21199-1-jack@suse.cz>
+Subject: Re: [PATCH v3 0/13] fs: Various I_DIRTY_* state handling fixes
+Message-Id: <20261202-korallen-unabsehbar-helft-97c2e9bd4c9c@brauner>
+Date: Wed, 02 Dec 2026 09:30:42 +0100
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -99,34 +68,62 @@ List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-04696
 
-From: Eric Curtin <eric.curtin@docker.com>
+On Mon, 23 Nov 2026 10:00:35 +0100, Jan Kara wrote:
+> this series is a result of my audit of I_DIRTY_* state handling fixes. Over the
+> years some pointless code or code with smaller or larger bugs has accumulated
+> in filesystems around handling of inode dirty state. In particular testing
+> for I_DIRTY_PAGES is very subtle (and racy without holding i_lock), some places
+> forget that I_DIRTY_TIME also means inode has dirty metadata etc. So this
+> patch set removes direct checks of dirtiness state from filesystems and either
+> change them to directly testing PAGECACHE_TAG_DIRTY or to a helper function
+> which performs appropriate dirtiness check reliably. I think this has gathered
+> enough feedback to enter VFS tree now.
+> 
+> [...]
 
-With arm64 boot-time page size selection PAGE_SIZE is not a compile-time
-constant, so it cannot be used in BUILD_BUG_ON().
+Applied to the vfs-7.5.writeback branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.writeback branch should appear in linux-next soon.
 
-Check DLM_MAX_SOCKET_BUFSIZE against PAGE_SIZE_MIN in
-dlm_lowcomms_new_msg() so that the message buffer fits in a page for
-every supported page size.
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
-No functional change for compile-time page sizes.
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
 
-Signed-off-by: Eric Curtin <eric.curtin@docker.com>
----
- fs/dlm/lowcomms.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
 
-diff --git a/fs/dlm/lowcomms.c b/fs/dlm/lowcomms.c
-index 3929b164dc0d..d991a47d8392 100644
---- a/fs/dlm/lowcomms.c
-+++ b/fs/dlm/lowcomms.c
-@@ -1266,7 +1266,7 @@ struct dlm_msg *dlm_lowcomms_new_msg(int nodeid, int len, char **ppc,
- 
- 	if (len > DLM_MAX_SOCKET_BUFSIZE ||
- 	    len < sizeof(struct dlm_header)) {
--		BUILD_BUG_ON(PAGE_SIZE < DLM_MAX_SOCKET_BUFSIZE);
-+		BUILD_BUG_ON(PAGE_SIZE_MIN < DLM_MAX_SOCKET_BUFSIZE);
- 		log_print("failed to allocate a buffer of size %d", len);
- 		WARN_ON_ONCE(1);
- 		return NULL;
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.writeback
+
+[01/13] bdev: Drop pointless loop from blkdev_flush_mapping()
+        https://git.kernel.org/vfs/vfs/c/ad65f26a4d9d
+[02/13] xfs: Drop pointless I_DIRTY_PAGES check in xfs_can_free_cowblocks()
+        https://git.kernel.org/vfs/vfs/c/7fd3a7d32e05
+[03/13] orangefs: Check PAGECACHE_TAG_DIRTY instead of I_DIRTY_PAGES inode state
+        https://git.kernel.org/vfs/vfs/c/966cc230ee14
+[04/13] fs: Provide inode_is_dirty() helper
+        https://git.kernel.org/vfs/vfs/c/f0a63a136559
+[05/13] jfs: Use inode_is_dirty() in jfs_fsync()
+        https://git.kernel.org/vfs/vfs/c/8a9e30dfe67f
+[06/13] gfs2: Avoid racy dirtiness check in gfs2_fsync()
+        https://git.kernel.org/vfs/vfs/c/f39090624122
+[07/13] fuse: Use inode_is_dirty() check in fuse_evict_inode()
+        https://git.kernel.org/vfs/vfs/c/a28313a320a9
+[08/13] fs: Provide inode_or_folios_dirty() helper
+        https://git.kernel.org/vfs/vfs/c/a97fc22490cb
+[09/13] gfs2: Fix dirtiness checks in gfs2_write_inode() and evict_linked_inode()
+        https://git.kernel.org/vfs/vfs/c/bf75fbb61590
+[10/13] afs: Use inode_or_folios_dirty() in afs_evict_inode()
+        https://git.kernel.org/vfs/vfs/c/d7119953e3ad
+[11/13] nfsd: Use inode_or_folios_dirty() for dirtiness check in wait_for_concurrent_writes()
+        https://git.kernel.org/vfs/vfs/c/2033323e6063
+[12/13] fscrypt: Use inode_or_folios_dirty() instead of explicit state check
+        https://git.kernel.org/vfs/vfs/c/42d96db8d6da
+[13/13] fs: Use inode_or_folios_dirty() in __inode_lru_list_add()
+        https://git.kernel.org/vfs/vfs/c/ed23fd396ee9
+
