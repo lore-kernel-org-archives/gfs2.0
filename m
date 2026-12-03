@@ -1,55 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319174;
-	b=I5RDiJ+HLNgr83G99ulBezC0/53Xq7K8EM/iI1KB6G4rbxeMOjbLTU1RD5b02fs8dd3h
-	 /RfSEsVamhn2YQchbz+L4raQ/q4/86FAjlJg1vAU8yCfrq0MnunktRjnVB8oUF6JvMhYj
-	 dfm922ZHvjsYWqw1VX39H4js+zq/GWOvTORpc9+5C+Cr7zpm1RW2KpD1E5qJATfZHD0Wm
-	 HzvPoCFGlauMZbHr7nFA8gtxVq3cyjQA/om+Z6RPjmvVBRLWkJot2Qm2iAcraQ2nZHLso
-	 cEHS+JTP2hIcq2Bz6WseKpzJbrUXBcXtLVtiF1sGCDTFv+vz7SxieabIx1+P1WKeJPA==
+	t=1796327557;
+	b=H4H8wVcM35zeJQKtZN0EJvK/n3YzsVtS6UVdPNRFOulCfcj+imif1rZcwi/3LRZEL5Ec
+	 +/bjmSxoBtk2v27c9zZSw2Zfm7p3ZlZE/ku6mfdiuBJcNI7xacioiWP/j62TdmT9pdWfM
+	 V9Sa03nxR4QNqpZ2J+7jcZ4iatvxRg4QW1sLbxqN8NACUZB1wqWOmkcbLtW70wpoQOpJG
+	 /cM/WRymbsQxB33wSyfBxDowPeunTesRCgJ00tQb42bdgwlVzkXGInNKztf7nnecu0vfx
+	 0p1YN9rkizEGG3JX7aHvPfgbsJGW/TkejoGUZ4nIUI+/2OR/KOKnWm8iLy8CzXuHRUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319174;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=oLLjPvL5YGMaKyXXMO6awPOcwHK/CIYHNoNoqcpDqww=;
-	b=QWXgG8Lo3SHLnBR9kYW14MIamo7SUrujPpljwFmvc8xjmimz/6EiocsVhsn0Vbzacz9o
-	 lFAhwaFCSOLqY3EMYCUZ3oyNhSxDdydX8NeL0LSwcAVncPxE/zkBZXvS5Lm0ykAncmMI2
-	 0sLnerSNyAJhTSHUKSIkCKzZ+UliknKjuMwBiKdwO17fxFZflxVpHK3pTT/oPuqta9/94
-	 87Vp+iPSv+jO8nNWAtfDGAP/+CrI7CbMWy7+o2ReOMd5mCVJrdRcaoNN+EesYNaKi+puz
-	 r6bLx4P88lyh3Kesw8DyOlq9ehioR6HgCPmf3mV770a8skAIbbsV8ELpjH01aO7Ldlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796327557;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1jW545n1rDryvmilduJ0NNpMxL3/5uB90FbGFQWL5s8=;
+	b=DnLCvj2Mwhv8+CCrSnas8u6384IDUpoc1zjm6WdcmTbOxYZEBsxKLqaw9jmXHschhWYy
+	 UkPYR6XjVfqZ0LXV9e5wDQDAQIwxgC4QHxu+3kshuBTYyfxJA0VvKCmMDK7zi/XaZakyA
+	 ehCrxVbmER2dvFOI0RBSzW5TesZ9ONVhlWxGsohIOj142qZEslnIhGMTAVuor2nvYIW9/
+	 EXkFAFcYS4O8STUxdt2A+gSDIjmg8pODfRJDmt3+kUs9NMhSyc1W0HMgiag05ndtPcYBE
+	 F+PrbqRIfLsc34Kd1ZN1bK+hnzV4Gvw/BusaRFdTG7Clmao6KGAwJaz+JdtikcVQB1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NKD/al73";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=oopzL0oh;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=sUzdw35n;
+	arc=none smtp.remote-ip=125.209.209.21
+Received: from cvsmtppost103.wmail.worksmobile.com (cvsmtppost103.wmail.worksmobile.com [125.209.209.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34661606A322
-	for <gfs2@lists.linux.dev>; Thu,  3 Dec 2026 17:32:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA672606A322
+	for <gfs2@lists.linux.dev>; Thu,  3 Dec 2026 19:52:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA672606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKD/al73
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC4F11F000C1;
-	Thu,  3 Dec 2026 17:32:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796319174;
-	bh=oLLjPvL5YGMaKyXXMO6awPOcwHK/CIYHNoNoqcpDqww=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NKD/al73C/tCcKNb8aPE0PlnN/RSh6CsCJhRY/qseau4Oniozo2ChNWp9fHt1p35f
-	 Zy99wXTKXPQu0eZIW5WiB09M+0UJhZu6YnqQpEEEY/n1MkS/fVStNJX7JdiXuATKiv
-	 AwQ1v+9C+wWtpDulq06KpfAexDZXWjNJSjZbRQQQkzCCGoSiB34bU1yD7rpm8InD0a
-	 vs82geDM4ro9i0Rh++BOLKwDCxn9b4DSOmnc3nINhUQ5LK1BFY95tGajdYtkfYvxJV
-	 t9nA9ORe6doPJecyunTu0ThtWv4A8ULCby2yf/wKX/jXQmoM2jOcJuQDpQeWncyps3
-	 rEPGXRJY/b6wA==
-Message-ID: <sashiko-outbox-248265@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] gfs2: validate log descriptor tag counts during replay
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kyuwon Cho" <kyuwon.cho@skku.edu>, "Andreas Gruenbacher" <agruenba@redhat.com>
-Cc: "David Teigland" <teigland@redhat.com>, "Steven Whitehouse" <swhiteho@redhat.com>, gfs2@lists.linux.dev
-In-Reply-To: <179620509057.2012504.1338760759852960966@skku.edu>
-References: <179620509057.2012504.1338760759852960966@skku.edu>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 17:32:53 +0000
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=oopzL0oh;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=sUzdw35n
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796327555;
+	bh=jpwX9hp7tMhiBc8fqiiJtazPNBR/Gc2b42qScABRMLU=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=oopzL0oh+iNOk/68H/saEm8of/w1G1nP3lJgQEAsOW2CcdehYFEFNNMtnfVPLSkBb
+	 fyinUDKU9fmWrqjWbmhN/1sn2SBy5ODGW8exozVhMHq1de6cgSklofyn0v0V3qTmoB
+	 AGKRVn3z4+WcFUlshvjN4DypPWznlbE2nwpYrMxz3HmRO7M/Ogy9vU/BvQOKziaqAR
+	 L099tT9xz4hL+sri/IgnZoH/i3EDbNfRFENM3nzXWMfmVuHQ3CdweruH5aeUvYA6go
+	 uWv/J4Iv2AIw6G6gKrkDMc8ByzjDrW+IjGlYN2VfylyhhbLMe2Fs5cqDcjZQWtE8jL
+	 4rxeI4es9TeJg==
+Received: from kr1-hmac-real-5 ([10.174.201.129])
+  by cvsmtppost103.wmail.worksmobile.com with ESMTP id aekef2CgR5GC4axtOH6RDw
+  for <gfs2@lists.linux.dev>;
+  Thu, 03 Dec 2026 19:52:35 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796327555; bh=jpwX9hp7tMhiBc8fqiiJtazPNBR/Gc2b42qScABRMLU=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=sUzdw35ng/tPNGFp4bkyUTteF8QcJz5b9sraVTRBhRgEoqaCxP1KMlJgKu/K2qr6G
+	 PNOdikHS+zaViFdwVglT48jBzj+2sm/kBF/UpH/KxMu+8yGJTbe9J351z20wIsehJs
+	 +TuZBeIqchGoQQ5PW4t3W5cNmHvDzIU28k6VhjygktZx+tp4dZOKCYBpwQrr9UPStp
+	 yv3wzRaJMAa5qZqDiu1BgEAbtaH3ZREwbHf6fz4fHtgAYBd8bvXZOES4xF6P/Xc/bN
+	 6zmECP+rVSRu/ZrWMVdMCn07vTKx2Eu7EEVwLeRVSCWEDxjFd9ZaTBH4gXNSLqUbcP
+	 p1qISAv5M32BA==
+X-Session-ID: N5wZ1A+GR7iX06jPZ46ekg
+X-Works-Send-Opt: w/YXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjApYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: VqKlKoMlFqJZ+Hm9Fxu9+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id N5wZ1A+GR7iX06jPZ46ekg
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Thu, 03 Dec 2026 19:52:35 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Andreas Gruenbacher <agruenba@redhat.com>
+Cc: David Teigland <teigland@redhat.com>,
+	Steven Whitehouse <swhiteho@redhat.com>,
+	sashiko-reviews@lists.linux.dev,
+	gfs2@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] gfs2: validate log descriptor tag counts during replay
+Date: Fri,  4 Dec 2026 04:52:34 +0900
+Message-ID: <179632380570.3852104.9882872917590234700@skku.edu>
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -58,90 +87,76 @@ List-Subscribe: <mailto:gfs2+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] gfs2: pass-0 bypass of ld_length checks in
-  buf/databuf_lo_scan_elements()
-- [Low] gfs2: missing Fixes trailer for databuf_lo_scan_elements()
-  introduction
---
+Journal replay trusts ld_data1 as the number of metadata or journaled-data
+tags stored after a log descriptor. A corrupt journal can advertise more
+tags than fit in the descriptor block, making the replay scanners read
+beyond the buffer.
 
-commit b9181f77fc6ab1c6472787275e362b8ec88cc766
-Author: Kyuwon Cho <kyuwon.cho@skku.edu>
+Validate the format-specific tag capacity and the exact descriptor length
+before the replay-pass check. Besides protecting the tag scan in pass 1,
+this prevents pass 0 from advancing with an invalid or zero ld_length.
 
-> gfs2: validate log descriptor tag counts during replay
->
-> Journal replay trusts ld_data1 as the number of metadata or
-> journaled-data tags stored after a log descriptor. A corrupt journal can
-> advertise more tags than fit in the descriptor block, making the replay
-> scanners read beyond the buffer.
->
-> Check the format-specific tag capacity and require ld_length to account
-> for exactly the descriptor and its payload blocks. Reject malformed
-> descriptors before scanning their tags.
->
-> Fixes: b3b94faa5fe5 ("[GFS2] The core of GFS2")
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+Fixes: b3b94faa5fe5 ("[GFS2] The core of GFS2")
+Fixes: 18ec7d5c3f43 ("[GFS2] Make journaled data files identical to normal files on disk")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+Changes in v2:
+- Perform the length checks in pass 0 as well as pass 1, as suggested by
+  the Sashiko review.
+- Add the introducing commit for databuf_lo_scan_elements() to Fixes.
 
-[Severity: Low]
-Since this also fixes missing validation in databuf_lo_scan_elements(),
-which was added later than b3b94faa5fe5 ("[GFS2] The core of GFS2"),
-should this also include:
+v1: https://lore.kernel.org/all/179620509057.2012504.1338760759852960966@skku.edu/
 
-  Fixes: 18ec7d5c3f43 ("[GFS2] Make journaled data files identical to norma=
-l files on disk")
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
 
-> diff --git a/fs/gfs2/lops.c b/fs/gfs2/lops.c
-> index 657edd406dd1c..57220afac0912 100644
-> --- a/fs/gfs2/lops.c
-> +++ b/fs/gfs2/lops.c
-> @@ -792,6 +792,9 @@ static int buf_lo_scan_elements(struct gfs2_jdesc *jd=
-, u32 start,
-> =20
->  	if (pass !=3D 1 || be32_to_cpu(ld->ld_type) !=3D GFS2_LOG_DESC_METADATA)
->  		return 0;
-> +	if (blks > buf_limit(sdp) ||
-> +	    be32_to_cpu(ld->ld_length) !=3D blks + 1)
-> +		return -EIO;
-> =20
->  	gfs2_replay_incr_blk(jd, &start);
-> =20
-> @@ -1000,6 +1003,7 @@ static int databuf_lo_scan_elements(struct gfs2_jde=
-sc *jd, u32 start,
->  				    __be64 *ptr, int pass)
->  {
->  	struct gfs2_glock *gl =3D gfs2_inode_glock(jd->jd_inode);
-> +	struct gfs2_sbd *sdp =3D GFS2_SB(jd->jd_inode);
->  	unsigned int blks =3D be32_to_cpu(ld->ld_data1);
->  	struct buffer_head *bh_log, *bh_ip;
->  	u64 blkno;
-> @@ -1008,6 +1012,9 @@ static int databuf_lo_scan_elements(struct gfs2_jde=
-sc *jd, u32 start,
-> =20
->  	if (pass !=3D 1 || be32_to_cpu(ld->ld_type) !=3D GFS2_LOG_DESC_JDATA)
->  		return 0;
-> +	if (blks > databuf_limit(sdp) ||
-> +	    be32_to_cpu(ld->ld_length) !=3D blks + 1)
-> +		return -EIO;
+A reproducer is available on request.
 
-[Severity: Medium]
-Can a malformed descriptor bypass the new ld_length check during pass 0?
+ fs/gfs2/lops.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-Both buf_lo_scan_elements() and databuf_lo_scan_elements() return 0 on
-pass !=3D 1 before checking blks and ld_length.  gfs2_recover_func() runs
-foreach_descriptor() with pass =3D 0 first, where it advances start by the
-unvalidated ld->ld_length right after lops_scan_elements() returns 0.
+diff --git a/fs/gfs2/lops.c b/fs/gfs2/lops.c
+index 657edd406dd1..61cc39db4437 100644
+--- a/fs/gfs2/lops.c
++++ b/fs/gfs2/lops.c
+@@ -790,7 +790,12 @@ static int buf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
+ 	u64 blkno;
+ 	int error = 0;
+ 
+-	if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_METADATA)
++	if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_METADATA)
++		return 0;
++	if (blks > buf_limit(sdp) ||
++	    be32_to_cpu(ld->ld_length) != blks + 1)
++		return -EIO;
++	if (pass != 1)
+ 		return 0;
+ 
+ 	gfs2_replay_incr_blk(jd, &start);
+@@ -1000,13 +1005,19 @@ static int databuf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
+ 				    __be64 *ptr, int pass)
+ {
+ 	struct gfs2_glock *gl = gfs2_inode_glock(jd->jd_inode);
++	struct gfs2_sbd *sdp = GFS2_SB(jd->jd_inode);
+ 	unsigned int blks = be32_to_cpu(ld->ld_data1);
+ 	struct buffer_head *bh_log, *bh_ip;
+ 	u64 blkno;
+ 	u64 esc;
+ 	int error = 0;
+ 
+-	if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_JDATA)
++	if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_JDATA)
++		return 0;
++	if (blks > databuf_limit(sdp) ||
++	    be32_to_cpu(ld->ld_length) != blks + 1)
++		return -EIO;
++	if (pass != 1)
+ 		return 0;
+ 
+ 	gfs2_replay_incr_blk(jd, &start);
+-- 
+2.43.0
 
-With ld_length =3D=3D 0 on a corrupt metadata or journaled-data descriptor,
-foreach_descriptor() never advances start and loops forever while holding
-sdp->sd_freeze_mutex, sdp->sd_log_flush_lock, and JDF_RECOVERY, hanging
-mount and unmount.
-
-Checking ld_type first, validating blks and ld_length, and only then
-returning 0 when pass !=3D 1 would reject malformed descriptors during
-pass 0 before foreach_descriptor() uses ld_length.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179620509057.201250=
-4.1338760759852960966@skku.edu?part=3D1
