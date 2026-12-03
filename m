@@ -1,97 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.83.148.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.74
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292875;
-	b=Gd51adfFHdY6yaSfhOiKUSj8n+/35kHZNWIID/k0Yzo6hRaH0rIkcCCtpOt/O5/r5duA
-	 QdJsxJCOjwseoT9KRHQy0PQBcePDxP/lPEAJBrxmeyryAQrmFBNcNYmlNWb6GRHA6l1Az
-	 W0OOqVp6hPJx7aPAa/T3M0ISs6+FF6WWJamv9uTCPhAbaW57tArAE9J4t0O1tsIw/2FwU
-	 Fh7ZHPetPeR0WXGFX6pjtvKKallFdkSlp8OzQ4hI1jLZV4CLaClmad7MbdUNByrMSRQ2R
-	 YfjC+3GL6eG89CZPg2gWsWc1SzOFh1EOx04yy69nPi+5Rv9ZV8keeaiGy4vHM2E7bUg==
+	t=1796316367;
+	b=L0WlSmDQy9whLzqFk5zyb0sSvdbkqKqAVVBYtfsC0L/YiosU+horL3CYSxvjH4ugTe9k
+	 lxtfN0VVjlDnBnNdPxkkWiBsXvAD6+qHqZAEfkMvwJXKprBGP09d3Kc6pgUWHHqhSdNU3
+	 RDGcr0LKgbNjv3PhcZwQib8T0re6gBehJXg5gIf+GP2JjTUJVL10mVW8Eum4ZGkRTTR6G
+	 87plvmanYqJKLckXlgqXl9/sXf4t+L+U/whOfqiHiiOiV3dU3FahSH8nDWFWsm4FOmQBH
+	 UIZSZpXi74+eUijOAaKX9xTp4T8nda5uRZ7Lujbt0YWu0EKa40Z0hId2nX4RCH0A+/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292875;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:X-Originating-IP:X-ClientProxiedBy:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316367;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=1jtFTpZ/L7WYZ/I3mHgw6LoYGTPCC2fWFXFsZ3A2Skk=;
-	b=pjmE/qJswAiKu1BJQupvMn/c6cDlJhT1uVvRrm5UsSqSxMk/toqBLy6x5GDUSLSCgZkf
-	 vVWCzmYBoGSIxill+G60vjl3YwwjuJRcuyNqn/A3PL3CiV2e8Srm21KTAS1arXuVy+xIi
-	 URi3il1+WZv+h3RbemnqtrsMiNxVow3uKNM9ueqz00fwdzIao0DfkcAyeEX7eYo5x36Uw
-	 T+v05qPSWLXbhD4KM0yCIOeBBnt9lrDccZCMf1bczv9p5kMqsoFDBv1d7OPB8+inrFIhd
-	 ocruPSE0v9M8Gt+3PcCu7yzz+psHysU0eXmnL1pqhfh/6PHiSQelQ3CRe+UtJWcPIbQ==
+	bh=PZfCedQcPVNuoRxf3VrTdNTlA03LDBkAU51OzIG9x9g=;
+	b=fhX/7cut5BcfhiIX8KJzigVjf7RsKlsTSJR21+GyLPkUpMS4oZLrMeNCbkT52s53Pe6w
+	 cofDDCjZHf1tgIGqUCiQp/ONrHdkBXv06/eq1HMnn9BmYkMN9FuPPp4xDrBESZkunD6Di
+	 DFZbXWcqoqpnnKafasu35m9JUPAWfzmjzhXrKls+hFWZ8DfJhnsl0VKk5xKXN6ydG0lNr
+	 vPBS+w24ZkHOhBRHsNcQ1WifZWDQNTe/ebE0zZ27zHNNXcHs0yDDz0LeFgaOiG8dSgY6a
+	 zv5+fymOBuhNYXR+Nmd+kjMDcN9Ytk6pqxoM+o67ELo8dd8u7wK3chCDFCncOcezS1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.it;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=lqC0j2YJ;
-	arc=none smtp.remote-ip=35.83.148.184
-Received: from pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.83.148.184])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=LwCnM8Ov;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b="pJ/pm8Qt";
+	arc=none smtp.remote-ip=125.209.209.74
+Received: from cvsmtppost106.wmail.worksmobile.com (cvsmtppost106.wmail.worksmobile.com [125.209.209.74])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEDA960A2614;
-	Thu,  3 Dec 2026 10:14:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEDA960A2614
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41478606A32D
+	for <gfs2@lists.linux.dev>; Thu,  3 Dec 2026 16:46:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41478606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=lqC0j2YJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1796292872; x=1827828872;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=1jtFTpZ/L7WYZ/I3mHgw6LoYGTPCC2fWFXFsZ3A2Skk=;
-  b=lqC0j2YJ6KqBmM5/uaCwnrNMRjrZGYAPYLfuaV6Ihgz0PHlhPdv/3TRd
-   hlb/Nm6bgunnfVeIofLDX78kqzysCgnWXyYVhyk1A31e/x0DKFuGlZrfY
-   aWgVgfJeDZfXIyWDlbLg+g3VSWQgQjmI1p5V31LVXQJkzBrtCykQH5MV4
-   A4MUwDh9h97xHPmgCKJvnTE5WwFoO2O8ASc26qK5SNTzyag1bErCeqhVp
-   pHeAe4iXES7ZB8PQMZc/T97FsaKIqcoifIjgAB4hYtv5skS0ulWqTv0mR
-   nEImcBBevbyWpHHraKUDhOxrGQMpEr/Twd62twdQYXY55UGHwr72P4N99
-   w==;
-X-CSE-ConnectionGUID: wuCsT05sTcGaDFZ8EFmylQ==
-X-CSE-MsgGUID: X1dxy3eGTiKaii4tMeF4iQ==
-X-IronPort-AV: E=Sophos;i="6.27,248,1787011200"; 
-   d="scan'208";a="35597619"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 10:14:28 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:13496]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.11.100:2525] with esmtp (Farcaster)
- id 3d1a0b1d-87df-4611-bd97-096c699b2920; Thu, 3 Dec 2026 10:14:27 +0000 (UTC)
-X-Farcaster-Flow-ID: 3d1a0b1d-87df-4611-bd97-096c699b2920
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 3 Dec 2026 10:14:27 +0000
-Received: from dev-dsk-dipiets-1b-77b833da.eu-west-1.amazon.com
- (10.253.66.177) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Thu, 3 Dec 2026
- 10:14:20 +0000
-From: Salvatore Dipietro <dipiets@amazon.com>
-To: <pfalcato@suse.de>
-CC: <abuehaze@amazon.com>, <agruenba@redhat.com>, <akpm@linux-foundation.org>,
-	<alisaidi@amazon.com>, <almaz.alexandrovich@paragon-software.com>,
-	<apopple@nvidia.com>, <blakgeof@amazon.com>, <brauner@kernel.org>,
-	<byungchul@sk.com>, <cem@kernel.org>, <david@kernel.org>, <dgc@kernel.org>,
-	<dipietro.salvatore@gmail.com>, <dipiets@amazon.com>, <dipiets@amazon.it>,
-	<djwong@kernel.org>, <dlemoal@kernel.org>, <exfat@lists.linux.dev>,
-	<fuse-devel@lists.linux.dev>, <gfs2@lists.linux.dev>, <gourry@gourry.net>,
-	<hyc.lee@gmail.com>, <jack@suse.cz>, <joshua.hahnjy@gmail.com>,
-	<jth@kernel.org>, <kirill@shutemov.name>, <liam@infradead.org>,
-	<linkinjeon@kernel.org>, <linux-fsdevel@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
-	<linux-xfs@vger.kernel.org>, <ljs@kernel.org>, <matthew.brost@intel.com>,
-	<mhocko@suse.com>, <miklos@szeredi.hu>, <naohiro.aota@wdc.com>,
-	<ntfs3@lists.linux.dev>, <ntfs@lists.linux.dev>, <rakie.kim@sk.com>,
-	<ritesh.list@gmail.com>, <rppt@kernel.org>, <rvvandan@amazon.com>,
-	<ryan.roberts@arm.com>, <sj1557.seo@samsung.com>, <surenb@google.com>,
-	<vbabka@kernel.org>, <viro@zeniv.linux.org.uk>, <willy@infradead.org>,
-	<ying.huang@linux.alibaba.com>, <yuezhang.mo@sony.com>, <ziy@nvidia.com>
-Subject: Re: [PATCH 0/2] mm, iomap: account dirty at page granularity for per-block dirty folios
-Date: Thu, 3 Dec 2026 10:14:00 +0000
-Message-ID: <20261203101400.257462-1-dipiets@amazon.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <avdg_Q08T-ilyNmK@pedro-suse.tail5790ac.ts.net>
-References: <avdg_Q08T-ilyNmK@pedro-suse.tail5790ac.ts.net>
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=LwCnM8Ov;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=pJ/pm8Qt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796316364;
+	bh=PDai9fgI0d4DoAbC4YfCTCiPD4vJZAJjMhT4kMlFTa4=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=LwCnM8Ovu6fMdtUdyTbTbR4g68bToCJ7e5h9n2+7Rl9BsyHZke5aXsAzOood3TUsc
+	 ni60Nf83ziaeG1e3xsDQBC3uoTkErXLIrD9/rheqjIzZSeRIgYwwfdtmbMsJ8IpYa8
+	 ElTnOyZ0vp9mOFzhELIygBWLBulD6w17WxAESbFaSC2I7jvtsdebf0uqUzfvbyX0dN
+	 6tYCEcJZdpSb+3QqhKHKbtpdcDYL0QLqUXEbD6sFqEuUt3Eh0FEof9u9yC2fMVjjXJ
+	 OWrnDT/PKEvwhOsoFmYLaO1W6E0Q4PFh5ctSgiDOA2xag/hmJont4RzRYAgS5iHc2n
+	 aF2qwNX5qsHiQ==
+Received: from kr1-hmac-real-5 ([10.174.201.129])
+  by cvsmtppost106.wmail.worksmobile.com with ESMTP id JewUBtb4SQ6eEX8SrfRzAw
+  for <gfs2@lists.linux.dev>;
+  Thu, 03 Dec 2026 16:46:04 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796316364; bh=PDai9fgI0d4DoAbC4YfCTCiPD4vJZAJjMhT4kMlFTa4=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=pJ/pm8QtADTehQy9J4oOgMY/hkZ9lCOOOwVBmVLLaS0Eg3WMVnNo5xBU03utRy0F9
+	 7UAF7os7/XvRpD4sVmqrSf8hhVxHCmyQpmq6GGxESQF8r6yZ3oqIZuAQZcw1bdOtIE
+	 pVwCcTD6qmWwsQbIqJpQFqu3d3QoXAh3F2ZRsLcM/CkVKmua/oZL+cGgVsBlvI5XqN
+	 8FuqOq9nofqXgyvqYeHr0iyACa39GXxtIXBCiZDx3SG9vIuOLUnc1wOeNpvgd3yE2v
+	 3cl/9Rtev/rwcUAJcl51wij1ylqRP9TzgdJG3FRyubrYUvcNTzCBa8vav6hoVEKEFd
+	 Nf89TTXwhh2Jg==
+X-Session-ID: uoAvzpeNTuepRI4ZA3qA6w
+X-Works-Send-Opt: w/nXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAkYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: Idn/KoMlFqJZ+HmdFovq+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp103.wmail.worksmobile.com with ESMTP id uoAvzpeNTuepRI4ZA3qA6w
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Thu, 03 Dec 2026 16:46:04 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Andreas Gruenbacher <agruenba@redhat.com>
+Cc: David Teigland <teigland@redhat.com>,
+	Steven Whitehouse <swhiteho@redhat.com>,
+	gfs2@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] gfs2: validate log descriptor tag counts during replay
+Date: Fri,  4 Dec 2026 01:46:03 +0900
+Message-ID: <179620509057.2012504.1338760759852960966@skku.edu>
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -101,33 +87,89 @@ List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Fri, Nov 13, 2026 at 07:13 PM, Pedro Falcato wrote:
-> I think you'll face strong resistance to any of these options.
+Journal replay trusts ld_data1 as the number of metadata or
+journaled-data tags stored after a log descriptor. A corrupt journal can
+advertise more tags than fit in the descriptor block, making the replay
+scanners read beyond the buffer.
 
-That's fair, and I'm not pushing any of them.  They are just some
-tests we ran to understand the problem, not a proposal.
+Check the format-specific tag capacity and require ld_length to account
+for exactly the descriptor and its payload blocks. Reject malformed
+descriptors before scanning their tags.
 
-I'd like ideas from the community on how this should be fixed.  In
-the fio test the regression cuts write throughput by 59% (from 9,984
-to 4,061 IOPS), and anything that reads files sequentially and then
-rewrites them in place with small writes can hit it.  
-The fio reproducer is in [1].
+Fixes: b3b94faa5fe5 ("[GFS2] The core of GFS2")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
 
-What approach would you suggest to fix this?
+The reproducers mount crafted GFS2 images with a dirty journal whose
+single-block metadata or JDATA descriptor claims 8192 tags. Mounting the
+images and replaying their journals requires root in the initial namespace.
 
-Thanks,
-Salvatore
+The decoded JDATA trace is:
 
-[1] https://lore.kernel.org/linux-mm/20261027112702.3747009-1-dipiets@amazon.it/T/#m3e489f6e0f25f3499b1e95f36eecd4e346324342
+  BUG: KASAN: use-after-free in databuf_lo_scan_elements (fs/gfs2/lops.c:1019)
+  Workqueue: gfs2_recovery gfs2_recover_func
+  Call Trace:
+   dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
+   print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
+   kasan_report (mm/kasan/report.c:595)
+   databuf_lo_scan_elements (fs/gfs2/lops.c:1019)
+   gfs2_recover_func.cold (fs/gfs2/lops.h:72 fs/gfs2/recovery.c:241 fs/gfs2/recovery.c:510)
+   process_one_work (kernel/workqueue.c:3497)
 
+The decoded metadata trace is:
 
+  BUG: KASAN: use-after-free in buf_lo_scan_elements (fs/gfs2/lops.c:795)
+  Workqueue: gfs2_recovery gfs2_recover_func
+  Call Trace:
+   dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
+   print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
+   kasan_report (mm/kasan/report.c:595)
+   buf_lo_scan_elements (fs/gfs2/lops.c:795)
+   gfs2_recover_func.cold (fs/gfs2/lops.h:72 fs/gfs2/recovery.c:241 fs/gfs2/recovery.c:510)
+   process_one_work (kernel/workqueue.c:3497)
 
-AMAZON DEVELOPMENT CENTER ITALY SRL, viale Monte Grappa 3/5, 20124 Milano, Italia, Registro delle Imprese di Milano Monza Brianza Lodi REA n. 2504859, Capitale Sociale: 10.000 EUR i.v., Cod. Fisc. e P.IVA 10100050961, Societa con Socio Unico
+The patch was tested on v7.4-rc5 and rebased onto GFS2 commit
+2e177e272b59 ("gfs2: fix withdraw after SDF_JOURNAL_LIVE clearing").
 
+ fs/gfs2/lops.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
+diff --git a/fs/gfs2/lops.c b/fs/gfs2/lops.c
+index 657edd406dd1..57220afac091 100644
+--- a/fs/gfs2/lops.c
++++ b/fs/gfs2/lops.c
+@@ -792,6 +792,9 @@ static int buf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
+ 
+ 	if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_METADATA)
+ 		return 0;
++	if (blks > buf_limit(sdp) ||
++	    be32_to_cpu(ld->ld_length) != blks + 1)
++		return -EIO;
+ 
+ 	gfs2_replay_incr_blk(jd, &start);
+ 
+@@ -1000,6 +1003,7 @@ static int databuf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
+ 				    __be64 *ptr, int pass)
+ {
+ 	struct gfs2_glock *gl = gfs2_inode_glock(jd->jd_inode);
++	struct gfs2_sbd *sdp = GFS2_SB(jd->jd_inode);
+ 	unsigned int blks = be32_to_cpu(ld->ld_data1);
+ 	struct buffer_head *bh_log, *bh_ip;
+ 	u64 blkno;
+@@ -1008,6 +1012,9 @@ static int databuf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
+ 
+ 	if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_JDATA)
+ 		return 0;
++	if (blks > databuf_limit(sdp) ||
++	    be32_to_cpu(ld->ld_length) != blks + 1)
++		return -EIO;
+ 
+ 	gfs2_replay_incr_blk(jd, &start);
+ 	for (; blks; gfs2_replay_incr_blk(jd, &start), blks--) {
+-- 
+2.43.0
 
