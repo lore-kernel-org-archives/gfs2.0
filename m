@@ -1,56 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.83.148.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796282797;
-	b=TzbU59p4cqhse3Gk5HXCMAPXDNlw5erJp9kVZ0fUX1aoNz05hsV9mgBrBJHY4iavqCo6
-	 3WRuWwUfBgpoOiECPsVeJ0Vy7Ag+LAzpY+0exeF9XpWs2dYhPlfWwk9079ZvlFJfVMG+h
-	 oSCZKTI+S/0M8bKU4xtkD/46lWAyDIdYRb9QAHScqpgBXeO4qQophkRB0lXo+rDp3vzOG
-	 siKRcr6lsCKYdf6WDmdn9Zvh2OjYr4SxiDZcBYDweGhq6zOLhbmzuERbkjocVS3OmQFas
-	 br9sk6lKhT1kU2QIGzUQ4Hryx4R36gJihEt4VsvfZ0VieQLc16WfHpDzBu/7J2dYLCQ==
+	t=1796292875;
+	b=Gd51adfFHdY6yaSfhOiKUSj8n+/35kHZNWIID/k0Yzo6hRaH0rIkcCCtpOt/O5/r5duA
+	 QdJsxJCOjwseoT9KRHQy0PQBcePDxP/lPEAJBrxmeyryAQrmFBNcNYmlNWb6GRHA6l1Az
+	 W0OOqVp6hPJx7aPAa/T3M0ISs6+FF6WWJamv9uTCPhAbaW57tArAE9J4t0O1tsIw/2FwU
+	 Fh7ZHPetPeR0WXGFX6pjtvKKallFdkSlp8OzQ4hI1jLZV4CLaClmad7MbdUNByrMSRQ2R
+	 YfjC+3GL6eG89CZPg2gWsWc1SzOFh1EOx04yy69nPi+5Rv9ZV8keeaiGy4vHM2E7bUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796282797;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=nc6qRlrpzGXFGb9wgwVFftC5wBWmJswxzwLkwGqgIrU=;
-	b=vVa87HYzcIrMCD5nM5RMqbSHHBf2Qc+ZB6w2GkQA3Xejpbdb+nfysCLEXtjMbPAE9U0W
-	 utl5u40dYH0fn2ctECt6j5r9Uo7HHv9ylHXxVMFCkY+vP8AD9dintbccRge4qCjsWJZ4h
-	 ZqIa33gfbas5I5zCgmgy7EfLXoorxSmqXYF0ERq5Q2OqhNyNZHXP5IWaF4O3Kg0xT2i0v
-	 fdE8ibg8Vj6hXkvSSNuo0KbB4HtL2pP+nl6+KJJeVfARt8h79sQtWkH1o3jcTkZUY0KLZ
-	 xMXQaUdedUEuxYxwMpDncN+Ez0IrcEmpefP0crU8TM/N/RuGrXHh8jIInToNB+3L33A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292875;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:X-Originating-IP:X-ClientProxiedBy:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1jtFTpZ/L7WYZ/I3mHgw6LoYGTPCC2fWFXFsZ3A2Skk=;
+	b=pjmE/qJswAiKu1BJQupvMn/c6cDlJhT1uVvRrm5UsSqSxMk/toqBLy6x5GDUSLSCgZkf
+	 vVWCzmYBoGSIxill+G60vjl3YwwjuJRcuyNqn/A3PL3CiV2e8Srm21KTAS1arXuVy+xIi
+	 URi3il1+WZv+h3RbemnqtrsMiNxVow3uKNM9ueqz00fwdzIao0DfkcAyeEX7eYo5x36Uw
+	 T+v05qPSWLXbhD4KM0yCIOeBBnt9lrDccZCMf1bczv9p5kMqsoFDBv1d7OPB8+inrFIhd
+	 ocruPSE0v9M8Gt+3PcCu7yzz+psHysU0eXmnL1pqhfh/6PHiSQelQ3CRe+UtJWcPIbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDoYu4pd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.it;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=lqC0j2YJ;
+	arc=none smtp.remote-ip=35.83.148.184
+Received: from pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.83.148.184])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C2D3606A32C
-	for <gfs2@lists.linux.dev>; Thu,  3 Dec 2026 07:26:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEDA960A2614;
+	Thu,  3 Dec 2026 10:14:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEDA960A2614
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDoYu4pd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD06B1F000C1;
-	Thu,  3 Dec 2026 07:26:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796282797;
-	bh=nc6qRlrpzGXFGb9wgwVFftC5wBWmJswxzwLkwGqgIrU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JDoYu4pdr6iq9yx0naVsSowZ0mnoLf15OzR1NpZkkvXefQfICIdItAA8ySsj7gas/
-	 9MWKhE7ovc1HcgFWTa4k0OzXOHen0LyGl6wgVGENvGD+UKkeMQNvUbJ1bN/RLixHLe
-	 JjwZmlnQt3LOVJeFfpNPqzHM0zxqUbtyhvGp/8+dAhO9iWymTlfvl2av0/lbR1pw2f
-	 fn5EU5qoifln8OQ4m7/Krt3UWuF+5CFW6+P83cyypKwqEOrnC7yayDMIRXZOr7Rk44
-	 nuT5dSfzWXHEOfoAWphQ9+9MJ2XGKFKnwWc7AZEDpDP5WHfu1EI/SX8GR49RGIfKt/
-	 UA6fcnAl4HLzg==
-Message-ID: <sashiko-outbox-247289@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dlm: fix out-of-bounds read triggered by short rcom
- messages
-Reply-To: sashiko-reviews@lists.linux.dev
-To: xuehaolin@uniontech.com, aahringo@redhat.com, teigland@redhat.com
-Cc: gfs2@lists.linux.dev
-In-Reply-To: <20261203070904.510344-1-xuehaolin@uniontech.com>
-References: <20261203070904.510344-1-xuehaolin@uniontech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 07:26:36 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=lqC0j2YJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1796292872; x=1827828872;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=1jtFTpZ/L7WYZ/I3mHgw6LoYGTPCC2fWFXFsZ3A2Skk=;
+  b=lqC0j2YJ6KqBmM5/uaCwnrNMRjrZGYAPYLfuaV6Ihgz0PHlhPdv/3TRd
+   hlb/Nm6bgunnfVeIofLDX78kqzysCgnWXyYVhyk1A31e/x0DKFuGlZrfY
+   aWgVgfJeDZfXIyWDlbLg+g3VSWQgQjmI1p5V31LVXQJkzBrtCykQH5MV4
+   A4MUwDh9h97xHPmgCKJvnTE5WwFoO2O8ASc26qK5SNTzyag1bErCeqhVp
+   pHeAe4iXES7ZB8PQMZc/T97FsaKIqcoifIjgAB4hYtv5skS0ulWqTv0mR
+   nEImcBBevbyWpHHraKUDhOxrGQMpEr/Twd62twdQYXY55UGHwr72P4N99
+   w==;
+X-CSE-ConnectionGUID: wuCsT05sTcGaDFZ8EFmylQ==
+X-CSE-MsgGUID: X1dxy3eGTiKaii4tMeF4iQ==
+X-IronPort-AV: E=Sophos;i="6.27,248,1787011200"; 
+   d="scan'208";a="35597619"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 10:14:28 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:13496]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.11.100:2525] with esmtp (Farcaster)
+ id 3d1a0b1d-87df-4611-bd97-096c699b2920; Thu, 3 Dec 2026 10:14:27 +0000 (UTC)
+X-Farcaster-Flow-ID: 3d1a0b1d-87df-4611-bd97-096c699b2920
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 3 Dec 2026 10:14:27 +0000
+Received: from dev-dsk-dipiets-1b-77b833da.eu-west-1.amazon.com
+ (10.253.66.177) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Thu, 3 Dec 2026
+ 10:14:20 +0000
+From: Salvatore Dipietro <dipiets@amazon.com>
+To: <pfalcato@suse.de>
+CC: <abuehaze@amazon.com>, <agruenba@redhat.com>, <akpm@linux-foundation.org>,
+	<alisaidi@amazon.com>, <almaz.alexandrovich@paragon-software.com>,
+	<apopple@nvidia.com>, <blakgeof@amazon.com>, <brauner@kernel.org>,
+	<byungchul@sk.com>, <cem@kernel.org>, <david@kernel.org>, <dgc@kernel.org>,
+	<dipietro.salvatore@gmail.com>, <dipiets@amazon.com>, <dipiets@amazon.it>,
+	<djwong@kernel.org>, <dlemoal@kernel.org>, <exfat@lists.linux.dev>,
+	<fuse-devel@lists.linux.dev>, <gfs2@lists.linux.dev>, <gourry@gourry.net>,
+	<hyc.lee@gmail.com>, <jack@suse.cz>, <joshua.hahnjy@gmail.com>,
+	<jth@kernel.org>, <kirill@shutemov.name>, <liam@infradead.org>,
+	<linkinjeon@kernel.org>, <linux-fsdevel@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
+	<linux-xfs@vger.kernel.org>, <ljs@kernel.org>, <matthew.brost@intel.com>,
+	<mhocko@suse.com>, <miklos@szeredi.hu>, <naohiro.aota@wdc.com>,
+	<ntfs3@lists.linux.dev>, <ntfs@lists.linux.dev>, <rakie.kim@sk.com>,
+	<ritesh.list@gmail.com>, <rppt@kernel.org>, <rvvandan@amazon.com>,
+	<ryan.roberts@arm.com>, <sj1557.seo@samsung.com>, <surenb@google.com>,
+	<vbabka@kernel.org>, <viro@zeniv.linux.org.uk>, <willy@infradead.org>,
+	<ying.huang@linux.alibaba.com>, <yuezhang.mo@sony.com>, <ziy@nvidia.com>
+Subject: Re: [PATCH 0/2] mm, iomap: account dirty at page granularity for per-block dirty folios
+Date: Thu, 3 Dec 2026 10:14:00 +0000
+Message-ID: <20261203101400.257462-1-dipiets@amazon.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <avdg_Q08T-ilyNmK@pedro-suse.tail5790ac.ts.net>
+References: <avdg_Q08T-ilyNmK@pedro-suse.tail5790ac.ts.net>
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -59,110 +100,34 @@ List-Subscribe: <mailto:gfs2+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] dlm: out-of-bounds read of rc_type at Eshort in
-  dlm_receive_rcom()
-- [Low] dlm: Fixes trailer cites e7fd41792fc0 instead of regression
-  63e711b08160
---
+On Fri, Nov 13, 2026 at 07:13 PM, Pedro Falcato wrote:
+> I think you'll face strong resistance to any of these options.
 
-commit e82cd5421775cac9af6a548cb1ceb3404125aed1
-Author: xuehaolin <xuehaolin@uniontech.com>
+That's fair, and I'm not pushing any of them.  They are just some
+tests we ran to understand the problem, not a proposal.
 
-> dlm: fix out-of-bounds read triggered by short rcom messages
->
-> The dlm_validate_incoming_buffer() in midcomms.c only checks that
-> received messages are at least sizeof(struct dlm_header) (16 bytes).
-> It does not verify that rcom messages meet the sizeof(struct dlm_rcom)
-> (48 bytes) minimum.  A malicious cluster member can send a DLM_RCOM_LOOKUP
-> or DLM_RCOM_NAMES message with h_length set to 16, causing the payload
-> length calculation in receive_rcom_lookup() / receive_rcom_names():
->
->   len =3D le16_to_cpu(rc_in->rc_header.h_length) - sizeof(struct dlm_rcom=
-);
->
-> to produce a negative value (16 - 48 =3D -32).  In the LOOKUP path, the
-> negative len is passed to dlm_master_lookup() -> _dlm_master_lookup(),
-> where the signed comparison "len > DLM_RESNAME_MAXLEN" (-32 > 64)
-> evaluates to false, allowing the negative length to reach
-> jhash(name, len, 0); promoted to unsigned for jhash it becomes
-> approximately 4 GB, triggering an out-of-bounds read and kernel
-> oops/panic (CWE-125, remote DoS).  In the NAMES path, the negative
-> inlen reaches dlm_copy_master_names(), where the signed "inlen > 1"
-> check misroutes it =E2=80=94 a logic bug rather than an out-of-bounds acc=
-ess.
->
-> Fix this by adding a unified h_length >=3D sizeof(struct dlm_rcom) check =
-at
-> the top of dlm_receive_rcom(), before any type-specific dispatch.  This
-> is consistent with the existing lock_size check already performed for
-> DLM_RCOM_LOCK and DLM_RCOM_LOCK_REPLY.  All legitimate rcom messages,
-> including those with zero-length payloads (e.g. DLM_RCOM_LOOKUP_REPLY),
-> carry at least a full dlm_rcom header.
->
-> Additionally, harden _dlm_master_lookup() in lock.c by adding a
-> "len < 0" guard to the existing bounds check, as defense-in-depth in
-> case other call paths bypass the rcom dispatch validation.
->
-> Found by an internal automated security research pipeline (static
-> analysis scan with automated triage and audit).  The fix was drafted
-> within the same pipeline and is submitted after review by the human
-> signer.  Reproduction was confirmed on a test VM with a kernel module
-> demonstrating the out-of-bounds read.
->
-> Fixes: e7fd41792fc0 ("[DLM] The core of the DLM for GFS2/CLVM")
-> Signed-off-by: xuehaolin <xuehaolin@uniontech.com>
+I'd like ideas from the community on how this should be fixed.  In
+the fio test the regression cuts write throughput by 59% (from 9,984
+to 4,061 IOPS), and anything that reads files sequentially and then
+rewrites them in place with small writes can hit it.  
+The fio reproducer is in [1].
 
-[Severity: Low]
-Should the Fixes tag cite 63e711b08160 ("fs: dlm: create midcomms nodes
-when configure") instead?
+What approach would you suggest to fix this?
 
-The sizeof(struct dlm_rcom) check was added to fs/dlm/midcomms.c in
-eef7d739c218 ("dlm: dlm_process_incoming_buffer() fixes") and dropped
-when 63e711b08160 ("fs: dlm: create midcomms nodes when configure")
-removed dlm_midcomms_recv_node_lookup().  Citing the initial import
-misdirects stable backports to older branches that already reject short
-rcom messages.
+Thanks,
+Salvatore
 
-[ ... ]
+[1] https://lore.kernel.org/linux-mm/20261027112702.3747009-1-dipiets@amazon.it/T/#m3e489f6e0f25f3499b1e95f36eecd4e346324342
 
-> diff --git a/fs/dlm/rcom.c b/fs/dlm/rcom.c
-> index be1a71a6303af..b343d05f36f23 100644
-> --- a/fs/dlm/rcom.c
-> +++ b/fs/dlm/rcom.c
-> @@ -586,6 +586,9 @@ void dlm_receive_rcom(struct dlm_ls *ls, const struct=
- dlm_rcom *rc, int nodeid)
->  	uint32_t status;
->  	uint64_t seq;
-> =20
-> +	if (le16_to_cpu(rc->rc_header.h_length) < sizeof(struct dlm_rcom))
-> +		goto Eshort;
-> +
->  	switch (rc->rc_type) {
->  	case cpu_to_le32(DLM_RCOM_STATUS_REPLY):
->  		reply =3D 1;
 
-[Severity: High]
-Does jumping to Eshort here cause an out-of-bounds read of rc->rc_type?
 
-fs/dlm/rcom.c:dlm_receive_rcom() {
-    ...
-Eshort:
-	log_error(ls, "recovery message %d from %d is too short",
-		  le32_to_cpu(rc->rc_type), nodeid);
-}
+AMAZON DEVELOPMENT CENTER ITALY SRL, viale Monte Grappa 3/5, 20124 Milano, Italia, Registro delle Imprese di Milano Monza Brianza Lodi REA n. 2504859, Capitale Sociale: 10.000 EUR i.v., Cod. Fisc. e P.IVA 10100050961, Societa con Socio Unico
 
-rc_type sits at bytes 16..19 immediately after the 16-byte struct
-dlm_header.  When a cluster peer sends a 16-byte rcom message at the end
-of the kmalloc() buffer allocated by new_processqueue_entry(), Eshort
-performs a 4-byte slab out-of-bounds read.
 
-Logging the error without dereferencing rc->rc_type (or rejecting short
-rcom messages in midcomms.c before reaching dlm_receive_rcom()) would
-avoid the out-of-bounds access.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203070904.5103=
-44-1-xuehaolin@uniontech.com?part=3D1
