@@ -1,57 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.16.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796351877;
-	b=NXDiO/M9zzh/LUT8h2mvj8YwWVtk0ARXhFsgYQ4yAA0EtjhbxkijSr8JdtbvV444o9no
-	 mr270/X4A4ntG0hO9a8DzieWNJV0e6HBds7YAv7z5/uNufvax/Tt4rhJfbUrbkR+zTBkS
-	 3dMIPVreCgiysZb3n2+gVWgL2k6fB74gQE3+fVT6sq96WeHIp3IPqes+apgBKmpjDdxqt
-	 K6shFzzNpVz+mpe7ljaXoVa99U3wxDeA/6oOvlH2P/1sqGBjrKQN0hwpwCGeM3Rap8hci
-	 IzumW5JlR28ynGHYQ7BjO5jCw4R//Z3ShCVfryVcOWBs5QkdXvArhecQSijjWlXSRQQ==
+	t=1796352193;
+	b=5A+Hx/OTlBNVCvlMWqOhWpxaU1KpQuxtChuLXbyZAhUE4qPH1ZmgLid9qA32hWoVDFW7
+	 7T52TR4zeL3egtlHUjnnOkfdCCHQi0PdI2Ij3pH1AEN9YMiwQDHcLFtS84elwmJdGpa37
+	 JmLRWGkg2HY3O2IQbJwGduVTXHdhrGvq2ow9+ubG2d8W7tvj83VbIjgV1JI9n9XnmnjnX
+	 O47XJxeljqrewXPi4SNYFu3Rpw6ACbNwH+Oe39FyK7yDUmkNVvvGFTfKSS/XYYnQK7xZD
+	 G9SMeNqi4e9eD3S1JDj54AgSUgCeq0vmvX6Xi3LHsc4AU4Ljl9ErqcuFh0zOVzaz3MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796351877;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=XYBCIJWGQqipLhaYMSmWtyPmojaVr66Ilglkn9cXT4w=;
-	b=Anry+IuBhZbxCJHyFC99mhwvk22CDWtXjSQEDJquSNsNVfdhunMh+hBFl1oXppJ4eER0
-	 QoOcyY6ATg5YfI6gcl2Z33iQwCwn7cKLBnjcmU1FECLnkei5j24m30KJFMWpU6slePzzp
-	 G6mb6hnGZA0dCeZ6X8ImNg4YQ5ktfxESG8HRydkuYlpxL8CLR3cByeGBUGrmaZB4q1l8f
-	 5A3Pg/WODtU3b0PHRZzLqyDP6Mwo+dm829zpq6wokdbcoPdKn62Y/QjKJJutiLB7gKcDj
-	 yb3RpAXYs8Xj/9TjNlJZ8l7Wag5cBrgLAw+noU3tTZqq80jbMOZBM5lgmp3LUrpaBig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796352193;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=NjTJvW907xbDmT4e+Kb9bsQNjADGeeSkDItGx/fdSUI=;
+	b=1VyNCIkihjF3Y891FEw+Rwu3d8/rYSPQjjlzBecjS6bjirE2iDAtCx364RnZsLDRNybP
+	 CB3qUaclkzg6CwAFPQgRy8feYUKnWEZ7uSc9h4AJWTkVVKPbLYbZmP3O1p+QQ8liHF9n1
+	 1EqCxHNpQMTMZRJAvRH+yizQHN9jqsjRoBnySI7clTQ3nUvo6T1X7ZsYMLfCvolLm4f2M
+	 G7mk8JK+oWI1Rrp736D53tvWI74X4maZrDdubM6lfc10/gYj/LfyPua9InZtstemRdF67
+	 Ex8ap3hejYAWkZfEDNuUHEoS2Eo8wYxQOTIk87TD986j3QYBOX3nLkmKvfGAH2q4hLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M68ODAdK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=Jr9LTNnl;
+	arc=none smtp.remote-ip=54.206.16.166
+Received: from smtpbgau1.qq.com (smtpbgau1.qq.com [54.206.16.166])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E75FD606A32F
-	for <gfs2@lists.linux.dev>; Fri,  4 Dec 2026 02:37:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5290C606A32C
+	for <gfs2@lists.linux.dev>; Fri,  4 Dec 2026 02:43:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5290C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M68ODAdK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C6291F000C2;
-	Fri,  4 Dec 2026 02:37:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796351876;
-	bh=XYBCIJWGQqipLhaYMSmWtyPmojaVr66Ilglkn9cXT4w=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=M68ODAdKZXxiJahwmB808po6m/wI9vi1K8t0BFx8YcGedQo55NsvQd1D5ELrWPJpr
-	 sGBhPVSoJPisnksAqm7HyZMD1eL6kDjSS8dJhdrHyhKaRRTdSAXwpf9HpU083sjAHY
-	 PjctmM3Ib8Q72nVG54what7eyXjVy3ABwXwXuxjrQRtAxOq19eKgY2hq9M2PofTGPm
-	 yUagyfmBaA3cQ0oeuGa4Z0zWlE78QSkqawt2p8siFAGlmTWfZyNj5bysHNRNXkkuTw
-	 bMWPp7QOkYl3ythQFeSCZyNUegctTijBnQXEnu2HxGUuu3WMN27YEqu4kZ/H7tYq2E
-	 ru0taQlaDRtPQ==
-Message-ID: <sashiko-outbox-248991@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] dlm: fix out-of-bounds read triggered by short rcom
- messages
-Reply-To: sashiko-reviews@lists.linux.dev
-To: xuehaolin@uniontech.com, aahringo@redhat.com, teigland@redhat.com
-Cc: gfs2@lists.linux.dev
-In-Reply-To: <20261204021910.706512-1-xuehaolin@uniontech.com>
-References: <20261203070904.510344-1-xuehaolin@uniontech.com>
- <20261204021910.706512-1-xuehaolin@uniontech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 02:37:55 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=Jr9LTNnl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1796352179;
+	bh=NjTJvW907xbDmT4e+Kb9bsQNjADGeeSkDItGx/fdSUI=;
+	h=From:To:Subject:Date:Message-Id:MIME-Version;
+	b=Jr9LTNnl3xHAlqzzOruYxvehcTXtYprRgNJk5Rb/vnWpiQ3vmsr3mcyw32VPXoayu
+	 fvGMrkzdb4xpPAntA8Q0S78zzI53YpbSMCWIpBzL3gDHg/E1exsjC1pMPZJbPnjBkQ
+	 plZnVyjDAx1srDZcvxp1lI4Vquf7jvbtcIy0SOVE=
+X-QQ-mid: zesmtpsz5t1796352173t6cc4447e
+X-QQ-Originating-IP: mozird+5sXkUURQDQRX/xGkJ3dc6E9vkGq1bI2rJfNM=
+Received: from localhost.localdomain ( [124.126.19.250])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Fri, 04 Dec 2026 10:42:51 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 7821604734610339942
+From: xuehaolin@uniontech.com
+To: sashiko-bot@kernel.org
+Cc: aahringo@redhat.com,
+	teigland@redhat.com,
+	gfs2@lists.linux.dev
+Subject: Re: [PATCH] dlm: fix out-of-bounds read triggered by short rcom messages 
+Date: Fri,  4 Dec 2026 10:42:46 +0800
+Message-Id: <20261204024246.712872-1-xuehaolin@uniontech.com>
+X-Mailer: git-send-email 2.20.1
+In-Reply-To: <sashiko-outbox-247289@kernel.org>
+References: <sashiko-outbox-247289@kernel.org>
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -60,62 +68,34 @@ List-Subscribe: <mailto:gfs2+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpsz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz6b-0
+X-QQ-XMAILINFO: Nr5N425iK0yrd981g98J93rRxKT83Dkq/XzTdjGGQpska9ysnyY5/fiw
+	ZwfsbY9B5UTsrn7c6N4salDFtkgo4En835vg4LFphMs6lJWpMmYnGeZIAILHyxPB7mjzhvX
+	LuDTxkwpHvVGX/pbOA/j5oL8H3T+oM3c+fHw5pcPvK6Bb1+E1QJOvDEA2oI9XEQH1LZrtlA
+	QiB/VCixZ7BFqaot/l4RkzaZZk+6SDwcs2kawAmTOsohwclqqi6AWRaC2ZI+nyCiaQLf323
+	P6xHNC57LXtJy6f8lugnkrATZDIEG4oVClxd3BuLfSyq+ECXMZdcT7x6hc+tY4IprfDiDPL
+	uuosLHoUdI6tCLJo0nOcu8f4EwJ9zMphLgFu4foixnNFLC7cwMbnwGfFI/7iX1dB3AmtGwG
+	HYBhdX+vM0mgJpSwccq8Z0NNQyM+cvIrSndxnqz4Orw/frD1NcSim+sYNK2ilv0TLRQNjet
+	oK4kNLkSHxmy0xfB9ysfKn07SvqTxuh8SkJND9TmuEqZ/teDP+czIWX8cetb/HorgJNacz0
+	QV2gwRd9O7u36D/Hi3J8Zx5z/adzifzrqMZ8NGc1DtC/Xtr0sBQnz5qjHdO4MjnlQZAD364
+	LYiZ9lbPnap+0Au2hOLnIp1K5oCkbAZn5OZC4lh+6K5J9vpmKvbu5bFhKa441TdfoIJZfUF
+	heDkAKpxI9WNnMQ+apDr9RrHxVB4pboBQr9N+jdhPeq/zUAmlmGoTvg2z3h7wlMWWeMpsuu
+	Ns/WtuJ7GCIevuAy8ml8IS+oBC4ueUyTTyUOrTCL0mdNT55RybgQl9gx/3x3Z28UBRQNiX5
+	BGjSV7kW4hDPfjOZ5W7hHaVfYmV0EzAOXI6Qk4Cj04fvBTk9q4mahl6COOj/A3fTdXeL0H5
+	jmcGpqcEIm7a4Bx1kV5+U5AlTNDflgUcOJSSBDn6z6hRzOeAKP9Rs4lkhLIBbAunguwBqyi
+	b7JrIat3JtFGU15bkyNDLlxWqwrJeqRjOAQ+sa8WfdCeHoJOjz68bMjo+nI659PSDANI7cv
+	6CKncHZcoRngEEYlrn6/rwzYu5MgU8X0+fzMRUSQ==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+X-QQ-RECHKSPAM: 0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] dlm: missing dlm_rcom length check in
-  dlm_midcomms_receive_buffer_3_2()
---
+- The short-message rejection path no longer dereferences rc->rc_type:
+  the guard in dlm_receive_rcom() logs the validated h_length only, and
+  the sizeof(struct dlm_rcom) check is restored in
+  dlm_midcomms_receive_buffer_3_1(), so short rcom messages are rejected
+  before reaching the recovery layer.
 
-commit 4e1720112a3b4b8b5636c0651ec522fee2cd7dfb
-Author: xuehaolin <xuehaolin@uniontech.com>
-
-dlm: fix out-of-bounds read triggered by short rcom messages
-
-This commit restores the sizeof(struct dlm_rcom) length check in
-dlm_midcomms_receive_buffer_3_1(), adds a matching check at the entry of
-dlm_receive_rcom(), and rejects negative lengths in _dlm_master_lookup().
-
-[ ... ]
-
-> diff --git a/fs/dlm/midcomms.c b/fs/dlm/midcomms.c
-> index 488a58f2c00b4..b904445be4765 100644
-> --- a/fs/dlm/midcomms.c
-> +++ b/fs/dlm/midcomms.c
-> @@ -823,7 +823,12 @@ static void dlm_midcomms_receive_buffer_3_1(const un=
-ion dlm_packet *p, int nodei
-> =20
->  	switch (p->header.h_cmd) {
->  	case DLM_RCOM:
-> -		/* length already checked */
-> +		if (msglen < sizeof(struct dlm_rcom)) {
-> +			log_print("rcom msg too small: %u, will skip this message from node %=
-d",
-> +				  msglen, nodeid);
-> +			return;
-> +		}
-> +
->  		break;
->  	case DLM_MSG:
->  		if (msglen < sizeof(struct dlm_message)) {
-
-[Severity: High]
-Should dlm_midcomms_receive_buffer_3_2() also restore this length check?
-
-Commit 63e711b08160 ("fs: dlm: create midcomms nodes when configure")
-dropped it for both versions, leaving the same stale comment before the
-switch on p->rcom.rc_type in dlm_midcomms_receive_buffer_3_2().  A
-16-byte DLM v3.2 DLM_RCOM message triggers a 4-byte out-of-bounds read.
-
-A 20-byte DLM_RCOM_STATUS for an unknown lockspace also bypasses the new
-guard in dlm_receive_rcom() via dlm_receive_buffer() ->
-dlm_send_ls_not_ready(), which reads rc_in->rc_id and rc_in->rc_seq past
-the packet and sends 16 bytes of heap memory back to the peer.
-
-Adding the check before reading p->rcom.rc_type in
-dlm_midcomms_receive_buffer_3_2() needs to jump to out so nodes_srcu is
-unlocked.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204021910.7065=
-12-1-xuehaolin@uniontech.com?part=3D1
+- Confirmed via git log -S that 63e711b08160 dropped the midcomms length
+  check; the Fixes tag now cites it instead of the original import.
