@@ -1,56 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.101.131.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796367460;
-	b=wYq7E5fN8spWObwt+l4UiPbGcvHf59BNBB/Nlk2KsPPLybLGBWk+la5aPV/lS+37K4gf
-	 7p+pAOXs3m/53olWtaUh9ntipIqns7RwNlaAZmY2MHM7v6rflgOdkdb+yxMftboMMcrjt
-	 +yNuGzOY9ew6OSIg6JxPviqzpihIxurUKShQJZjPypdg0CNf0jN0ad+rYXHzn8nHSVPyB
-	 fjy2d5hXOUDHAcKGFQ8F/Fn+T53SkFFNk7OPbmw8YSkeL4APAr/aTmiC053EQwe9jAGSP
-	 /rwJJSsRXENuMu1HqOvm/ULSwTQjVSfkm/RUENnyXJGiPwQVya14KLX4yDc8GD6cj2w==
+	t=1796400535;
+	b=GcT6Y0rOqNadiEa5zQ489njOpWefewAMQtOUCMbKnQfGek95u1FCOBlca9vvNNtoai5B
+	 hOIx0IUx7fjU5EBc/rKfPBItoUfDRJlBtGW1iYM8IQ9tPhxg4LWglC6EL/ajJZa4gxtB7
+	 7BQ3oqLEA9352ZhmT1wa53Qzbc1FZzCoFSNnFOdoaCooy8wy7kNgMqbXpfQGkZh3XVF4H
+	 TqUDv9UlKuraOqVDziKVkQ1+Co8fVnI9GsoWQmGf2PK3TIciOj2lmlorI7kJWKbJhHbIb
+	 qGkiYxKAwAm5R+04B5bxnoG4Mtt8xptjhU9G++33EdXmj9K8z5nJZZVFzIEPDnB0fEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796367460;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=jRONnLoEvE6xJoW/pKqYD+KPgtA7V/RNHqT/7xDzQ6M=;
-	b=AqDpnTqL0sQt1gh0X8dWOkCj7pS+cu90xhLOSfNSZDolA8yneCywoALmKoIg1Yaufy7W
-	 6Dfy6kKH9YlCm9g0r6A9BesrTm2UXYc2Di+f9hgK9BRj3PFHsHRVd09zK0ac0rtMpZwZu
-	 FBJNu6LeyGbDFcHPXLHXgtxOEPacF5pyI1WfTS3UDNxjFzBYJreU9B5AKZMV4IDWrMVEa
-	 WoI8uksxgyWtjW2vINWbhXYDOzbMGRE5ueCbs5cbEo0EGS0EF7XAo8MvXcsS2UJLc2OWs
-	 BjXmZ4UYWeKJ5Z4B3CehJeVXeooGsEbY88+4cXBkW+l2qtwMjPMT8tRMGSXbasFNwag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400535;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=reSHUEVD7Ak2Z+0xD+3sgXOp+VZnlxX2un68EXQk7X8=;
+	b=WZW+IDumDyE7fJJvWKmfrNFxm4/X4LolSj8bYkDvNRkq8YY2e1wajvSW/ajyq06uYQJ0
+	 c4RGuZh43fFaGytAxqbcboTRmLsFlHVZI10XmwrGgJhVhguT4IToxmQa5prsFA/wMOubO
+	 rJcPkj0xIKWyN5uRp+KLtBRZzZqDukYlkRjSFzS25kdX8weTDaB9T+3j4OO8gQvAZja5u
+	 m1EFNpjpw1PDDhfXNBaoBuWV7E9Yx0+w0f1TOcIzqs4WWEy2MBeWV9oIi+m5UMpNSSZ5u
+	 GaT5R8hyg4yz4w4Qt9bt6yr9iCKhnNOFSp50uvG5u/WqJgBZwYaZSciD1j7SJicXZgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZl1QWNZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=citrix.com;
+	spf=pass smtp.mailfrom=citrix.com;
+	arc=none smtp.remote-ip=160.101.131.9
+Received: from na1pdmzitismtp02.tibco.com (unknown [160.101.131.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E63606A322
-	for <gfs2@lists.linux.dev>; Fri,  4 Dec 2026 06:57:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZl1QWNZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09E4A1F000C2;
-	Fri,  4 Dec 2026 06:57:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796367460;
-	bh=jRONnLoEvE6xJoW/pKqYD+KPgtA7V/RNHqT/7xDzQ6M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SZl1QWNZ3m+HOrmfD7O5e43El4GBNnE/HY/d7adU1LtwZuJM+QLyvNVY//NxEKMYE
-	 1Up5R63QmB0zgdGaOtdhyPaAVOwR0dtXqvmrorZkVkluRj7mL3f2mX7C9TBrHwU4xB
-	 aMG/1XyGtWtqN4H48A9R/RkRFHsop0309UNMELK3U5RAoA/TtTtIr9+N36dFmnbrPp
-	 LHAlvTt7cTeZEKF8b5Ycbj7GRZT4tG0stFrA7qCibLcfoZNMLEcrNn6nSvyCYT2zix
-	 giw4yRxbd4hRt7Dg+DEoGhCl1GjNLieHWiK4/fcbv30aUsUc8FbrLodURscIGUrOPr
-	 KG/sJifQJN0sw==
-Message-ID: <sashiko-outbox-249266@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] gfs2: validate log descriptor tag counts during
- replay
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kyuwon Cho" <kyuwon.cho@skku.edu>, "Andreas Gruenbacher" <agruenba@redhat.com>
-Cc: "David Teigland" <teigland@redhat.com>, "Steven Whitehouse" <swhiteho@redhat.com>, gfs2@lists.linux.dev
-In-Reply-To: <179636379461.1106205.14894674361180500595@skku.edu>
-References: <179636379461.1106205.14894674361180500595@skku.edu>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 06:57:39 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 959DB606A68E
+	for <gfs2@lists.linux.dev>; Fri,  4 Dec 2026 16:08:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 959DB606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=citrix.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrix.com
+Received: from mewpvdipd1070.citrite.net (unknown [10.113.40.46])
+	by na1pdmzitismtp02.tibco.com (Postfix) with ESMTP id 5CF7F860016C;
+	Fri,  4 Dec 2026 11:07:01 -0500 (EST)
+From: Mark Syms <mark.syms@citrix.com>
+To: Andreas Gruenbacher <agruenba@redhat.com>
+Cc: Mark Syms <mark.syms@citrix.com>,
+	gfs2@lists.linux.dev,
+	Christoph Hellwig <hch@lst.de>
+Subject: [PATCH v3 0/2] gfs2: Revalidate the cached writeback mapping after a punch
+Date: Fri,  4 Dec 2026 16:08:50 +0000
+Message-ID: <cover.1796393524.git.mark.syms@citrix.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261202155751.690482-1-mark.syms@citrix.com>
+References: <20261202155751.690482-1-mark.syms@citrix.com>
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -59,66 +51,36 @@ List-Subscribe: <mailto:gfs2+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] gfs2: integer overflow in gfs2_struct2blk() bypasses revoke
-  validation
---
+gfs2 writeback reuses its cached mapping across a short-write punch and
+reallocation, so the retried data goes to the freed blocks and the new
+blocks keep stale contents. Patch 2 fixes that; patch 1 is Andreas's
+punch_hole() error-path cleanup, which patch 2 builds on.
 
-commit 06a5c8674445cd678fa93b7e482b13dc58aa34fa
-Author: Kyuwon Cho <kyuwon.cho@skku.edu>
+v3:
+- Count allocations as well as deallocations in a u64 i_mapping_seq,
+  updated under i_rw_mutex where the inode's mapping changes: on
+  allocation, unstuffing, and at each transaction boundary of
+  punch_hole() (Andreas).
+- Set the cookie in __gfs2_iomap_get(); check it in writeback only
+  (Andreas).
+- Add patch 1 (Andreas).
+v2:
+- Refuse to reuse a cached IOMAP_HOLE (sashiko); add Fixes.
 
-gfs2: validate log descriptor tag counts during replay
+Andreas Gruenbacher (1):
+  gfs2: minor punch_hole error path cleanup
 
-This commit validates metadata, journaled-data, and revoke log descriptor
-counts and lengths during journal replay before the pass check.
+Mark Syms (1):
+  gfs2: Revalidate the cached writeback mapping after a punch
 
-> diff --git a/fs/gfs2/lops.c b/fs/gfs2/lops.c
-> index 657edd406dd1c..e08d221f038c0 100644
-> --- a/fs/gfs2/lops.c
-> +++ b/fs/gfs2/lops.c
+ fs/gfs2/bmap.c   | 53 ++++++++++++++++++++++++++++++++++++++++--------
+ fs/gfs2/incore.h |  1 +
+ fs/gfs2/super.c  |  1 +
+ 3 files changed, 46 insertions(+), 9 deletions(-)
 
-[ ... ]
+-- 
+2.56.0
 
-> @@ -925,7 +930,11 @@ static int revoke_lo_scan_elements(struct gfs2_jdesc=
- *jd, u32 start,
->  	int first =3D 1;
->  	int error;
-> =20
-> -	if (pass !=3D 0 || be32_to_cpu(ld->ld_type) !=3D GFS2_LOG_DESC_REVOKE)
-> +	if (be32_to_cpu(ld->ld_type) !=3D GFS2_LOG_DESC_REVOKE)
-> +		return 0;
-> +	if (!revokes || blks !=3D gfs2_struct2blk(sdp, revokes))
-> +		return -EIO;
-
-[Severity: Medium]
-Can gfs2_struct2blk() overflow when given an untrusted on-disk revokes coun=
-t?
-
-fs/gfs2/log.c:gfs2_struct2blk() {
-    ...
-	if (nstruct > first) {
-		/* Subsequent struct gfs2_meta_header blocks */
-		second =3D sdp->sd_inptrs;
-		blks +=3D DIV_ROUND_UP(nstruct - first, second);
-	}
-    ...
-}
-
-Since sd_inptrs - sd_ldptrs is always 6, DIV_ROUND_UP(nstruct - first,
-second) evaluates (nstruct + 5) / second in 32-bit unsigned int
-arithmetic.  For ld_data1 in [0xfffffffb, 0xffffffff], the numerator
-wraps to 0..4 and divides to 0, so gfs2_struct2blk() returns 1.
-
-A corrupt revoke descriptor with ld_length =3D=3D 1 and ld_data1 in that
-range then bypasses the validation check.  Replay scans all sd_ldptrs
-slots in the block into jd->jd_revoke_list because !--revokes never
-reaches zero, which can suppress valid block replays in pass 1.
-
-Using 1 + (nstruct - first - 1) / second inside the nstruct > first
-branch (or 64-bit arithmetic) avoids the 32-bit overflow.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179636379461.110620=
-5.14894674361180500595@skku.edu?part=3D1
