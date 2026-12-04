@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.101.131.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796400535;
-	b=GcT6Y0rOqNadiEa5zQ489njOpWefewAMQtOUCMbKnQfGek95u1FCOBlca9vvNNtoai5B
-	 hOIx0IUx7fjU5EBc/rKfPBItoUfDRJlBtGW1iYM8IQ9tPhxg4LWglC6EL/ajJZa4gxtB7
-	 7BQ3oqLEA9352ZhmT1wa53Qzbc1FZzCoFSNnFOdoaCooy8wy7kNgMqbXpfQGkZh3XVF4H
-	 TqUDv9UlKuraOqVDziKVkQ1+Co8fVnI9GsoWQmGf2PK3TIciOj2lmlorI7kJWKbJhHbIb
-	 qGkiYxKAwAm5R+04B5bxnoG4Mtt8xptjhU9G++33EdXmj9K8z5nJZZVFzIEPDnB0fEA==
+	b=vd0Z+oi2LCRdYHFiwXO1mTR+dNsSssSy12GJg+lmvCMrLIifu1Pf4048JskmOyPTdn33
+	 YpS6aqM9NG8vLs5OQeVINqh4eeWY0TGu65JneuGkjgpjxYG1VdNIuMDMlyN4M7EW/mUGk
+	 DutHFgKixFgCnfzmtTgwYG0Qt/XKWE7g6lF7I529b9vpQWutCHeJ/IxxHPOosf8AxHt2U
+	 jDiyNI0IwDiwIayoG1b7EXukv70JSt4EBHtNz7u8nqk+U1ZAMQPZUAERMLYgdcxF33Fa3
+	 iDNgCoKSObg9IVNnoaIplYs89NH8tdHaIlPrLbkXtv8TW4RoAZaBWw2Dgvr169+JJlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796400535;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=reSHUEVD7Ak2Z+0xD+3sgXOp+VZnlxX2un68EXQk7X8=;
-	b=WZW+IDumDyE7fJJvWKmfrNFxm4/X4LolSj8bYkDvNRkq8YY2e1wajvSW/ajyq06uYQJ0
-	 c4RGuZh43fFaGytAxqbcboTRmLsFlHVZI10XmwrGgJhVhguT4IToxmQa5prsFA/wMOubO
-	 rJcPkj0xIKWyN5uRp+KLtBRZzZqDukYlkRjSFzS25kdX8weTDaB9T+3j4OO8gQvAZja5u
-	 m1EFNpjpw1PDDhfXNBaoBuWV7E9Yx0+w0f1TOcIzqs4WWEy2MBeWV9oIi+m5UMpNSSZ5u
-	 GaT5R8hyg4yz4w4Qt9bt6yr9iCKhnNOFSp50uvG5u/WqJgBZwYaZSciD1j7SJicXZgA==
+	bh=SbdWCyAirjTWUSGelmzd8SD9twDhy/DnlTl41EPUPVQ=;
+	b=yd7mDmh+uUlKJn97vUgp2860EGmUyRTqJM8TkXxYrUP0rlx+ZtAoW0ND0wBU9BfC0MCN
+	 +hbwhGWCibg/qtvLPf5LVMi7KzgIpiERp2MppzwFXMsHAKsjA/VNJ5guKdBF1AxJBazau
+	 5rw7diZdozdsooUKaZaO3WAoD9hNFWPGkWaDqDjaLdPOzE1XEG1uWCGtmFQY75qF39yKk
+	 0cTPNLz06ASIQQBZ6cYCzOq7WHMVbkfkCAZ5YMSIKOBJzfKbqFRpkdU9YL6E5b7AEzfO5
+	 bYubLKCM/O0/4ILLQECPNdsOgXA5EjiFBRIO6JSwbIsZ3Ef3kjGI/0iZmKaDzAmJe7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=citrix.com;
 	spf=pass smtp.mailfrom=citrix.com;
@@ -24,25 +24,26 @@ Received: from na1pdmzitismtp02.tibco.com (unknown [160.101.131.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 959DB606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 088A7606A692
 	for <gfs2@lists.linux.dev>; Fri,  4 Dec 2026 16:08:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 959DB606A68E
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 088A7606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=citrix.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrix.com
 Received: from mewpvdipd1070.citrite.net (unknown [10.113.40.46])
-	by na1pdmzitismtp02.tibco.com (Postfix) with ESMTP id 5CF7F860016C;
-	Fri,  4 Dec 2026 11:07:01 -0500 (EST)
+	by na1pdmzitismtp02.tibco.com (Postfix) with ESMTP id 1F2CA8600170;
+	Fri,  4 Dec 2026 11:07:02 -0500 (EST)
 From: Mark Syms <mark.syms@citrix.com>
 To: Andreas Gruenbacher <agruenba@redhat.com>
-Cc: Mark Syms <mark.syms@citrix.com>,
-	gfs2@lists.linux.dev,
-	Christoph Hellwig <hch@lst.de>
-Subject: [PATCH v3 0/2] gfs2: Revalidate the cached writeback mapping after a punch
-Date: Fri,  4 Dec 2026 16:08:50 +0000
-Message-ID: <cover.1796393524.git.mark.syms@citrix.com>
+Cc: gfs2@lists.linux.dev,
+	Christoph Hellwig <hch@lst.de>,
+	stable@vger.kernel.org,
+	Mark Syms <mark.syms@citrix.com>
+Subject: [PATCH v3 1/2] gfs2: minor punch_hole error path cleanup
+Date: Fri,  4 Dec 2026 16:08:51 +0000
+Message-ID: <1432c57e0294741f0b71dce7b2e563f317f10c48.1796393524.git.mark.syms@citrix.com>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261202155751.690482-1-mark.syms@citrix.com>
-References: <20261202155751.690482-1-mark.syms@citrix.com>
+In-Reply-To: <cover.1796393524.git.mark.syms@citrix.com>
+References: <20261202155751.690482-1-mark.syms@citrix.com> <cover.1796393524.git.mark.syms@citrix.com>
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -54,33 +55,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-gfs2 writeback reuses its cached mapping across a short-write punch and
-reallocation, so the retried data goes to the freed blocks and the new
-blocks keep stale contents. Patch 2 fixes that; patch 1 is Andreas's
-punch_hole() error-path cleanup, which patch 2 builds on.
+From: Andreas Gruenbacher <agruenba@redhat.com>
 
-v3:
-- Count allocations as well as deallocations in a u64 i_mapping_seq,
-  updated under i_rw_mutex where the inode's mapping changes: on
-  allocation, unstuffing, and at each transaction boundary of
-  punch_hole() (Andreas).
-- Set the cookie in __gfs2_iomap_get(); check it in writeback only
-  (Andreas).
-- Add patch 1 (Andreas).
-v2:
-- Refuse to reuse a cached IOMAP_HOLE (sashiko); add Fixes.
+When an error is encountered after deallocating some blocks, do not skip
+the statfs and quota update.
 
-Andreas Gruenbacher (1):
-  gfs2: minor punch_hole error path cleanup
+The cleanup code already ends any pending transaction; there is no need
+to duplicate that code.
 
-Mark Syms (1):
-  gfs2: Revalidate the cached writeback mapping after a punch
+Cc: stable@vger.kernel.org # prerequisite for "gfs2: Revalidate the cached writeback mapping after a punch"
+Signed-off-by: Andreas Gruenbacher <agruenba@redhat.com>
+Signed-off-by: Mark Syms <mark.syms@citrix.com>
+---
+ fs/gfs2/bmap.c | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
- fs/gfs2/bmap.c   | 53 ++++++++++++++++++++++++++++++++++++++++--------
- fs/gfs2/incore.h |  1 +
- fs/gfs2/super.c  |  1 +
- 3 files changed, 46 insertions(+), 9 deletions(-)
-
+diff --git a/fs/gfs2/bmap.c b/fs/gfs2/bmap.c
+index 35b0d8d41b98..bb9cd9ef8329 100644
+--- a/fs/gfs2/bmap.c
++++ b/fs/gfs2/bmap.c
+@@ -1981,12 +1981,18 @@ static int punch_hole(struct gfs2_inode *ip, u64 offset, u64 length)
+ 		}
+ 	}
+ 
++out:
+ 	if (btotal) {
+ 		if (current->journal_info == NULL) {
+-			ret = gfs2_trans_begin(sdp, RES_DINODE + RES_STATFS +
+-					       RES_QUOTA, 0);
+-			if (ret)
+-				goto out;
++			int ret2;
++
++			ret2 = gfs2_trans_begin(sdp, RES_DINODE + RES_STATFS +
++						RES_QUOTA, 0);
++			if (ret2) {
++				if (!ret)
++					ret = ret2;
++				goto out2;
++			}
+ 			down_write(&ip->i_rw_mutex);
+ 		}
+ 		gfs2_statfs_change(sdp, 0, +btotal, 0);
+@@ -1994,11 +2000,9 @@ static int punch_hole(struct gfs2_inode *ip, u64 offset, u64 length)
+ 		inode_set_mtime_to_ts(inode, inode_set_ctime_current(inode));
+ 		gfs2_trans_add_meta(gl, dibh);
+ 		gfs2_dinode_out(ip, dibh->b_data);
+-		up_write(&ip->i_rw_mutex);
+-		gfs2_trans_end(sdp);
+ 	}
+ 
+-out:
++out2:
+ 	if (gfs2_holder_initialized(&rd_gh))
+ 		gfs2_glock_dq_uninit(&rd_gh);
+ 	if (current->journal_info) {
 -- 
 2.56.0
 
