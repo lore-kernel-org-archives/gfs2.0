@@ -1,94 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796490275;
-	b=gLKov87T/1QBbwrBhkTW6Qs+xZlX8GlbGRbpd31hXsws90VjRzwVT3oEKltR73eY3DwC
-	 EJF+W2I/tVxt5fXT/tAZt7HnXhRI0AhaDkdh7UArQlY/4Y4GH6k6+cKDziBw9peIiQq0S
-	 cLBGYPL2juM3bxpzym7Y5mfsNQmlcrdte62MiXXohIimDzEUcnMHoWs+HGdxu/xAhtNLV
-	 uY2ZeR5JCY57gJ5ufzpERIB4S+sC6qTOgqPCQh164T4T4PigVqdoASkIiOeMMa8/260TR
-	 0LKPj/4EtocR0GgWpO/kCo5H3AulVxBTsAIQiuJXmqr44B/uPIEb+DKGabkM/XGbCmQ==
+	t=1796491317;
+	b=Y5CAERV0k8llv3W2dUfYzLL0tlMOplk1rc4f+C4jMZXe63dYi3sheijgvm/D0OQkEA+Y
+	 84BOKctwuM9AMGWRV8I8pN5HpRC7NMp9knUFftqUMFoNiiyIL8jg+LenAsJ/RKCGTF9jD
+	 fOq/bpCC5aK346ftVkII0Y/MzGDri1yVyztYNoeDTN5gSoS9moUlbhOmI9UabPmsNGZNB
+	 6Tazw1ks2dAdh62wbE71mj/Is+igwvgqw62PvSH/ZPfIayjnaHHHEvMc3FXtDAmC0TR9T
+	 kLVF8mRkzLicj0o18sJ4rbRUIlkLdw4/jMmv2hO1kvVY2t+kb+mAHUUk4GPh33FPcWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796490275;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4AGUHyy6TPKB3+3yBE5vT/PrOQUd0LlsqdUM+XxfJUc=;
-	b=2cUq3VkByNlmh6aPny/k/1SaUzFCQakJHkzxrGve82haZ4YR2Ju7C5A5yhYEivBOUbRY
-	 6/fR2R4CZg82YnZzl9MQlrpxPY6CchPuAlCrRDDWIFYjwjUldqF8KW332655D9xfCToxi
-	 sGmcEaDMB8CmDC1B45F9nUm8rgSnzuwUeIBolE87w3vPtDGfJ2KBH1u/eRQ/j6XtADEjm
-	 8y5Mjd+AkHXa9crTEId7ebqpKBCaIQZGHwx77JbCq4Lem5iHknrtiv6CTRTQBnd8q0Y7z
-	 fM8HZZAQzI0VCfBqN35wQCpqU4CkGgrvzeQHk7sZd+lgfEyZ8acNs13i73fe88CES3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491317;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=k2ycJhs+URMMPeFd+JBUAywYIifZmkNhAPoywjglWec=;
+	b=f6769qPE7oqz4NY/IoR0MxmOkkiAceVu8yc4NkXb1FCJWr2ay0e8uwZV5qrXN6vGlbav
+	 LZ3pG2jCN+9QdYeUlAP20q+9ADStlVUTxL7gTtJez1OyW2AGyyMd1x2UD0AFHczPE3L/6
+	 MlF04KTe8HNl+dqY7NvE4GO3u86jS/oFuZV0HmIyw6xb/Nz0qnojTTGAlVNf0n+RUCSiW
+	 4dOZ5oOWBMfirTi6QtFAQu2s3P8C9/oZog9b/TWB3q20/VwGIuI/ZUluMZBNazJAsV19B
+	 fL+iMK9iSw+mR9S3I6KmXiEKppgIgH9sNQvDSWelk21eYtQxIt1bBYQUO3J2iUyMkjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fkQr8oMN;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yh7zL4wp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C43C606A32F
-	for <gfs2@lists.linux.dev>; Sat,  5 Dec 2026 17:04:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C43C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74B69606A31F
+	for <gfs2@lists.linux.dev>; Sat,  5 Dec 2026 17:21:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fkQr8oMN
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f11330e550so12122305ad.0
-        for <gfs2@lists.linux.dev>; Sat, 05 Dec 2026 09:04:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796490275; x=1797095075; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4AGUHyy6TPKB3+3yBE5vT/PrOQUd0LlsqdUM+XxfJUc=;
-        b=fkQr8oMNGFcPDMHx6UgXGL9BIyyp2E6GAbm8eafiAhezS2evt/kJ10AcTe3KzROnFb
-         218mGZEZ4UjmPtpf+wa6iGsLBZKPuRMvr//6dQGH8bZP7KptpnKF219ulRxc24AwoqXx
-         4bBbCHPJExfR7BqV4AmeaJ2DZzmkuujAfwq2B+DpzhoIBkqMQDOP4+/Yl5g938YA31nb
-         MnJ5dje8eH3HOuOfZcgO7CJohdQRSoP/CwsTpoNdob5phQGbRlB7a7aGY8hFM4wKQxfX
-         IYcZGTDZ+XU0VCPV4+ztAgTRtYfc4w8aNTUfWb39vKRKV+GlKQuLkEj/p2CWb7do+T6A
-         yL1A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796490275; x=1797095075;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4AGUHyy6TPKB3+3yBE5vT/PrOQUd0LlsqdUM+XxfJUc=;
-        b=VOe1ZwFVnX28VHeGLYklDJa6Lm6Lhu0RrTuXsMbFGPf102NM0JXpJ6nZNtWyUunHmu
-         pWzXk+EJOGb1pjdTtwyy7eDZyh6ngY8wEIQe+pL5IPY1EuMsVpWthlZ40JvtEg/U7Don
-         Wh1bDawbA8Ub+BLccvHOIoIh/itSJVN9z94frPB2d6GfFy4xIkrVgp+OPK67qKBQ2pOM
-         RZmO4nOSCI7Ee1AtqAdiZ6HL0tIdpCw6ud3j/E6u8btddWAXDCMisS5cz4MWuaG3hdn5
-         UFMie+f/hFjSU2tpwLqJZBZJNnOnRs2FEyZrQLmexdjLAEpjpDZ2gfLWc/J8Vd/43hVH
-         GkbA==
-X-Forwarded-Encrypted: i=1; AL+hErGeLN51GQ9WBZwLQSNI7YMYfUP76V9KJL8ReUJQBv2dT7JJeux6HTCv/NcuZMHMURGkzNrC@lists.linux.dev
-X-Gm-Message-State: AB4q+uEvTCuw3h7M83fpjmEPRRCsM8G67HhIQH1M+asSUx7371KDLDiZ
-	87Sw7Lksr55yYmhzjgXLY5jRnXBEpynjUBDlY02ahV57x0Vu8bt6SBo2
-X-Gm-Gg: AZFdTZe1RtD9neH3yhR5RehCVuGVXsw1eJ5FBWXXyUiSc99ugYFih2X3OSWOrr3U5Hz
-	Oa3s3sAL1WV/MDGiZi2FnNqvsFVp6izpWo3nYSqkKURlfoxrKoCVZvvUbIxwHQPkPsSl2iA8IS2
-	pklv10YVwWUIarCoEOQYLNUJmbuuy9tycRVc7NQCWc4q0Ic0VcXKqffb8Uw84wvPIfaJrsrJ0xd
-	rIb2ZRheWl5mDO+it9uV2Ats+TphPRUPCCoZDIztRKbNWurRQLxxt4HcaMc7dMjI7Gioo7P47UN
-	rF1OBTEwudRCGeuLjJmwLUfRsT1c6F6aKdMC6Df1gcFVG1gifj1wFpELiwey6q5LIROlEjjzM5z
-	OSsqtkRz2tJ9AWZVqcthJ/P2ZK3IBMFm2oYEZM9MJgm8MHS1qOKK7wbVJLnkRkEIwY52wRqCna3
-	jRgKZ6XIYtjrfL2J5yWjO5HB4GdQoM/SGpscoce/I1NUZbtJFhMKzc6ZGv3Tg0VG/x+C/DfHwIK
-	lstVge37JyHfpGX2NaOUdLOhQICtx/HwNQRByBbRz6wj8DeXZz2ptLa3klgcqDzo01qKRKXP3+L
-	o23+QfhDylB8seMdqOtfwP1rNAxQWLAovSxyQHjtrQ==
-X-Received: by 2002:a17:90b:2b4d:b0:3b3:a6b0:8991 with SMTP id 98e67ed59e1d1-3b5e06ef022mr5093811a91.60.1796490274508;
-        Sat, 05 Dec 2026 09:04:34 -0800 (PST)
-Received: from ustb520lab-MS-7E07.. ([115.25.44.221])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddb881b3sm9270490a91.2.2026.12.05.09.04.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 09:04:34 -0800 (PST)
-From: Jiaming Zhang <r772577952@gmail.com>
-To: Andreas Gruenbacher <agruenba@redhat.com>,
-	gfs2@lists.linux.dev
-Cc: Theodore Ts'o <tytso@mit.edu>,
-	Al Viro <viro@zeniv.linux.org.uk>,
-	linux-kernel@vger.kernel.org,
-	Jiaming Zhang <r772577952@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] gfs2: skip gfs2_dirty_inode in PF_MEMALLOC context
-Date: Sun,  6 Dec 2026 01:04:24 +0800
-Message-ID: <20261205170424.3686244-1-r772577952@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yh7zL4wp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12AD91F0092B;
+	Sat,  5 Dec 2026 17:21:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796491317;
+	bh=k2ycJhs+URMMPeFd+JBUAywYIifZmkNhAPoywjglWec=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Yh7zL4wpDEGTtYbjy7uNvZZAEUvz2V8ZBqEfF/7Y6dhe7JzFX5OPtykVILLE+XDgs
+	 e0U4hRdLul3b3yYyp8bXPTbmhKlNvhPmGngBTi+vjxRe6sk3BvWGKtXeIQ1Q7pemG8
+	 4dTL/cFy3hp2HNpqdCpBN/zxKNgFRih7j5Ufd/2TdRgICxY7kNZXd7+dJhWOEFDpD6
+	 CRQpeXCyfvuog4UgFrpkmXB01Gzzc6zDe4w+F5LlnhY/AcYpclPcNzJbtGaQ/IUxHq
+	 rjwWJgDSxj23gXL1QNmifPdXzC5epgYPtzvyiz+9QrWaTufD+aHl+zOLuHXzotd7TY
+	 TjgdKpk3sPK+w==
+Message-ID: <sashiko-outbox-251763@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] gfs2: skip gfs2_dirty_inode in PF_MEMALLOC context
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiaming Zhang" <r772577952@gmail.com>, "Andreas Gruenbacher" <agruenba@redhat.com>, gfs2@lists.linux.dev
+Cc: =?utf-8?b?VGhlb2RvcmUgVHMnbw==?= <tytso@mit.edu>, "Al Viro" <viro@zeniv.linux.org.uk>
+In-Reply-To: <20261205170424.3686244-1-r772577952@gmail.com>
+References: <20261205170424.3686244-1-r772577952@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 17:21:56 +0000
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -97,70 +58,66 @@ List-Subscribe: <mailto:gfs2+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-When VFS marks an inode dirty, gfs2_dirty_inode() writes updated inode
-fields to the GFS2 journal by locking the inode's cluster lock (glock),
-starting a transaction, and reading the inode metadata buffer, assuming
-the caller is not running memory reclaim:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] gfs2: early PF_MEMALLOC return in gfs2_dirty_inode() loses
+  lazytime timestamps
+- [Medium] gfs2: wrong-layer PF_MEMALLOC skip in gfs2_dirty_inode()
+  loses lazytime
+--
 
-	if (gfs2_withdrawn(sdp))
-		return;
-	if (!gfs2_glock_is_locked_by_me(gl)) {
-		ret = gfs2_glock_nq_init(gl, LM_ST_EXCLUSIVE, 0, &gh);
+commit c1c530e233dcbc62874e126ec2bff49723b1b936
+Author: Jiaming Zhang <r772577952@gmail.com>
 
-When a filesystem is mounted with MS_LAZYTIME, timestamp updates only
-set I_DIRTY_TIME on the in-memory inode instead of writing metadata
-right away.  Since commit 0ae45f63d4ef ("vfs: add support for a lazytime
-mount option"), dropping the last reference to a linked inode in iput()
-flushes I_DIRTY_TIME via mark_inode_dirty_sync() into ->dirty_inode().
+gfs2: skip gfs2_dirty_inode in PF_MEMALLOC context
 
-During memory reclaim, tasks run with PF_MEMALLOC set and shrink cached
-dentries via shrink_dentry_list(), calling iput() and gfs2_dirty_inode()
-under PF_MEMALLOC.  When the inode's metadata folio is no longer cached
-in the glock address space, refreshing the glock or reading the inode
-buffer calls gfs2_getbuf(), passing __GFP_NOFAIL to __filemap_get_folio().
+This patch adds an early return to gfs2_dirty_inode() when PF_MEMALLOC
+is set in current->flags, avoiding glock acquisition and metadata buffer
+allocation during memory reclaim.
 
-A PF_MEMALLOC task cannot enter direct reclaim to free pages for itself.
-When free memory sits below watermarks, that __GFP_NOFAIL request hits
-WARN_ON_ONCE(current->flags & PF_MEMALLOC) in __alloc_pages_slowpath()
-and can loop forever once reserves run out, while locking glocks under
-PF_MEMALLOC can also deadlock with the distributed lock manager (DLM).
+> diff --git a/fs/gfs2/super.c b/fs/gfs2/super.c
+> index 04bb4cf787d4d..3ec6599a36e68 100644
+> --- a/fs/gfs2/super.c
+> +++ b/fs/gfs2/super.c
+> @@ -497,6 +497,8 @@ static void gfs2_dirty_inode(struct inode *inode, int=
+ flags)
+> =20
+>  	if (gfs2_withdrawn(sdp))
+>  		return;
+> +	if (current->flags & PF_MEMALLOC)
+> +		return;
 
-Triggering this requires a GFS2 filesystem mounted with MS_LAZYTIME
-(CAP_SYS_ADMIN to mount an image, or unprivileged file access and memory
-pressure once such a filesystem is mounted).
+[Severity: High]
+Can this early return permanently lose lazytime timestamp updates?
 
-Return early from gfs2_dirty_inode() when PF_MEMALLOC is set on
-current->flags, matching GFS2's existing PF_MEMALLOC guards in
-fs/gfs2/super.c so opportunistic lazytime flushes during dcache reclaim
-neither block on glocks nor issue __GFP_NOFAIL metadata allocations.
+When dentry reclaim drops a linked inode under PF_MEMALLOC, iput() ->
+sync_lazytime() -> __mark_inode_dirty() clears I_DIRTY_TIME before
+calling gfs2_dirty_inode().  Returning here skips gfs2_dinode_out(),
+and gfs2_write_inode() never serializes the dinode.
 
-Fixes: 0ae45f63d4ef ("vfs: add support for a lazytime mount option")
-Closes: https://lore.kernel.org/lkml/CANypQFYMFA8zM_PE+0omF7neUmXFJ+iHJLxpkAhWgsx_6ObCcg@mail.gmail.com/T/#u
-Cc: stable@vger.kernel.org
-Assisted-by: Antigravity:Gemini
-Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
----
- fs/gfs2/super.c | 2 ++
- 1 file changed, 2 insertions(+)
+Because I_DIRTY_TIME is already clear, later fsync(), sync(), or
+unmount never writes the updated mtime, ctime, or atime to disk, so
+they are lost once the inode is evicted.
 
-diff --git a/fs/gfs2/super.c b/fs/gfs2/super.c
-index 04bb4cf787d4..3ec6599a36e6 100644
---- a/fs/gfs2/super.c
-+++ b/fs/gfs2/super.c
-@@ -497,6 +497,8 @@ static void gfs2_dirty_inode(struct inode *inode, int flags)
- 
- 	if (gfs2_withdrawn(sdp))
- 		return;
-+	if (current->flags & PF_MEMALLOC)
-+		return;
- 	if (!gfs2_glock_is_locked_by_me(gl)) {
- 		ret = gfs2_glock_nq_init(gl, LM_ST_EXCLUSIVE, 0, &gh);
- 		if (ret) {
+Unlike gfs2_drop_inode() and gfs2_glock_put_eventually(), this discards
+metadata instead of deferring work, while __mark_inode_dirty() still
+sets I_DIRTY_SYNC and triggers a wasted gfs2_write_inode() flush.
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
--- 
-2.43.0
+[Severity: Medium]
+Should this PF_MEMALLOC reclaim hazard be fixed in VFS iput() rather
+than inside gfs2_dirty_inode()?
 
+iput() calls sync_lazytime() under PF_MEMALLOC and retries if
+I_DIRTY_TIME stays set, so filesystems cannot leave it set in
+->dirty_inode().  XFS (xfs_vn_sync_lazytime()), ext4
+(ext4_dirty_inode()), and nilfs2 hit the same __GFP_NOFAIL hazard here.
+
+Deferring sync_lazytime() in iput()/iput_final() under PF_MEMALLOC for
+normal cached linked inodes (while still handling immediate-eviction
+cases like drop or I_DONTCACHE) would leave the inode on
+wb->b_dirty_time for non-PF_MEMALLOC writeback across all filesystems.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205170424.3686=
+244-1-r772577952@gmail.com?part=3D1
