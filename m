@@ -1,58 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404275;
-	b=sziayy1Al5tRgSaMR34fke0biaoBgIJbKpzvuF3u6p50WtEGM9uL8JIKkOE1gOapxYcu
-	 tvpDHgtDro7KLRt7pSEu+a41paokhqFNJwfJfloLSPgbKHOKqZtWpV+gsionyu+17Exn1
-	 rAOR1mHkoC2foMLaXVWvMiY5gwDX1xdPZZUwGj9ODc/GbVKu+KnNp3VeP19rWJT/GcjOk
-	 U7SNx20kKKbR7sj3IQSP03o8660evTlpjexRe1aU7klOW+EA410HIh/mKPoN1mBa4tiWV
-	 XgkXXBMocz+BF+LqGTGpkyIPqPpicYPgEvEV5IGgpT+OsUcw0e2PCO8e1Q4gGtA0EhA==
+	t=1796458947;
+	b=pBqpjO2EPKZTkgjQzc7z2BOKaQoKvtouj6QOMU2MhuEi0gCjrvuSkx5HhlQJ5g1sKUAJ
+	 eQBJ1MHAi9qcP6I59YADDkgXhCoy8EDfKvPjMZvZe5ca0OEqv6MP1unF/yKAmNEs4GWqt
+	 1N7Ic/xgdV11moshIQHsvGfBpSKlqcLF2jAat4dp98ax8RILloXQREBTfGTz4Zy6dMTDL
+	 1etalJdbaOC1ndunTPvyv0XDMrPcjrpEd72O0WVb928rXiiOlGvLftSsH2U/BJenlBLLC
+	 u42N7nzl181HWYmiKgxoPDti1MUSyg0i3qx8xSkc314NzEiCjZcm3Ft7Py4fptgIiUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404275;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Kq/w7ObEz2WwubhuAqN/U5nWFLqnb+UJWw9fLIQEP8M=;
-	b=DOeX/Q8o/tK9rgFoSgwKbMPRPjCF0mLMhbKzpFwDiw3b2MjidKN+pZ5N9i/9ALKNHBpW
-	 lb9r+wkGSJHSgl2zTu7pZfxWwaoDTLYrjDvsozjgoOR0YgdyEqshlXr7uRKD1KpLk/pLK
-	 2ZgRGefUBL9ldlZvUvnjLRB6eQmIC32cXbCkaKwtqW5cGMLqCglqXMc26oujN7mdukcgt
-	 I5NPyOaXbo2fTo21vuZx7p+32FUbhUAFzgd0hzPg36qqKxqUJMjgiQe0v4cbT5iQuCxSg
-	 xbht0djg/TqcchXuUO6A30jwpSNnECxKk2rqUs3Fkx0MuWX6K9DW+0bd9ThQOMaF+qA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796458947;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SclkB2SPIx2PiGWlQxpVCXcSt7l86AGGPu9VtrlZ8TQ=;
+	b=plAAbdhwo1T5o4RlNNj/BiE0oLlH39DmIBuPFBO5KTlGdzpIg1twVzuhfvTyPwaXqajR
+	 3SX/NcVpOmTGSqdPtIS1OYNmooQsStnxqwVl1PAY/R+BFAtkzA/kgwGj0l40S+TsTX4r5
+	 ojOk6+F/NwlaJ5kLZmGf+Xgfvg2LDF2dtOr61PQxa+ytk+g62fXeUYvV6DCRsAzUJ//b1
+	 2i7KkO+lAiT5BzwCLC4Dky40rwzAAsKfUV1Apd8dyaghABq6w2/yd9GKDhiml+nf4wZh4
+	 dLRm9Fe9/vHabD7nR8ut4Y03U0l6MJayYDpmSWZlHLYiS7jv92N1Uf7oDQnN0mGZRwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kM7lti9E;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=wCy1iQKN;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=rM+pZlk4;
+	arc=none smtp.remote-ip=125.209.209.22
+Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3D19606A32C
-	for <gfs2@lists.linux.dev>; Fri,  4 Dec 2026 17:11:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AE41606A322
+	for <gfs2@lists.linux.dev>; Sat,  5 Dec 2026 08:22:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AE41606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kM7lti9E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5485D1F00A2C;
-	Fri,  4 Dec 2026 17:11:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796404275;
-	bh=Kq/w7ObEz2WwubhuAqN/U5nWFLqnb+UJWw9fLIQEP8M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kM7lti9EpDt05Vs7S1j1PZlxXdMiSu1hpfnHNJ0IT7NX5YTT/7HhZ3kw7vBo2z0BW
-	 uEw438/oM+BMvwb7WwV8NUqmWul2QSmjpvdjb05N4ir+RMo2i8YTUDUC3Z+6cF1fXO
-	 7Z3aIzAu49115VxZEesuP3lBZGBoxNyAyFjZUt6rC6NIJzMSfNSz/PJ8kQhW/MA3VK
-	 3kadPLbyGGI02Q3JT1Q7EjMnoze8zGDUatzzXsE5qPyXYe49mz1d4iavWK/iavkW5a
-	 wJGtJDwGKseS7ZPkQuTMHL6YjpvcUvOc5Y3OsIVpuF0AyIsX1ILv/C84RjgOrroUaZ
-	 vfhl/33ixitAg==
-Message-ID: <sashiko-outbox-250272@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] gfs2: Revalidate the cached writeback mapping
- after a punch
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mark Syms" <mark.syms@citrix.com>, "Andreas Gruenbacher" <agruenba@redhat.com>
-Cc: gfs2@lists.linux.dev, "Christoph Hellwig" <hch@lst.de>
-In-Reply-To: <b343c8ea19e798312edda5237e673ae0a6b7d1fa.1796393524.git.mark.syms@citrix.com>
-References: <20261202155751.690482-1-mark.syms@citrix.com>
- <cover.1796393524.git.mark.syms@citrix.com>
- <b343c8ea19e798312edda5237e673ae0a6b7d1fa.1796393524.git.mark.syms@citrix.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 17:11:14 +0000
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=wCy1iQKN;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=rM+pZlk4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796458944;
+	bh=lGyo2fBBVmuV4eDbVrobyqeV5L1dA4AQywLI6gRsB5A=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=wCy1iQKNY+4gJNR+TaefAEY2U81+eTGTeZ2C8cqdcrDyDKYgh3Gw7EeGwFSM3jgSC
+	 I16OyGufwQGkzrMpwTkhGfqk0hxQhc+rUNDhI/d46tXlwMnsKOtvi0jQdyiOm1TRyy
+	 u07Gulm3Qm2pGnpGPnSPueP1KBBHwFTONIjXXK5i1AzsuERZlc7Aw8J0VRZZoBB5rb
+	 OYfLWWR8XtCoL+T9a1GJQ9N4nYg+YKQzsSbLNgqLLsg1/uNOvsRIkGr/HpOQ9mtFzJ
+	 WepWDzoqCUoZSXEBUGe8OynnEM7zzj/wmUApg/BL8GSsC5Oc7NVsIySvLYfyFF7NW2
+	 0VxwPZ6+uWkXw==
+Received: from kr1-hmac-real-2 ([10.174.201.129])
+  by cvsmtppost104.wmail.worksmobile.com with ESMTP id wZUICul6RKun9l+PWDFVJA
+  for <gfs2@lists.linux.dev>;
+  Sat, 05 Dec 2026 08:22:24 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796458944; bh=lGyo2fBBVmuV4eDbVrobyqeV5L1dA4AQywLI6gRsB5A=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=rM+pZlk4uL4G2nvbk89BJnG9vdwz+AMWa4heKFpGDGAw/CL02pc0wReQJm/k/zyvS
+	 n9zd37DU0QTjIPq/ezhHYK3WMFgFKu153efWG++UJB5xAddoTAm1MMomrAs6PqcoO/
+	 Wh/AtxWLMt7IjoPaPzzFarvp8Cq7kz9SdiJJWhBCzdjXHE1Go30mmOKjv7b2CHxzQ3
+	 0svcFjKt2LDeRzATJkY7+SB9hL80M94Whbwwb1HU1OyuuQLHS077WcxoSZJuE0vOXW
+	 JhjfSCyBYqE2RX49KaIKHWXj8Qk1bC8uBYQpEY2k+ZrYmkLb4SJX15EbeKlg4ZArgf
+	 ONgR5pMHI9iEQ==
+X-Session-ID: ZJdpygCjRxSS0qpY6CBrnA
+X-Works-Send-Opt: w/YXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjApYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: eqYZFAMlFqJZ+HmdFAEr+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp104.wmail.worksmobile.com with ESMTP id ZJdpygCjRxSS0qpY6CBrnA
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Sat, 05 Dec 2026 08:22:24 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Andreas Gruenbacher <agruenba@redhat.com>
+Cc: David Teigland <teigland@redhat.com>,
+	Steven Whitehouse <swhiteho@redhat.com>,
+	sashiko-reviews@lists.linux.dev,
+	gfs2@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4] gfs2: validate log descriptor tag counts during replay
+Date: Sat,  5 Dec 2026 17:22:23 +0900
+Message-ID: <179637501339.1425433.12125703467334955836@skku.edu>
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -61,187 +87,111 @@ List-Subscribe: <mailto:gfs2+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] gfs2: deferred i_mapping_seq update in punch_hole() races with
-  writeback
-- [Medium] gfs2: i_mapping_seq bump in __gfs2_iomap_alloc() invalidates
-  writeback cache
-- [Medium] gfs2: inode_go_inval() misses i_mapping_seq update on cluster
-  invalidation
---
+Journal replay trusts ld_data1 as the number of metadata or journaled-data
+tags stored after a log descriptor. A corrupt journal can advertise more
+tags than fit in the descriptor block, making the replay scanners read
+beyond the buffer.
 
-commit 576cadb6ded78f5b2a77c217a1a22d5cfb731666
-Author: Mark Syms <mark.syms@citrix.com>
+Validate the format-specific tag capacity and the exact descriptor length
+before the replay-pass check. Besides protecting the tag scan in pass 1,
+this prevents pass 0 from advancing with an invalid or zero ld_length.
 
-gfs2: Revalidate the cached writeback mapping after a punch
+Apply equivalent consistency checks to revoke descriptors. A zero revoke
+count underflows while scanning, and a count that does not match ld_length
+makes replay consume the wrong number of log blocks. Compute the number of
+revoke blocks without overflowing the rounded-up numerator so an on-disk
+count near U32_MAX cannot appear to fit in one block.
 
-This commit adds a per-inode i_mapping_seq counter that is incremented on
-unstuffing, block allocation, and block deallocation, and checks it via
-gfs2_iomap_valid() in gfs2_writeback_range() to invalidate cached writeback
-mappings.
+Fixes: b3b94faa5fe5 ("[GFS2] The core of GFS2")
+Fixes: 18ec7d5c3f43 ("[GFS2] Make journaled data files identical to normal files on disk")
+Suggested-by: Andreas Gruenbacher <agruenba@redhat.com>
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+Changes in v4:
+- Use an overflow-free block-count formula and validate the revoke case near
+  U32_MAX. This addresses the Sashiko AI review:
+  https://lore.kernel.org/all/sashiko-outbox-249266@kernel.org/
+- Keep the revoke descriptor checks added in v3 at Andreas Gruenbacher's
+  suggestion.
 
-> diff --git a/fs/gfs2/bmap.c b/fs/gfs2/bmap.c
-> index bb9cd9ef8329a..087362bc76c5b 100644
-> --- a/fs/gfs2/bmap.c
-> +++ b/fs/gfs2/bmap.c
+v3: https://lore.kernel.org/all/179636379461.1106205.14894674361180500595@skku.edu/
+v2: https://lore.kernel.org/all/179632380570.3852104.9882872917590234700@skku.edu/
+v1: https://lore.kernel.org/all/179620509057.2012504.1338760759852960966@skku.edu/
 
-[ ... ]
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
 
-> @@ -780,6 +796,7 @@ static int __gfs2_iomap_alloc(struct inode *inode, st=
-ruct iomap *iomap,
->  	ip->i_height =3D mp->mp_fheight;
->  	gfs2_add_inode_blocks(&ip->i_inode, alloced);
->  	gfs2_dinode_out(ip, dibh->b_data);
-> +	iomap->validity_cookie =3D gfs2_update_mapping_seq(ip);
->  out:
->  	up_write(&ip->i_rw_mutex);
->  	return ret;
+A reproducer is available on request.
 
-[Severity: Medium]
-Does updating i_mapping_seq on every allocation in __gfs2_iomap_alloc()
-unnecessarily thrash writeback's cached mapping during appending writes?
+ fs/gfs2/log.c  |  2 +-
+ fs/gfs2/lops.c | 21 ++++++++++++++++++---
+ 2 files changed, 19 insertions(+), 4 deletions(-)
 
-GFS2 allocation only fills zero pointers and never alters existing
-IOMAP_MAPPED extents.  When background writeback or sync_file_range() runs
-concurrently with appending buffered writes, each allocation invalidates
-wpc->iomap and forces gfs2_writeback_range() back into gfs2_iomap_get().
-
-That contends directly on ip->i_rw_mutex with __gfs2_iomap_alloc(), re-walks
-the metadata tree, and repeats gfs2_extent_length() scans instead of reusing
-the cached extent across folios.
-
-Since gfs2_writeback_range() is the only caller of gfs2_iomap_valid(),
-checking wpc->iomap.type !=3D IOMAP_MAPPED there would avoid caching holes
-without bumping i_mapping_seq on allocation.
-
-[ ... ]
-
-> @@ -1627,6 +1654,7 @@ static int sweep_bh_for_rgrps(struct gfs2_inode *ip=
-, struct gfs2_holder *rd_gh,
->  			gfs2_trans_add_meta(gl, dibh);
->  			gfs2_dinode_out(ip, dibh->b_data);
->  			brelse(dibh);
-> +			gfs2_update_mapping_seq(ip);
->  			up_write(&ip->i_rw_mutex);
->  			gfs2_trans_end(sdp);
->  			buf_in_tr =3D false;
-
-[ ... ]
-
-> @@ -1983,7 +2011,9 @@ static int punch_hole(struct gfs2_inode *ip, u64 of=
-fset, u64 length)
-> =20
->  out:
->  	if (btotal) {
-> -		if (current->journal_info =3D=3D NULL) {
-> +		if (current->journal_info) {
-> +			gfs2_update_mapping_seq(ip);
-> +		} else {
->  			int ret2;
-> =20
->  			ret2 =3D gfs2_trans_begin(sdp, RES_DINODE + RES_STATFS +
-
-[Severity: High]
-Can deferring gfs2_update_mapping_seq() until transaction end leave a window
-where concurrent writeback queues I/O to blocks already freed by
-punch_hole()?
-
-In sweep_bh_for_rgrps(), block pointers are zeroed and freed via
-__gfs2_free_blocks() while i_mapping_seq still holds its pre-punch value.
-When blks_outside_rgrp is zero, punch_hole() keeps the transaction open acr=
-oss
-further metadata levels (including blocking reads in fillup_metapath()) bef=
-ore
-updating i_mapping_seq at out:.
-
-On filesystems with blocksize < PAGE_SIZE, truncate_pagecache_range() leaves
-a writable dirty PTE intact on an order-0 boundary folio straddling the pun=
-ch
-offset (for example after a short buffered write into gfs2_iomap_end() on a
-MAP_SHARED file):
-
-CPU0 (punch_hole)                 CPU1 (writeback)
-                                  gfs2_writeback_range() (folio 0)
-                                    caches wpc->iomap (seq =3D=3D S)
-sweep_bh_for_rgrps()
-  down_write(&ip->i_rw_mutex)
-  *p =3D 0; __gfs2_free_blocks()
-  /* i_mapping_seq still S */
-fillup_metapath() /* blocks */
-                                  folio_clear_dirty_for_io() (folio 1)
-                                    folio_mkclean() -> iomap_dirty_folio()
-                                      /* re-dirties punched sub-blocks */
-                                  gfs2_writeback_range()
-                                    gfs2_iomap_valid() -> true (S =3D=3D S)
-                                    iomap_add_to_ioend()  <-- freed blocks
-gfs2_update_mapping_seq(ip)
-up_write(&ip->i_rw_mutex)
-
-Because gfs2_iomap_valid() reads i_mapping_seq locklessly, writeback skips
-gfs2_iomap_get() (which would block on i_rw_mutex) and submits I/O to the
-freed blocks, silently corrupting data once they are reallocated locally or
-on another cluster node.
-
-Updating i_mapping_seq right after taking down_write(&ip->i_rw_mutex) before
-freeing any blocks, with ordering against lockless readers, would close this
-window.
-
-[ ... ]
-
-> @@ -2523,7 +2553,8 @@ static ssize_t gfs2_writeback_range(struct iomap_wr=
-itepage_ctx *wpc,
->  		return -EIO;
-> =20
->  	if (offset < wpc->iomap.offset ||
-> -	    offset >=3D wpc->iomap.offset + wpc->iomap.length) {
-> +	    offset >=3D wpc->iomap.offset + wpc->iomap.length ||
-> +	    !gfs2_iomap_valid(wpc->inode, &wpc->iomap)) {
->  		int ret;
-> =20
->  		memset(&wpc->iomap, 0, sizeof(wpc->iomap));
-
-[Severity: Medium]
-Can gfs2_writeback_range() reuse a stale cached IOMAP_HOLE mapping after
-another cluster node allocates blocks, silently dropping dirty writes?
-
-Neither inode_go_inval() (under DIO_METADATA) nor gfs2_dinode_in() updates
-i_mapping_seq.  Unlike a mapped ioend, an IOMAP_HOLE mapping clears
-PG_writeback immediately without holding wpc->wb_ctx, so WB_SYNC_NONE
-writeback can pause at cond_resched() between folio batches while a glock
-demotion completes.
-
-On a cluster with blocksize < PAGE_SIZE, if a full batch of folios over a
-punched hole is dirtied (e.g. via GUP write completion):
-
-Node A (writeback)                Node B / Node A (writer)
-gfs2_writeback_range()
-  caches IOMAP_HOLE (seq =3D=3D S)
-writeback_get_folio()
-  folio_batch_release()
-  cond_resched()
-                                  Node B requests EX glock
-                                  Node A: inode_go_inval(DIO_METADATA)
-                                    /* i_mapping_seq still S */
-                                  Node B allocates blocks in range
-                                  Node A: pwrite() -> gfs2_dinode_in()
-                                    sees IOMAP_MAPPED, dirties folio 31
-                                    /* i_mapping_seq still S */
-filemap_get_folios_tag()
-  folio_clear_dirty_for_io()
-gfs2_writeback_range()
-  gfs2_iomap_valid() -> true
-  iomap_add_to_ioend()  <-- skips I/O on stale IOMAP_HOLE
-
-Because folio_clear_dirty_for_io() has already cleared the dirty state,
-reusing the stale IOMAP_HOLE drops writeback for folio 31 without submitting
-I/O, silently losing the write.
-
-Updating i_mapping_seq in inode_go_inval() when DIO_METADATA is set (or in
-gfs2_dinode_in()) would invalidate mappings cached before cluster metadata
-invalidation.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796393524.gi=
-t.mark.syms@citrix.com?part=3D2
+diff --git a/fs/gfs2/log.c b/fs/gfs2/log.c
+index d6876d2091c9..8dbebb432ac2 100644
+--- a/fs/gfs2/log.c
++++ b/fs/gfs2/log.c
+@@ -58,7 +58,7 @@ unsigned int gfs2_struct2blk(struct gfs2_sbd *sdp, unsigned int nstruct)
+ 	if (nstruct > first) {
+ 		/* Subsequent struct gfs2_meta_header blocks */
+ 		second = sdp->sd_inptrs;
+-		blks += DIV_ROUND_UP(nstruct - first, second);
++		blks += 1 + (nstruct - first - 1) / second;
+ 	}
+ 
+ 	return blks;
+diff --git a/fs/gfs2/lops.c b/fs/gfs2/lops.c
+index 657edd406dd1..e08d221f038c 100644
+--- a/fs/gfs2/lops.c
++++ b/fs/gfs2/lops.c
+@@ -790,7 +790,12 @@ static int buf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
+ 	u64 blkno;
+ 	int error = 0;
+ 
+-	if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_METADATA)
++	if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_METADATA)
++		return 0;
++	if (blks > buf_limit(sdp) ||
++	    be32_to_cpu(ld->ld_length) != blks + 1)
++		return -EIO;
++	if (pass != 1)
+ 		return 0;
+ 
+ 	gfs2_replay_incr_blk(jd, &start);
+@@ -925,7 +930,11 @@ static int revoke_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
+ 	int first = 1;
+ 	int error;
+ 
+-	if (pass != 0 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_REVOKE)
++	if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_REVOKE)
++		return 0;
++	if (!revokes || blks != gfs2_struct2blk(sdp, revokes))
++		return -EIO;
++	if (pass != 0)
+ 		return 0;
+ 
+ 	offset = sizeof(struct gfs2_log_descriptor);
+@@ -1000,13 +1009,19 @@ static int databuf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
+ 				    __be64 *ptr, int pass)
+ {
+ 	struct gfs2_glock *gl = gfs2_inode_glock(jd->jd_inode);
++	struct gfs2_sbd *sdp = GFS2_SB(jd->jd_inode);
+ 	unsigned int blks = be32_to_cpu(ld->ld_data1);
+ 	struct buffer_head *bh_log, *bh_ip;
+ 	u64 blkno;
+ 	u64 esc;
+ 	int error = 0;
+ 
+-	if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_JDATA)
++	if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_JDATA)
++		return 0;
++	if (blks > databuf_limit(sdp) ||
++	    be32_to_cpu(ld->ld_length) != blks + 1)
++		return -EIO;
++	if (pass != 1)
+ 		return 0;
+ 
+ 	gfs2_replay_incr_blk(jd, &start);
