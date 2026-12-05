@@ -1,85 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796479319;
-	b=jGi7HA7LRTL3x4v/r6qIISj5T7T2atd1nAXdQb7i4+YR4JYQDzXvlj15+adfMPYvmmVl
-	 89ugSar4UZY725pw2OSG0H9g9Lfg0bgNOIB6do2jXp/c2FNYfijyBLQbxXf71ML3Gm16S
-	 SUPlW6vYvLdQEBHU8Nq4iWziz0QQsVROIRsN2FE5UG6cNP63Gy2TV14yvz1LIeN6cU/MV
-	 U9eS2uzp0Jx7sHcEpsRi8rQhOTTeptbHJ/VDQidMXduYcJrVmfCytoWxrmlF0X1Gd3HJR
-	 DvvOpaks5mPJU6RHzJPGaAf71Tj4gAtwtvqpI053Ec1mL8q7g7Zv/MqqfHFoLC6L8ZA==
+	t=1796487438;
+	b=0l6Kh/frLHYnjgqL7D/VovthTf5r7WBDTRx+2oZ0iiGaX+eloDF1cPuPGN/KzgCRp2pS
+	 8Ms8H7tDhBWRS7dLEslr4wCKkjjyTQ4l1rM965XtHOgT+/EOV2Sd+a9eh/FCJX93I3ngO
+	 pLb7xUh4mW/ukY8Wf2++ppHw8nAXwW35uGd/ZH1ylADxrgYtQB8S1bCwNcF56ieFAJJYd
+	 AUDCJLZVPh5OnuYY5UsVxpR3oNrpAykUnvoh84T4NPbt7VT1s+zmFwX44/x/jsgYKOAZn
+	 hhQdu+fmKKSxu0EX5vpCoxqbYDJYeShEFZkDeMjmlAnnoNePiXz/9uLgwNECc0/x55g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796479319;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type;
-	bh=12Xj2ZKoqzhpWLIahHMHoCectfaP4Qc89Fe+3whwA2w=;
-	b=GpFSca7KmWTxxUN+VUr8ZrugvpfF69M08t6nDaJN1VLP89pbM5tQ6DM+b73gYjtR3/5X
-	 4mXp86oBaUKg5aJ5t/FQuU8FovIEjogLMazrIrHoxqUQqSfI24yL9p2E0x7Xk5XHb6Le0
-	 a95NwMC2TH2zLUigSFv6IE2LdaLzeO0kzbyY1TWcm9/LrjYAFU7Wzu/ItdLrjoyLgyaUp
-	 Sbg6k2tC73bS23Vya1fOawD5oBgXVdkEUqnYICRJHE4fgsPCmm9QhTk1liYHXZjfG8W42
-	 x/qiaeUz2mmzZn3gnMwkRfeUJQJ86g3uDZFZvWx395GaRFScO3e0nluaNisx41ixdTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796487438;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=NOC7TSIFH5qBn2ocIq5EtKg9PWd2C2Pu9GtmLfqTyGY=;
+	b=psqoqTlSf8ZNmqYga3zq4O/q6uq8VIZKbzk2oe3d16T5LAfcDI6I7DjDjzCSFwcR9RWs
+	 q8CtYQKUZ+6jwy++JOwCVGImSPRYPe1eWqCVWBRtrl5vPfCW20jBE+ujK1P0Er2u5L3A3
+	 jTtAyGPTWyMaDwrFDCC6kaYN+Oya3/kMTGULTn3lwWDLkA6BbD/24f0KKLbhbSQFhUhwm
+	 BPXOa8BTTc7NLBC0RShLirYPCi/YS5i6rVkg+H/7X9JK495I5FEZRuruQwbd8Lguu6nNl
+	 8fFKhUBilxkbp81zGwb34K15+n22cx29V6PnJ4k6elgLSF0rjz8mrAQGJpGEeN4zX6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=a+Z6QtJj;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YsQc47Qw;
+	arc=none smtp.remote-ip=209.85.216.72
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 635B6606A322
-	for <gfs2@lists.linux.dev>; Sat,  5 Dec 2026 14:01:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 635B6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32468606A31F
+	for <gfs2@lists.linux.dev>; Sat,  5 Dec 2026 16:17:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32468606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=a+Z6QtJj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796479318;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=12Xj2ZKoqzhpWLIahHMHoCectfaP4Qc89Fe+3whwA2w=;
-	b=a+Z6QtJj3SGdvArh+nKqog6MSKUVcPPMQDYU0vQEfOCvxIVwpJmwg42dJpnQjksxkRSN3l
-	8p3zard3LHycMLoAGFxgM24ERItNFtWB+POUvP3x90RZHtZ4lljSDYi5Ivl3SXEstPACqw
-	tg18P2sgHx0C0jGRydp+zn6PWo6B03w=
-X-MC-Rep: binary re single
-Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com
- [209.85.128.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-691-OrhU7nf9ODKPJ7rmx9PxFg-1; Sat, 5 Dec 2026 14:01:56 +0000
-X-MC-Unique: OrhU7nf9ODKPJ7rmx9PxFg-1
-X-Mimecast-MFC-AGG-ID: OrhU7nf9ODKPJ7rmx9PxFg_1796479316
-Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b50256700cso23669027b3.3
-        for <gfs2@lists.linux.dev>; Sat, 05 Dec 2026 06:01:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YsQc47Qw
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b5c5797c3eso1880502a91.1
+        for <gfs2@lists.linux.dev>; Sat, 05 Dec 2026 08:17:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796487437; x=1797092237; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NOC7TSIFH5qBn2ocIq5EtKg9PWd2C2Pu9GtmLfqTyGY=;
+        b=YsQc47QwQyEXrPYdo0GBzSMd1Vt5GG2podnzMsjbZEwJmid8dZltw5Oq+kUUDEH+n2
+         PYlmDYY4XWCYgIfvxKOiMTUOGVSQElaQug5UoT3t1f6PYXeZZW/IyZx4yReyHzobi74M
+         NTrz/B4dQTq+yUieIB2aUoLvKcroG7Tu1zjfGim8KH51pFkAxHALs7FDnrSlNIV9KLrv
+         x1w++EsZKr0tHPQHylehgnHivSQF/lqqZz97cZ4zLTR3VNipWPLxsTvWd8vAvId2ZuTm
+         t5phKp4tv8QvGH50pzAX+BCFjIEbrOTPCOIgfqwbXZx6bYFhMrFKg4KzWJtGJXNYFYYx
+         iuBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796479316; x=1797084116;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=12Xj2ZKoqzhpWLIahHMHoCectfaP4Qc89Fe+3whwA2w=;
-        b=qvG+eq0IoODqyMnm5p5k+jSgeW2zhBL86IWlYTkFRNhYQxvz419ReboOrJVhQXFoB3
-         Ly0aqx0VDY57ngQOy5WwOBkMTAeMbE0sSxKuN+5K6wsxuC4VykWDiVe6Xvz860NWIvdf
-         yoY1Co9WtSwJwUp0wGG3ZyyDBTKFY7V3U6vFIlFoB/Ty5+szicRIU/9mBFeh8M0vL3Lx
-         w2tNDe69JrTvzW5/EnLMe6VzFhDSFLwMqBWzSx1VCGLGOfWHYQA2w3HC2HeeO2b2QH7T
-         IeIf2WuI6gg6be0xsqrnnXkaLtjOkr04jwcq2Ol9eWYwZWu6kQ5jWVxG16sLk0AxfsN/
-         xd0Q==
-X-Forwarded-Encrypted: i=1; AL+hErG5RZWO0ZAXOQKCro9a+3mR5byCkqlVSZjFWc0vrjlE7wN+3n+rQzjoEZc7okc1xalMLJU9@lists.linux.dev
-X-Gm-Message-State: AB4q+uEVpfnN/fXISTNI3EkcFh8FhG+TWCA8p0W0L/e2mBy9bziNxldv
-	9oF6fmX8dq5KrJxdRSM3Ae75lo6q6GJms8dsip9vIc+pGzqHHdXDTsqnnLRIXNb0IdRtE5GeLLb
-	baOBc8omwUEaI2LQbK6thMcF7la9cSS3sUCDEeGAl+ftXdSdse5vXHSrCkV2A5UNpXJirQSkk84
-	cvbNrcpWnYWYNid1cGtBwV9bbM2MxDQg==
-X-Gm-Gg: AZFdTZeeyvTjlw0/skZddLI2QbRQm92Xya5t/tCbgvu4ByK80Mhutc2m0kdFVkREDkj
-	Hqm35WN9ZHN+GmWlUTsRn3Vt3O1JxTNCi781+Q2a3rxhbQtx+6v7bNKii0vT8DKOqzXLFIrNUju
-	EIn0CJG83/GgDZ+irwBIjyx9MuF9Z8gkW1G8dXDzrNbUvukv222OswZVVcvGQF6fGLS73+Qlcaj
-	q2hR2+xgkAO5eFVvnzIAncB25PVZNypCgUO12pPTf4nFQ==
-X-Received: by 2002:a05:690c:680a:b0:8b5:6379:ea88 with SMTP id 00721157ae682-8b660d51352mr19839757b3.41.1796479315554;
-        Sat, 05 Dec 2026 06:01:55 -0800 (PST)
-X-Received: by 2002:a05:690c:680a:b0:8b5:6379:ea88 with SMTP id
- 00721157ae682-8b660d51352mr19839477b3.41.1796479314902; Sat, 05 Dec 2026
- 06:01:54 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796487437; x=1797092237;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NOC7TSIFH5qBn2ocIq5EtKg9PWd2C2Pu9GtmLfqTyGY=;
+        b=eXfmLYeeGDZ4h1Y3wHOlVt+TK769muw4/F8irb2545LSH8iZxxL6e3hgpgjTOVRx9w
+         Q/ec7olEWPiB9OORLv732xxeFChPsaNNGuS8MJG580do1uRl8gYF4kO04/0BV+0QHFPG
+         9ktsMxZAu/z6JfERC8w+iqHgMAy4CbsdRZSy3jPC9cvFi8Wyfis9e/MUawruzUJfv7xx
+         bILmPRKRex6rP3RRsmRw3fFBTm5QsFTNqnN3qjVYJo6YG4AjgybNPZomLfKxL6P2Z5IZ
+         dgMslZ3QR7lzMXB5+onmjN4+TpUGVZ+AQVDtxMJ/4dbO62FYjjv7mHtAmJEpXLS/4BKm
+         Z5ag==
+X-Forwarded-Encrypted: i=1; AL+hErG6tBgL8DREbVGgsKG2knyPaUioFWvRvX3YO6x/TzqB/Pfan6kvowyPi4GwLc+HC2YHZksV@lists.linux.dev
+X-Gm-Message-State: AB4q+uEfWaKqeMG+oWmqhOhcqk4XuAUo2YPWoqVnfLLf9WLfP51NFdBl
+	eMrlOnIXcnzMvQ2XPGEDx8Nlf1wEhX2J+WvPsqJf53Xy68LlJEf2zuDzBu2cuKWpABaqtjbKzaA
+	Ux6nQAr7w7yH8a/+p+L2tikmoX6qPDA==
+X-Received: from pjbpc3.prod.google.com ([2002:a17:90b:3b83:b0:3b4:17f0:1798])
+ (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:17d1:b0:3b4:a7b8:7d97 with SMTP id 98e67ed59e1d1-3b5e0567a99mr5238300a91.9.1796487437264;
+ Sat, 05 Dec 2026 08:17:17 -0800 (PST)
+Date: Sat,  5 Dec 2026 16:17:15 +0000
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -88,133 +75,51 @@ List-Subscribe: <mailto:gfs2+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-References: <179637501339.1425433.12125703467334955836@skku.edu>
-In-Reply-To: <179637501339.1425433.12125703467334955836@skku.edu>
-From: Andreas Gruenbacher <agruenba@redhat.com>
-Date: Sat, 5 Dec 2026 15:01:43 +0100
-X-Gm-Features: Aa3M54ob8Gx58qiZB4_tMJ1IpMV3jriCH3OebiUU0ALpsUNTmt4rDgFSlhEr8Ag
-Message-ID: <CAHc6FU5aPRJoYDOR+2S8a025_S2sOfY-Oqd5-s_rA9CYajNLng@mail.gmail.com>
-Subject: Re: [PATCH v4] gfs2: validate log descriptor tag counts during replay
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: David Teigland <teigland@redhat.com>, Steven Whitehouse <swhiteho@redhat.com>, 
-	sashiko-reviews@lists.linux.dev, gfs2@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: TJxIne3gVzx1n9GfmyuxLYRDUXLkf9Ajw8yWKXjJkXg_1796479316
-X-Mimecast-Originator: redhat.com
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261205161715.4003263-1-zhenwenliang@google.com>
+Subject: [PATCH] gfs2: order the log space release before the waiter check
+From: Zhenwen Liang <zhenwenliang@google.com>
+To: Andreas Gruenbacher <agruenba@redhat.com>, gfs2@lists.linux.dev
+Cc: Bob Peterson <rpeterso@redhat.com>
 Content-Type: text/plain; charset="UTF-8"
 
-On Sat, 5 Dec 2026 at 09:22, Kyuwon Cho <kyuwon.cho@skku.edu> wrote:
-> Journal replay trusts ld_data1 as the number of metadata or journaled-data
-> tags stored after a log descriptor. A corrupt journal can advertise more
-> tags than fit in the descriptor block, making the replay scanners read
-> beyond the buffer.
->
-> Validate the format-specific tag capacity and the exact descriptor length
-> before the replay-pass check. Besides protecting the tag scan in pass 1,
-> this prevents pass 0 from advancing with an invalid or zero ld_length.
->
-> Apply equivalent consistency checks to revoke descriptors. A zero revoke
-> count underflows while scanning, and a count that does not match ld_length
-> makes replay consume the wrong number of log blocks. Compute the number of
-> revoke blocks without overflowing the rounded-up numerator so an on-disk
-> count near U32_MAX cannot appear to fit in one block.
->
-> Fixes: b3b94faa5fe5 ("[GFS2] The core of GFS2")
-> Fixes: 18ec7d5c3f43 ("[GFS2] Make journaled data files identical to normal files on disk")
-> Suggested-by: Andreas Gruenbacher <agruenba@redhat.com>
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-> ---
-> Changes in v4:
-> - Use an overflow-free block-count formula and validate the revoke case near
->   U32_MAX. This addresses the Sashiko AI review:
->   https://lore.kernel.org/all/sashiko-outbox-249266@kernel.org/
-> - Keep the revoke descriptor checks added in v3 at Andreas Gruenbacher's
->   suggestion.
->
-> v3: https://lore.kernel.org/all/179636379461.1106205.14894674361180500595@skku.edu/
-> v2: https://lore.kernel.org/all/179632380570.3852104.9882872917590234700@skku.edu/
-> v1: https://lore.kernel.org/all/179620509057.2012504.1338760759852960966@skku.edu/
->
-> The issue was found by an LLM-guided test generator that we are
-> developing as a research prototype.
->
-> A reproducer is available on request.
->
->  fs/gfs2/log.c  |  2 +-
->  fs/gfs2/lops.c | 21 ++++++++++++++++++---
->  2 files changed, 19 insertions(+), 4 deletions(-)
->
-> diff --git a/fs/gfs2/log.c b/fs/gfs2/log.c
-> index d6876d2091c9..8dbebb432ac2 100644
-> --- a/fs/gfs2/log.c
-> +++ b/fs/gfs2/log.c
-> @@ -58,7 +58,7 @@ unsigned int gfs2_struct2blk(struct gfs2_sbd *sdp, unsigned int nstruct)
->         if (nstruct > first) {
->                 /* Subsequent struct gfs2_meta_header blocks */
->                 second = sdp->sd_inptrs;
-> -               blks += DIV_ROUND_UP(nstruct - first, second);
-> +               blks += 1 + (nstruct - first - 1) / second;
->         }
+gfs2_log_release() adds the released blocks to sd_log_blks_free and
+then wakes sd_log_waitq only if sd_log_blks_needed is non-zero. The
+atomic_add() is unordered, so on weakly ordered CPUs the read of
+sd_log_blks_needed can pass it. A reserver in __gfs2_log_reserve()
+that has just added itself to sd_log_blks_needed can then re-check
+sd_log_blks_free, still see the old value and sleep, while the
+releaser sees no waiter: a reserver can sleep with no one to wake it.
 
-gfs2_struct2blk() is awful in several ways. I've cleaned that up and
-applied your patch on top.
+This needs a single waiting reserver, and x86 is not affected. Add
+smp_mb__after_atomic() after the add.
 
->         return blks;
-> diff --git a/fs/gfs2/lops.c b/fs/gfs2/lops.c
-> index 657edd406dd1..e08d221f038c 100644
-> --- a/fs/gfs2/lops.c
-> +++ b/fs/gfs2/lops.c
-> @@ -790,7 +790,12 @@ static int buf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
->         u64 blkno;
->         int error = 0;
->
-> -       if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_METADATA)
-> +       if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_METADATA)
-> +               return 0;
-> +       if (blks > buf_limit(sdp) ||
-> +           be32_to_cpu(ld->ld_length) != blks + 1)
-> +               return -EIO;
-> +       if (pass != 1)
->                 return 0;
->
->         gfs2_replay_incr_blk(jd, &start);
-> @@ -925,7 +930,11 @@ static int revoke_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
->         int first = 1;
->         int error;
->
-> -       if (pass != 0 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_REVOKE)
-> +       if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_REVOKE)
-> +               return 0;
-> +       if (!revokes || blks != gfs2_struct2blk(sdp, revokes))
-> +               return -EIO;
-> +       if (pass != 0)
->                 return 0;
->
->         offset = sizeof(struct gfs2_log_descriptor);
-> @@ -1000,13 +1009,19 @@ static int databuf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
->                                     __be64 *ptr, int pass)
->  {
->         struct gfs2_glock *gl = gfs2_inode_glock(jd->jd_inode);
-> +       struct gfs2_sbd *sdp = GFS2_SB(jd->jd_inode);
->         unsigned int blks = be32_to_cpu(ld->ld_data1);
->         struct buffer_head *bh_log, *bh_ip;
->         u64 blkno;
->         u64 esc;
->         int error = 0;
->
-> -       if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_JDATA)
-> +       if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_JDATA)
-> +               return 0;
-> +       if (blks > databuf_limit(sdp) ||
-> +           be32_to_cpu(ld->ld_length) != blks + 1)
-> +               return -EIO;
-> +       if (pass != 1)
->                 return 0;
->
->         gfs2_replay_incr_blk(jd, &start);
->
+The problem was found, and this patch prepared, with the help of a
+formal analysis tool we are developing that uses AI assistance; I have
+reviewed the analysis and the patch.
 
-Thanks,
-Andreas
+Fixes: 5ae8fff8d031 ("gfs2: Clean up gfs2_log_reserve")
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+---
+Compile-tested only (arm64, W=1). smp_mb__after_atomic() emits no code
+on x86, so only weakly ordered architectures pay for the barrier.
+A related lost wakeup in gfs2_clear_glop_pending() was posted at
+https://lore.kernel.org/all/20261129024715.280149-1-zhenwenliang@google.com/
+
+ fs/gfs2/log.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/fs/gfs2/log.c b/fs/gfs2/log.c
+index b55daf1..1cd8a4b 100644
+--- a/fs/gfs2/log.c
++++ b/fs/gfs2/log.c
+@@ -466,6 +466,8 @@ void gfs2_log_release_revokes(struct gfs2_sbd *sdp, unsigned int revokes)
+ void gfs2_log_release(struct gfs2_sbd *sdp, unsigned int blks)
+ {
+ 	atomic_add(blks, &sdp->sd_log_blks_free);
++	/* Pairs with prepare_to_wait_event() in __gfs2_log_reserve() */
++	smp_mb__after_atomic();
+ 	trace_gfs2_log_blocks(sdp, blks);
+ 	gfs2_assert_withdraw(sdp, !sdp->sd_jdesc ||
+ 			atomic_read(&sdp->sd_log_blks_free) <=
