@@ -1,93 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796558685;
-	b=e4YMWibHnfQKrDh4Qewvy7GHOvnVr6hCBayv9RoSdqABT9Z5l+bsYDY039ZixdPzhb/6
-	 d6P5oidAOk2XIf+ygVStZkHo/2MH/L2L7iKLIr5yGsHcAZYrXFZIWALhH25XV/A2xyYHS
-	 wEX+FpCtnwYu2Bqg5j3M6XBYYVQc89rPmoRmlW2xwetw9Uh/7kiT8uX/Nq6KKro4UZtcd
-	 e9svX0IsBsHO86sSHbSyFLdKd7xSLBcLRYRbw8DxzbDI9PZRA/yKT41zdHus9rt1CB1Xl
-	 a56gUjAp5mioUWr5eXaG47DafdUYwxJiNhy0tinXN6P+bxsRkDJBn5boxms0h8Dlptw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796558685;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796558955;
+	b=XpqO9cfnnIVe0X5URGt5eWaljP0vBRrwaJZfSZ6cG4QK675994aYXQ1/j0gqDYR502K1
+	 q0JP6C2Yev2vgzYXXuUsVNYGC/wA+DAIQH7tv/0j4EjmrHP2dNFzM7BjhDMjsUIArfu1V
+	 9Sr1yXo+A+sJeQjcuYtxGWMrxJckXBgopNRQFn3vYI8wcHyqnpBVYb9zwMAuRcPtcXcQn
+	 ah169tlp8GZt6+t1qfUN5gC0//udsOa+GG2wqyzuyAPLo40ZlyagqW5RZmBrdXTpsYWlD
+	 92wZjiBr+39KjsA4NRQCZD/2mN99MQjeVFniaxUoJJyRDyl4JSkrNksIM2kBnwGfEOA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796558955;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=YmNIsP2hlM0O+E+SmTyFtOk2dANFoNJJYZzZq0ByV9Y=;
-	b=2bnkHY6tqEx+rqNX/9b7fvkwBmP2kpYXbEYmWskrJJUQFscVDR1dw7sFHZuiKkltAdmg
-	 u7aTpUzRO20TXxaLvxTyKp78hJV21AdOpajtX0jZxTEP99cHVssGGxYgvxVk+0WhXBfMY
-	 5uxl3q2vWKpzBbWyN9vap7jD6F2Wm5FRXtAQmSklM1x5ORzzlWzkmfaDt5S9HPwgGm8Qm
-	 b5lGxGyGp+9Ws+UTKlVzJT/U6QzE51vgufgr1+2txCQiKR/4UbFC5idOg+eVWTYhDufMj
-	 3GkPibVngHsJuwNHjwTjxEJNIj7MiGvqnsrUyWmqlqFb0HFEdMgLmoMSmgFPKFCz91Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=uUg1iVIJOj+UCASV2fPruh/TCKc59tuI3Zhfm3M4YBU=;
+	b=ClfxmknAz0ceHxeNWmw4iayWtCcon7w9+Bkruyfr5WsekpBGqfgIM6pByqSY2kkQS8ds
+	 vUX5kHs6AbkvF2XoAItDjlN6veq2nl/X93RTJqx4rYeSg7wgtSEhc7QxtvgF+vluSLBri
+	 VxvkL9Td7bWWwrX0doA0gECmGeg5CNbxyFMWRS5NLnIXIVG1iyZOZybXh+615Oo77XlEy
+	 tm3f59LX25i8lraps7GD0UXVuxEsJxUhaVD+uH7Pm/vmbONkncG4s8dBcBUisQNK7nE7w
+	 RAGdMwM4vzFEzFjWJpcrvlpUFNPZw65IRun0tLaQWgLFejEpUYY3sQ6uAibWiER9/Dw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wwxRLWQh;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yICJDFCY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE51606A322
-	for <gfs2@lists.linux.dev>; Sun,  6 Dec 2026 12:04:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEE51606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CCDD606A321
+	for <gfs2@lists.linux.dev>; Sun,  6 Dec 2026 12:09:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CCDD606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wwxRLWQh
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so95013b3a.2
-        for <gfs2@lists.linux.dev>; Sun, 06 Dec 2026 04:04:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yICJDFCY
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c554563b826so109881966b.1
+        for <gfs2@lists.linux.dev>; Sun, 06 Dec 2026 04:09:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796558954; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bYKI8RU5WqyatFEgrajR0oM1xOuFz6iC2RMZQJeMryfNqF42LK1emz434b8/HIWU6b
+         t7WHAsOV+xp2S0FzuX2LBvyNSAmjBSKngt787MmqcuB/qea+vuLrXRqlw5XZWG8KkoxF
+         CEi2gRqfNbaoyCPbRzRO3Lrmu94q3f/8elAcGunUlOAJCg5nwa6o5Yjt2NUJ9IQg+fdR
+         ueS6mIYL6IwM/CQviPTV4UdkUv7fm0xI72WfUT6QJ+p02jOzyveb5L/lTi0SPLF7wKW0
+         LwzlIINw344/eqWW8tU3ttl9fW2v+/Vii/KoQYTCiqxY8GVZRol7pm3Ox/GZDsuyAQAz
+         Rngw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=uUg1iVIJOj+UCASV2fPruh/TCKc59tuI3Zhfm3M4YBU=;
+        fh=vNOJEaGiKo2y3NstD4MsxeSRf6+cHmmEG6on8NPTmJE=;
+        b=FD2y8HeDmJvmrV9BNvDp4Yutitsh83qfn6R9HWiEJUtCls7LzQEqVpnbTUMDqqj2pq
+         EMFt19vG2YzZaTBom9A+yczmqkQ5Wet5R+wP9rcGpFP3VnPwsmAesAnpr9zYkZw09zBY
+         CDwsCrBDWvLTqECQEpxbjW6MAAAEtvjGdx1+0Pm6cIAvlYva5pQklDcY5L26FgyR2umF
+         vNObVpsjpbNGmCdsBhpbzKq3NGQPXYZKS4bso5C7xUul6Tth8WF2aQv/JJvVPJWXH4eL
+         7VHxrqdeH0ycZBTm7t+v4FmXLkqIodmMU7Wg/e4nKSyV7lmyFXN+7lfJtfEKTCMlrrkQ
+         nJVQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796558684; x=1797163484; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YmNIsP2hlM0O+E+SmTyFtOk2dANFoNJJYZzZq0ByV9Y=;
-        b=wwxRLWQhAn0fK7Jd2Njm3XwD0SGX0MAzzqEq0HETiNuqRtLOowb1ijdNYpr9k8TkQX
-         Zse51vfeI6eOXcuxuoo5TuIzCD5EoXyBWT0V6WNl89l81EpZAldB/gDiHAOgb3LDonTV
-         QVtXBXmzW/1S0SlBc1zl0MChLgB+9tevOj9Bfr7Rjl3QndV7KqMgpxFfJqAdoySatZzH
-         oWeCMF2kPPgYGARzYTgjtpFk9sNL4huTh0lT/EWb/d2GyKxGVG/UwkUxt1+IcFwCFLcc
-         De+LqgqWRzOCE8JO4XQdEaWoVu1aonl2Ox1AawNJeXJ0BBTsEzMGIUmPqBG4hBjRQ2i9
-         XeRA==
+        d=gmail.com; s=20260707; t=1796558954; x=1797163754; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uUg1iVIJOj+UCASV2fPruh/TCKc59tuI3Zhfm3M4YBU=;
+        b=yICJDFCY6PM4Of1QlZUoVW5/ppqmgxRidOfzIO27x1LV8mtYVnmn+IK3FNLCZRaUvH
+         1ZhqlC0kCXhLO51CfbxLc7uvib6D1IfPmmHxhm4mk4T7MP12MlUW6rYx/L5nRCwGwP09
+         BgLU8wesSgTjnJnZCgGZcEqo3yOTUBrsx+ujuIZOTvrgaWOthhNiD48GCAStpjW9v2AS
+         t5d6IJaFWBhekUfIgA9QBjk2Ss2Mod6Vae7Sqtf3VVCWnKE134sf0PLiGQb2QXZHKHAH
+         SBy/cjfXQq525MgYgn57JHAPByfuGTUFlLqQN6umLCgZypnvguhJe7t81aal4NEzjO7Y
+         H8iQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796558684; x=1797163484;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YmNIsP2hlM0O+E+SmTyFtOk2dANFoNJJYZzZq0ByV9Y=;
-        b=grN+lJ3uHPzeQ6B1nkJA+egV6lCPfOFJ4zOCuoBDRgKBCbXqZEDr7v9zTSH9BMZJ7b
-         gzp/EfKSAbkCYlE0IiIZu9wXv0sYbwN9GrUjMR6CWVlblmt8SVKGDOjF5oME/NFUX/iu
-         XsqZWe7T+aA3Kw+U2LjxN1CeOaZv7uknH9+BScvug9+KVpwnCuecN6suj/TAWTjHyihm
-         LOjTnIg46t26xxRuBUJUjrZSX/b0XlY2JgpyCzvJqQtBj6pQZ2xW7JSsEYvdhCMjw86r
-         Q9gm4PJAd55HAPDKG8ZJMy29R7XPFIGRKPLTykONZVzm8dg+P0Dny8bh1mkNVtimf3bu
-         mMqg==
-X-Forwarded-Encrypted: i=1; AL+hErEqGIbgKTyE4jtdAy2wHD0f5uhQ+Wv3NP8v/ePM7B1znirrhgUj6X/P657KFvdgCGzYslgP@lists.linux.dev
-X-Gm-Message-State: AB4q+uEUpzu2nx4zDDHvZGgdbPQhkUgKiL0RjH+N5KSkzYzuVGd7/F2Z
-	EMieTHzLHEgwudc5pqYEpa2I/s67dakHnaKNe1EDHLkphc9+UvbvG9RT
-X-Gm-Gg: AZFdTZewijgHou6TLptUdhtpgfF419Nwf1TX49WrmNFIeSlgeLcKkvzd6ocMhUEpryT
-	uj/gdckieUKv9XONe5acBl3zIPoBKrX2dyAQ/+yfF7forOErSGAueX76jS5HVZM2qFsjXLBLLEZ
-	plSkKMc49dyf5d+7szCo6nmc+7o5eWvHs1yQr2pExrfbLaI7Lf4ANl/5H2WoDxNLpynH635QlvW
-	Hy1JP3lMpgCIqdEFZ4lEzB2j4KN3qBmP+9VoqRcuBptUBIBqz8a7T58WvPvSyzBc7LTKOZvBrKR
-	H+7UK29CKFw8EdercFzHIJyuKPBeDJuK3DqSOPq5oyYldlpqXN05Hmi8vmjQFAOGjygTwZOp+3N
-	16T+37YtIVPw1TBXOp8QEiSt9M5mIpOXusJNdyiQLjp1l+DxAOJTICBzAIm9D3LI8eX39tI+Pf+
-	alY31uly+pv//4IKmux3yxYWvU8UhN2Q1SUT8UlBNF1tp5tI4IcZni78XkpvEGFP9nqI19+PGjL
-	0UkMSsWE3m6ZnWJQhcXB6I17YxVvSSAg33f0M5yzPUx2RKpcggnjTf0GixXUeusLcTQ7o08hS/z
-	8RjqJGGkSh1bhF0AudsEj7XHVkiz8L0w2U3mOesNpw==
-X-Received: by 2002:a17:90b:164f:b0:3b0:ac2c:1619 with SMTP id 98e67ed59e1d1-3b5e067af39mr6837667a91.39.1796558683954;
-        Sun, 06 Dec 2026 04:04:43 -0800 (PST)
-Received: from ustb520lab-MS-7E07.. ([115.25.44.221])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6166af840sm4726463a91.2.2026.12.06.04.04.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 04:04:43 -0800 (PST)
-From: Jiaming Zhang <r772577952@gmail.com>
-To: Andreas Gruenbacher <agruenba@redhat.com>,
-	gfs2@lists.linux.dev
-Cc: David Teigland <teigland@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	Jiaming Zhang <r772577952@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] gfs2: free loaded journal descriptors when gfs2_jindex_hold() fails
-Date: Sun,  6 Dec 2026 20:04:36 +0800
-Message-ID: <20261206120436.487394-1-r772577952@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1796558954; x=1797163754;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=uUg1iVIJOj+UCASV2fPruh/TCKc59tuI3Zhfm3M4YBU=;
+        b=rOkkUo6H9KjTo5Fx8qQlPH1ejEajd++X92PSp29aBJGwM6WTrQRt6hq6lnZ+SZvSOl
+         Q56/fBzJCVe6uLua4xxyIQ/4dk5GPzYOtqPtaKvd6OIigabNn/EJ/0OgPxeETBy2DDSE
+         0hHeFBduI275SblzLQ9Hw1XfqveG+LkdMS8ileE6BRadxWxMMps7VZYerXFE/MIlRVJT
+         tK0LgMZTeZmbQ6mUjNKZ1b4g8TYWsB+sTsvE39QGhSv2c9e5h/Mg4PHScZMbKF5OBEL8
+         /f0IjLeyrbVXRKTlnrGSiokWcduP8Yu9WrRBQaWVIweYXKqEXWa+KhE9rus60I9iD1Da
+         livg==
+X-Forwarded-Encrypted: i=1; AL+hErEs930C67qOFNoSdlWPzkcGwLheqgeyOXLZpXYhvbEKGZPsk7Nqsum25DAjGO6gCZ7CEVSv@lists.linux.dev
+X-Gm-Message-State: APuU4Z+gXt16oFyvBl0Myo2mar4UWe2miz2DtyHpc1lM+eY4dTFVY0Gg
+	Pl0GBP0qd5CUw3g+i72lRQU5wSotAKLaUQq8OXC7uggMY6C2VPBVeJN0uVaV7za4EHT+E3yl8UG
+	Lf8v6qh0Oap0j/qWlbHA4AcJErbQcrWo=
+X-Gm-Gg: AZFdTZcO504u1y3ZfNRlHiUOloZlvulcAF8HqL3t7Twm9veVxeeYTiVaWRf/iXSw5FE
+	EG0TQAC7euTD6rnn8oZPoyDlR2O56YoqivL8MPZKNsqeV72A6pKSm32mIt46rgE3sp1eyBMlxXW
+	+WJ66pBxUcOKJbwzRdJW/fLOFUEcdk4uuneyUaI0uD5+THwzBGqSdH6zjhIwLEpUIBlOvFhbUH4
+	zdJDkrGUfrzchCdTvcsetx4+b7oRnWqa+lg2aCvZe+3iTU/g0KFVkLb2aZSbHZUcWfRefnsxqbd
+	aejruos3D23xfxRblHwIKVik3wovh7XM/D514rce2OwOJcp7Zes/8hQg7ir+Jscr84yH3tZ3ejT
+	DXmDt4rKCL71vkJ7r3lvLm1RTn6maOMLc2m6FDoiaP7FfXzxDgUOPq1mZsisX
+X-Received: by 2002:a17:907:3fa1:b0:c54:8ef8:123d with SMTP id
+ a640c23a62f3a-c548ef81406mr227795766b.20.1796558953486; Sun, 06 Dec 2026
+ 04:09:13 -0800 (PST)
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -97,73 +101,146 @@ List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Jiaming Zhang <r772577952@gmail.com>
+Date: Sun, 6 Dec 2026 20:08:36 +0800
+X-Gm-Features: Aa3M54rx1bjRq3Xjt5dzHVtVwanV3cM8vLn8Cg_qhjpOpOdjO5nc6RnM9XuzI9s
+Message-ID: <CANypQFa2=8_kKc4KpY=tAdaDq+p8TyL-wtEQPEfp2aewCXbTjQ@mail.gmail.com>
+Subject: [Linux Kernel Bug] BUG: spinlock bad magic in iomap_clear_range_dirty
+To: Andreas Gruenbacher <agruenba@redhat.com>, gfs2@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org, Jiaming Zhang <r772577952@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 
-GFS2 caches inode metadata in per-glock address spaces whose glocks
-hold raw pointers back to struct gfs2_sbd (sdp), so every glock address
-space must be torn down before free_sbd() frees sdp.  During mount,
-init_journal() assumes gfs2_jindex_hold() leaves nothing on
-sd_jindex_list on error:
+Hi Linux kernel developers and maintainers,
 
-	error = gfs2_jindex_hold(sdp, &ji_gh);
-	if (error) {
-		fs_err(sdp, "can't read journal index: %d\n", error);
-		goto fail;
-	}
+We are writing to report a spinlock bad magic bug in the GFS2
+subsystem, reproducible on the latest version of Linux (v7.4-rc5,
+commit fe6ff8d5d675) and linux-gfs2 for-next branch (commit
+02b63d3f6c2d).
 
-gfs2_jindex_hold() loops over "journal0", "journal1", ... in jindex,
-looking up each inode via gfs2_lookupi() and appending a struct
-gfs2_jdesc to sdp->sd_jindex_list.  If an earlier journal succeeds and
-caches a metadata folio while a later journal fails lookup (e.g. -EIO),
-gfs2_jindex_hold() returns an error with the earlier entry still queued.
+It is triggered by mounting a crafted GFS2 image whose hidden quota
+system inode lacks the journaled-data flag with quotas enabled
+(requiring CAP_SYS_ADMIN to mount) and unmounting while syncing a
+pending quota change.  Below is the kernel report:
 
-Jumping to fail skips fail_jindex and gfs2_jindex_free(sdp), leaving
-the loaded journal inode, its glock address space, and its cached
-metadata folio alive past gfs2_fill_super()'s free_sbd(sdp) call.
+BUG: spinlock bad magic on CPU#0, repro.out/9450
+ lock: 0xffff888012e2ac40, .magic: 00000000, .owner: /0, .owner_cpu: 316845120
+CPU: 0 UID: 0 PID: 9450 Comm: repro.out Not tainted 7.4.0-rc5 #62 PREEMPT(full)
+Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix,
+1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+Call Trace:
+ <TASK>
+ __dump_stack lib/dump_stack.c:94 [inline]
+ dump_stack_lvl+0x10e/0x190 lib/dump_stack.c:120
+ debug_spin_lock_before kernel/locking/spinlock_debug.c:86 [inline]
+ do_raw_spin_lock+0x1bd/0x260 kernel/locking/spinlock_debug.c:115
+ __raw_spin_lock_irqsave include/linux/spinlock_api_smp.h:156 [inline]
+ _raw_spin_lock_irqsave+0x4c/0x60 kernel/locking/spinlock.c:181
+ ifs_clear_range_dirty fs/iomap/buffered-io.c:203 [inline]
+ iomap_clear_range_dirty+0x260/0x410 fs/iomap/buffered-io.c:214
+ iomap_writeback_folio+0x1a3e/0x2210 fs/iomap/buffered-io.c:2071
+ iomap_writepages+0x15c/0x2d0 fs/iomap/buffered-io.c:2115
+ gfs2_writepages+0x1ba/0x290 fs/gfs2/aops.c:175
+ do_writepages+0x32e/0x550 mm/page-writeback.c:2562
+ filemap_writeback mm/filemap.c:386 [inline]
+ filemap_fdatawrite_range mm/filemap.c:411 [inline]
+ filemap_fdatawrite+0x199/0x240 mm/filemap.c:417
+ gfs2_ordered_write fs/gfs2/log.c:730 [inline]
+ __gfs2_log_flush+0xc32/0x1d70 fs/gfs2/log.c:1135
+ gfs2_log_flush+0x34/0x50 fs/gfs2/log.c:1217
+ do_sync+0x9cc/0xc10 fs/gfs2/quota.c:1000
+ gfs2_quota_sync+0x359/0x460 fs/gfs2/quota.c:1378
+ gfs2_sync_fs+0x4c/0xb0 fs/gfs2/super.c:664
+ sync_filesystem+0xf1/0x240 fs/sync.c:56
+ generic_shutdown_super+0x7a/0x2d0 fs/super.c:702
+ kill_block_super+0x44/0xa0 fs/super.c:1852
+ deactivate_locked_super+0xbe/0x110 fs/super.c:558
+ cleanup_mnt+0x1ff/0x290 fs/namespace.c:1396
+ task_work_run+0x1d4/0x260 kernel/task_work.c:233
+ exit_task_work include/linux/task_work.h:40 [inline]
+ do_exit+0x6d3/0x2260 kernel/exit.c:980
+ do_group_exit+0x21c/0x2d0 kernel/exit.c:1123
+ __do_sys_exit_group kernel/exit.c:1134 [inline]
+ __se_sys_exit_group kernel/exit.c:1132 [inline]
+ __x64_sys_exit_group+0x3f/0x40 kernel/exit.c:1132
+ x64_sys_call+0x18c6/0x18d0 arch/x86/include/generated/asm/syscalls_64.h:232
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x17b/0x560 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+ </TASK>
 
-When memory reclaim later evicts that folio, gfs2_release_folio()
-recovers the freed sdp via gfs2_mapping2sbd() and calls
-spin_lock(&sdp->sd_log_lock), causing a slab-use-after-free read (3168
-bytes into kmalloc-8k).  Triggering this requires mounting a crafted
-GFS2 image (CAP_SYS_ADMIN) followed by memory reclaim.
+Following is the root cause analysis for this issue.  Note that the
+analysis was performed with the assistance of an LLM, and we have tried
+our best to ensure its accuracy.
 
-Jump to fail_jindex on gfs2_jindex_hold() error in init_journal() and
-remove the now-unused fail label, so gfs2_jindex_free(sdp) releases any
-already-loaded journal descriptors and their glock address spaces before
-free_sbd().
+The spinlock bad magic bug triggers in iomap_clear_range_dirty()
+because a folio of GFS2's hidden quota file holds a struct buffer_head
+in folio->private where the iomap writeback path expects a struct
+iomap_folio_state and tries to acquire its embedded spinlock.
 
-Fixes: b3b94faa5fe5 ("[GFS2] The core of GFS2")
-Closes: https://lore.kernel.org/lkml/CANypQFYTi2tsHRJX2i=KMvSXy29ow5v9xj90cB3a5B-Jd5bygg@mail.gmail.com/
-Cc: stable@vger.kernel.org
-Assisted-by: Antigravity:Gemini
-Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
----
- fs/gfs2/ops_fstype.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Since commit 2164f9b91869 ("gfs2: use iomap for buffered I/O in ordered
+and writeback mode"), GFS2 selects address-space operations in
+gfs2_set_aops() solely from the on-disk GFS2_DIF_JDATA flag: journaled
+files use buffer-head helpers, whereas non-journaled files use iomap
+helpers that store iomap_folio_state in folio->private.
+
+At mount time, init_inodes() looks up the hidden quota inode without
+instantiating it or verifying that it is a regular journaled-data file.
+Meanwhile, gfs2_write_buf_to_page() unconditionally treats the quota
+inode as buffer-head-backed and attaches buffer heads to folio->private
+via create_empty_buffers().
+
+When a crafted image clears GFS2_DIF_JDATA on the quota inode, GFS2
+assigns iomap address-space operations to it.  During quota sync,
+unstuffing queues the inode for ordered writeback while quota writes
+attach a buffer_head to folio->private, so the subsequent log flush
+runs iomap_writepages() and iomap_clear_range_dirty() on that folio.
+
+Reinterpreting the buffer_head as an iomap_folio_state spinlock and
+dirty bitmap corrupts buffer_head fields, triggers a spinlock bad magic
+report, and can leave the CPU spinning on the invalid lock state.
+
+To fix this issue, we can instantiate the hidden quota inode under a
+shared glock in init_inodes(), verify that it is a regular file with
+GFS2_DIF_JDATA set, and reject corrupt images at mount time with
+-EINVAL:
 
 diff --git a/fs/gfs2/ops_fstype.c b/fs/gfs2/ops_fstype.c
-index 6ec47376aecf..cb1b8ab65bb8 100644
+index 6ec47376aecf..62375d367cce 100644
 --- a/fs/gfs2/ops_fstype.c
 +++ b/fs/gfs2/ops_fstype.c
-@@ -713,7 +713,7 @@ static int init_journal(struct gfs2_sbd *sdp, int undo)
- 	error = gfs2_jindex_hold(sdp, &ji_gh);
- 	if (error) {
- 		fs_err(sdp, "can't read journal index: %d\n", error);
--		goto fail;
-+		goto fail_jindex;
- 	}
- 
- 	error = -EUSERS;
-@@ -826,7 +826,6 @@ static int init_journal(struct gfs2_sbd *sdp, int undo)
- 	gfs2_jindex_free(sdp);
- 	if (gfs2_holder_initialized(&ji_gh))
- 		gfs2_glock_dq_uninit(&ji_gh);
--fail:
- 	iput(sdp->sd_jindex);
- 	return error;
- }
+@@ -837,6 +837,7 @@ static int init_inodes(struct gfs2_sbd *sdp, int undo)
+ {
+  int error = 0;
+  struct inode *master = d_inode(sdp->sd_master_dir);
++ struct gfs2_holder q_gh;
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
--- 
-2.43.0
+  if (undo)
+  goto fail_qinode;
+@@ -862,6 +863,20 @@ static int init_inodes(struct gfs2_sbd *sdp, int undo)
+  fs_err(sdp, "can't get quota file inode: %d\n", error);
+  goto fail_rindex;
+  }
++ error = gfs2_glock_nq_init(gfs2_inode_glock(sdp->sd_quota_inode),
++   LM_ST_SHARED, 0, &q_gh);
++ if (error) {
++ fs_err(sdp, "can't lock quota file inode: %d\n", error);
++ goto fail_qinode;
++ }
++ if (!S_ISREG(sdp->sd_quota_inode->i_mode) ||
++    !gfs2_is_jdata(GFS2_I(sdp->sd_quota_inode))) {
++ fs_err(sdp, "corrupt quota file inode\n");
++ error = -EINVAL;
++ }
++ gfs2_glock_dq_uninit(&q_gh);
++ if (error)
++ goto fail_qinode;
+  /*
+  * i_rwsem on quota files is special. Since this inode is hidden system
+  * file, we are safe to define locking ourselves.
 
+The kernel console output, kernel config, and C/syz reproducer are available
+on Google Drive:
+https://drive.google.com/drive/folders/1InX5KnthfFHNIFH2s3j03lo1CLqVF7GV?usp=sharing
+
+Best regards,
+Jiaming Zhang
