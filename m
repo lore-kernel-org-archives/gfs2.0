@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796559435;
-	b=TYLJs8HspiuBhB8GxrY/8DvA5usXtoSOStIEjMPg6dholbDEvaaCcI0is6sMZl4m6vDa
-	 XPhn3K/hxfoFTbVV7nMBRwq7KlQPv9Frxrrd7b+apAwZErkgzMa+dDMoYswJfgh2kWsop
-	 zkPDKlf2bsNCd2RWayj2bgXvVhOPZeqUJ02UoMg6PRmtAY3n9WTsjzodSuwpWybBb6HDC
-	 hn4aFvJr+HhUwZhHvaoAEGoZcD/F/eBL6aLGvB7kkdYBAcfKeKFWofuXg5Hrq677yxmWo
-	 WMJ4BfiaBycl2s9ofji+xPET6etIUk6UfXqiJ3MohnvW2wR/oTLXnZJ98r+o6sYU61Q==
+	t=1796560201;
+	b=tfCQY6lMtgWfSpXVk6uqfFTTHohyeugogZ6ek0s1M86G/hwh1QVWpT7WuWBGemHRIWJF
+	 R8uWbHOg7YiJ0CJ2d7yaPAVGEXth9SKvOH1aMpHKT12kifcKxszKm0Gi1HwwTAfTzY6AD
+	 yOaZ+duGzpTga/ZHPr+65suOE0Q6G05vDKyRsJz9EN4zlPr0ZrsKHN5qhwgrdHBYw60B9
+	 5GZw7MK60krEU0LHWS+jJCp8wTDtRzssNH9rcTlAh069byb+2jhY43H8KrjLglxD3JnGa
+	 wQZfDHzeLSeVUAkJ976MTNvFWVoFIimQMLg8bZm3zSisS0rTYjVAWrk/gPgmR32dEEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796559435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796560201;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=2lClF3+e0GOmR+oFxEDOyFEw7fVB8I/dD3HGlT5bH0c=;
-	b=gK3bX80NtutkbiUmlX7JZim3JD99gULULw5b5sMlcYSpQwOZDGyi8sgv3biIKGe0AUmp
-	 SkfUI35/ykKeXSLveKmfMuYkrWV+OITUoJZTqfY7GZTAuWlYVc0wPUZvaJDT0LqDrpNVR
-	 6qWfMqbaV6QvYiU4D52lSnXd7hf7ULNbXvPeVyRDFkWY1XefVJ3at/CVhMOf4QIk4uCdC
-	 0JdJVJM1F1iejPQsk2tsoOkqcfQZDVtr1WevdaIMRQAZbTKA99OoYNnOdi3WQ/+CLvcBY
-	 C2Dl3/QnGcoYtU++h9Y4kq/9Xj76LvUs3JR4TJFyIN38AiTCfybuPUv1lo3yK6hd3Gg==
+	bh=4lMOiOmJp6rcTF3SVYYBocYuANmiSoU6PKpK5RSMrts=;
+	b=23PrhauSqZ3r4ZDpSlLcRnZziBJe+irlnGiSjGdfJFoDLAKeOLOKgkQOojoR/k6wN3so
+	 tley5XPx+9orgYZv1boy9300heOZiouWI/ICg7BbrwOqtFCw3f94sobZMc+GcwQeaJ+LS
+	 MQugSicQ1yRlCKmm56LPVleKLo1oi1UVm2EYulpr5rx6LmZkQRXaTtdZSic2PUCeQ97A5
+	 ylxsQ9rZBV1G/36eSwTpPbgcSsyVqbnpCgnX2UyX00gKajGhnc3t1C3bDDQFSRS+BN7gC
+	 DXV0jT2Cxmpd6V4HrGQTam7TuryHJC0u3SOC/jQ4WpwbfRc1hdC/3EzAUif3GA7MJgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WqPy1jja;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOxTkto3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84ED9606A321
-	for <gfs2@lists.linux.dev>; Sun,  6 Dec 2026 12:17:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A013606A31F
+	for <gfs2@lists.linux.dev>; Sun,  6 Dec 2026 12:30:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WqPy1jja
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 059631F00A10;
-	Sun,  6 Dec 2026 12:17:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOxTkto3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 631BE1F0092B;
+	Sun,  6 Dec 2026 12:30:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796559435;
-	bh=2lClF3+e0GOmR+oFxEDOyFEw7fVB8I/dD3HGlT5bH0c=;
+	s=k20260515; t=1796560200;
+	bh=4lMOiOmJp6rcTF3SVYYBocYuANmiSoU6PKpK5RSMrts=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=WqPy1jjayN93K2drbFaDRRHJirWs9YfPt1KftiANFGBHynfvh2KWMgIHTRR+RHTZE
-	 0U6gwpHvPpa+ctPU8rf/YqX77mnTQ8d7UvODeiBxp2Y9kqS5jEx2PFs4qKwuHEemg9
-	 s+lpN2j8EZ9NPR5leTK2f7A+NWN4ajSiW7u/V0QVNja+gE4sO/O0UY8xiHe+DBblcd
-	 /l77Iz2nLUR9U/51n2yVOMzxIl0J7G3/QOx3kYwdYfvSqQdAu44AzcOksjg8oszYa3
-	 loUFCGqRIrJ8AAkkycrS4I8xd8IAIxm+2YCJXCzwbxgAAuYa/lxbgjD7dUoSD4zIOM
-	 3JlewnN+b2iSw==
-Message-ID: <sashiko-outbox-252409@kernel.org>
+	b=lOxTkto3Sv5ZzcxoDZjX4vEyrgEDHY7enanw9xGj67IbdF1VIT2M0P063oB0FPI6M
+	 +A/78uGLeLSTvFl/qhMI9+lpAwqIZmKYLCyfWw8puq4k74AuuqFx4ACdNLaVPHP/Ur
+	 +amM74LZkxxBOq0rgD7v9KXJUdh0F/jFQu9MRfKQQNDADR19mEFOGy02EgOtLZNhqQ
+	 PDMh0FEdnlJ77e9+bzMxKc3EBNXbwpUGy5s/xicmi/cKahPtWJaddRZ4saa9d7vrSn
+	 cIkC7e6feYy1Zhk3OyQ1cr8PdJAs+E3Ylxi0GvY36/wxodfND/maep8xnQolDD47OG
+	 rU9923P7p58uQ==
+Message-ID: <sashiko-outbox-252412@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] gfs2: avoid infinite retry on inode hash collision in
- gfs2_create_inode
+Subject: Re: [PATCH] gfs2: validate quota inode mode and jdata flag at mount
+ time
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiaming Zhang" <r772577952@gmail.com>, "Andreas Gruenbacher" <agruenba@redhat.com>, gfs2@lists.linux.dev
-In-Reply-To: <20261206115601.482515-1-r772577952@gmail.com>
-References: <20261206115601.482515-1-r772577952@gmail.com>
+In-Reply-To: <20261206121333.492868-1-r772577952@gmail.com>
+References: <20261206121333.492868-1-r772577952@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 12:17:14 +0000
+Date: Sun, 06 Dec 2026 12:29:59 +0000
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -59,132 +59,56 @@ List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] gfs2: SIGKILL or timeout in gfs2_create_inode() withdraws
-  healthy fs
-- [Medium] gfs2: deadline check after iput() in gfs2_create_inode()
-  skips retry
-- [Low] gfs2: gfs2_create_inode() open-codes insert_inode_locked4()
-  internals
-- [Low] gfs2: gfs2_consist_inode(dip) logs parent dir instead of
-  colliding inode
-- [Low] gfs2: deadline sentinel 0 collides with jiffies wrap in
-  gfs2_create_inode()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] gfs2: mount self-deadlock in init_inodes() when quota aliases
+  sd_sc_inode
 --
 
-commit 6925346e6a7f1e214cd0e09fc37fa72aec0aa6d9
+commit b600d928f284140275701992c4e8f818f7fa2b36
 Author: Jiaming Zhang <r772577952@gmail.com>
 
-gfs2: avoid infinite retry on inode hash collision in gfs2_create_inode
+gfs2: validate quota inode mode and jdata flag at mount time
 
-This commit replaces insert_inode_locked4() in gfs2_create_inode() with
-an open-coded inode_insert5() call so it can inspect the colliding inode.
-It retries for up to one second when the collision looks transient, and
-otherwise withdraws the filesystem and returns -EIO.
+This commit locks sdp->sd_quota_inode in init_inodes() during mount to
+instantiate it and verify that it is a regular inode with GFS2_DIF_JDATA
+set, rejecting corrupt images with -EINVAL.
 
-> diff --git a/fs/gfs2/inode.c b/fs/gfs2/inode.c
-> index 75fb1a0c91425..2541c04b9d1f0 100644
-> --- a/fs/gfs2/inode.c
-> +++ b/fs/gfs2/inode.c
+> diff --git a/fs/gfs2/ops_fstype.c b/fs/gfs2/ops_fstype.c
+> index 6ec47376aecf2..62375d367cce5 100644
+> --- a/fs/gfs2/ops_fstype.c
+> +++ b/fs/gfs2/ops_fstype.c
 
 [ ... ]
 
-> @@ -846,14 +848,33 @@ static int gfs2_create_inode(struct inode *dir, str=
-uct dentry *dentry,
->  	if (error)
->  		goto fail_dealloc_inode;
->  	gfs2_cancel_delete_work(io_gl);
-> -	io_gl->gl_no_formal_ino =3D ip->i_no_formal_ino;
-> =20
-> +	inode_state_set_raw(inode, I_CREATING);
->  retry:
-> -	error =3D insert_inode_locked4(inode, ip->i_no_addr, iget_test, &ip->i_=
-no_addr);
-> -	if (error =3D=3D -EBUSY)
-> -		goto retry;
-> -	if (error)
-> -		goto fail_gunlock2;
-> +	old =3D inode_insert5(inode, ip->i_no_addr, iget_test, NULL,
-> +			    &ip->i_no_addr);
-
-[Severity: Low]
-Should this avoid open-coding insert_inode_locked4() in GFS2?
-
-Outside fs/inode.c:insert_inode_locked4(), nothing else in fs/ calls
-inode_state_set_raw(inode, I_CREATING) directly.  If GFS2 needs to
-inspect the colliding inode on failure, adding a VFS helper would keep
-the I_CREATING state handling inside fs/inode.c.
-
-> +	if (old !=3D inode) {
-> +		bool retry =3D !old || !old->i_nlink;
-> +
-> +		iput(old);
-> +		if (retry && !fatal_signal_pending(current)) {
-> +			if (!deadline) {
-> +				deadline =3D jiffies + HZ;
-> +				cond_resched();
-> +				goto retry;
-> +			}
-
-[Severity: Low]
-Can using 0 as the uninitialized sentinel for deadline collide with
-jiffies wraparound on 32-bit kernels?
-
-When jiffies + HZ wraps to 0 (first at 299 seconds after boot via
-INITIAL_JIFFIES), every retry in that tick re-enters this branch and
-spins via cond_resched() on inode_hash_lock instead of sleeping.  A
-separate bool for the first retry or (jiffies + HZ) ?: 1 avoids this.
-
-> +			if (time_before(jiffies, deadline)) {
-> +				schedule_timeout_killable(1);
-> +				goto retry;
-> +			}
-
-[Severity: Medium]
-Can checking time_before(jiffies, deadline) after iput(old) skip a retry
-that would now succeed?
-
-When old has zero links, iput(old) can synchronously evict and unhash it
-via iput_final() -> gfs2_evict_inode().  If that eviction runs past
-deadline, this falls through to gfs2_consist_inode(dip) and withdraws a
-healthy filesystem even though old is already unhashed.
-
-> +		}
-> +		gfs2_consist_inode(dip);
-
-[Severity: Low]
-Does gfs2_consist_inode(dip) log and dump the parent directory instead of
-the colliding inode?
-
-gfs2_consist_inode_i() prints the passed inode's i_no_formal_ino and
-i_no_addr and dumps its glock.  At this point ip already has the
-colliding i_no_addr and i_gl populated (and before iput(old), a non-NULL
-old is the live colliding inode itself), whereas dip is unrelated.
-
-> +		error =3D -EIO;
-> +		gfs2_glock_put(io_gl);
-> +		ip->i_no_addr =3D 0;
-> +		goto fail_free_inode;
+> @@ -862,6 +863,20 @@ static int init_inodes(struct gfs2_sbd *sdp, int und=
+o)
+>  		fs_err(sdp, "can't get quota file inode: %d\n", error);
+>  		goto fail_rindex;
+>  	}
+> +	error =3D gfs2_glock_nq_init(gfs2_inode_glock(sdp->sd_quota_inode),
+> +				   LM_ST_SHARED, 0, &q_gh);
+> +	if (error) {
+> +		fs_err(sdp, "can't lock quota file inode: %d\n", error);
+> +		goto fail_qinode;
 > +	}
 
-[Severity: High]
-Can a SIGKILL or 1-second timeout during a transient collision withdraw a
-healthy filesystem and leak the allocated blocks?
+[Severity: Medium]
+Can this deadlock mount if sdp->sd_quota_inode aliases sdp->sd_sc_inode?
 
-Transient collisions happen on a healthy filesystem, for example when a
-failing gfs2_create_inode() frees the block in gfs2_dinode_dealloc()
-before iget_failed() unhashes its I_CREATING inode.
+Earlier in init_inodes(), init_journal() -> init_statfs() takes an exclusive
+GL_NOPID holder (sdp->sd_sc_gh) on sdp->sd_sc_inode on non-spectator mounts
+and keeps it held until unmount.  If a crafted image aliases master/quota to
+per_node/statfs_change<jid>, gfs2_lookup_meta() returns sdp->sd_sc_inode.
 
-If SIGKILL arrives or DLM contention exceeds the 1-second deadline while
-retry is true, this calls gfs2_consist_inode(dip) -> gfs2_withdraw(sdp).
-An unprivileged user with write access to a directory can thus take the
-mount offline (or panic under errors=3Dpanic).
+Because sdp->sd_sc_gh has GL_NOPID and HIF_HOLDER set, pid_is_meaningful()
+returns false and add_to_queue() enqueues q_gh instead of catching the
+recursive lock.  may_grant() refuses LM_ST_SHARED under an exclusive holder,
+so gfs2_glock_wait() hangs forever in TASK_UNINTERRUPTIBLE holding s_umount.
 
-Jumping to fail_free_inode also skips fail_dealloc_inode, leaking the
-allocated dinode and any xattr block on disk and returning -EIO instead
-of an interruption error.
+Rejecting sdp->sd_quota_inode =3D=3D sdp->sd_sc_inode with -EINVAL before
+acquiring q_gh would avoid this self-deadlock.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206115601.4825=
-15-1-r772577952@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206121333.4928=
+68-1-r772577952@gmail.com?part=3D1
