@@ -1,92 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796558174;
-	b=VF9pePj6R+ezn+Nb29x4qO/gSl9+DAo/g/TFMTXVfEHDW0Og/+tIa++IGQznKMFiKQaC
-	 XeGvKiCviWFfRSwLf2/H7HPMx4zYNLRKSCky3WBGtTVsIxTol9WyVYkBq3a4yIjL/la6s
-	 hqGePjuxQMDSiTy8M5zDJ5vbQqkE3KhiK9HYtu3kgwQ/CHJoW/xozVU9u9m/2pM2sNI5z
-	 52eqopjLCa7ruMjshVbCv/EbN6OYBe69QpSIdEYwYNeEZ6iKzbvcdo2vS9xWzFt8nyfLE
-	 HUOmOKoktvCURHU2sPLsnPBTh9wDTpVOzFrx8/4WNczuCzZKB5t6sYkizdysFmdpb2Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796558174;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.218.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796558414;
+	b=hVvAhHlR9vVdTRlaDkCUxL6ghrzA6hIWkxpKoT9KngGQwo/iKpB+Q0T0kP1i+zBMoGaA
+	 sjqa214umyrMcV52XHFGAnR1w2qWS08efwYO3f1p+YyNcVwfVLGRRFFJQRJlJI/YRyu7I
+	 Ip1Gc4SxZZh5Sr/bseOCaYfhYlz89+E+MgwImAskzWFZ29NP9cgwENBZgvsA4XYzZyBmx
+	 BdUhSZgLENAfQR/GpikNgpltqQ2eeC4+xvKsv/GqRml8hklNIcU7w/RnpXKugavamFZ4o
+	 BaP66xJNusgvI55sQqNMSeGMpJnJ1OXEw5ObSgoyB8HY8eWSDESf7I0C1moWyTfNifg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796558414;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WFiqMV8A7yudCkFFy4kUQHwVjLG+y+WnEdMy/SK22qA=;
-	b=pFBSdkgHx7WpvlCl80ExSWSC6AQP4QqlwYjL/yQAkBexDLAT5H8jJkCM4IzlujO6Ev3d
-	 lGO0mGid35BAEJyVT1OcZbYMfTshfJ4CisWqqAWEJuJEeeagmwLuZAMRCtIND3WRT13f5
-	 /ZWkQp7z/jel3uy+U82K9rRybPoCXKHsaWxgT2mWhVaNEgUPR4wZnynAWeZEC5epaaUYq
-	 yohY7zitLaTAGv6njZfheUlzo+dBBsz0SvuPPRu2MZxMwiKN/gdSHtPEL/2OIDctX5bgP
-	 8tI2H9Ah7jwvdkVOMJqhY4gYH9LdosdDjriM1MQeVyAhJjEb4uPFsy1VtT93A94MC2Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=97yQDrkIGVLsXHbiyt/Z65tAkjUHgApEJfhataI9wp0=;
+	b=MSXEDBlR9dcjac1lK/3k7L7KRKBeAwr3ePzf/Ru5uOS1TMw4mM0wm2Th69qaFhwQpTMP
+	 qk3HnnPKTXOlgd1vtWplgjd6DwfSJl4SUMvVC7Bdv++g34mwXdlJSKPsRdUTi87NI0f0P
+	 5a+ODayJzauWMgT14+ut/65nD0qrA06X7AzHslLlT5ZtXSIlgJuPu+CfGFIO49i/zPtJi
+	 jJ8aZIz1jBm2TvjHOyNHb6Q0ozjtlfv7DqlW8GmBu0XqbxDNaGwDfaHVdsTPBz6UQTYyu
+	 l12FIVT60WLFp5PxX8FcbLRNSMyKLXHhQJF5PF6b/rWSSYaycFe9N1iYTdTqBu5xWXQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BD0vS9sI;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U10+AMHm;
+	arc=fail smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3863C606A321
-	for <gfs2@lists.linux.dev>; Sun,  6 Dec 2026 11:56:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3863C606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20D7C606A31F
+	for <gfs2@lists.linux.dev>; Sun,  6 Dec 2026 12:00:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20D7C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BD0vS9sI
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f0481b35c9so16336035ad.0
-        for <gfs2@lists.linux.dev>; Sun, 06 Dec 2026 03:56:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U10+AMHm
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c5273da69b9so257665166b.0
+        for <gfs2@lists.linux.dev>; Sun, 06 Dec 2026 04:00:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796558412; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QFH0fi8JM/nN+JsKdG62yWeEdrIB3J7qJCNybhK7HSZAB9yWQEdqbHOMVIT0eZJrDR
+         3qkt3fyjk9hTQ0krpHsbQaf1EzlVXgNy9TGFkX4UP8C/6KEH0qs1FASQTHydydPduxfr
+         qI9+iv8ADBmUnWRWGWMhafIUbEm37DlL4PCt18Ke8RZtQgKDslJ5HyhUdKo9MfoqXdOE
+         T35fTJL+S2wGndlzn0C48WscGCC+sgjGSb/rRRXiDRivKZkxsNUkFqL2OOOECEOLb0TV
+         nbCI9eKHeqSNUgW0xYQzY7H6RwsTX1gfAlsfCHOVyJaWqSpfbXwqLniCHBYH6fAN8nBk
+         4b2A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=97yQDrkIGVLsXHbiyt/Z65tAkjUHgApEJfhataI9wp0=;
+        fh=fNHjdmzPbogj337KZ6mRsoxOqwqlJ7ic9dFN3tBTihU=;
+        b=LvrzPdZfkDsGA7ieD6m9ZKkPFtn3xB3n+CFc47ulUF+ZShf0GSm68Un1FNco2bD1GN
+         aklKhnwcPViq7ibq721OpnOM81zmIx/nUAcGek0WGO9nuRc0xvJQyly5TqG+MRTo+9g9
+         IRwijcDfQSYI8thAqgcsuwERyHVUHXSM8p898YOiibz8EpwCzWMDoZSBj5bpMt0N5jiQ
+         pkORLyUazFwzLLXsEqoCRzh4aavThJQvenVJTkIvxeCI1Q0qRJlQuKoe5CHhRdaqs9aP
+         QFPnbfPGi0j3kZB851ych06r81RhF5SrGdJHyUGkKauivVXAfiv5R7KrBa1EGIjF3huS
+         UhNQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796558172; x=1797162972; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WFiqMV8A7yudCkFFy4kUQHwVjLG+y+WnEdMy/SK22qA=;
-        b=BD0vS9sIdMA899pr7gzFGL5xMKGjFZ7B2KJTYM9gXOJqwP/BUSk1v/pDCAZC1sAgPH
-         XboObU8kd6I4kRuAPc8pRqsDaI4Lq/74g5S1ZnUFZaeF+QfAox7pdIyc15uxK0OXTrCw
-         +CQ/eKU1VWsTaZ/N694g5FLVheog+jhsBhz4kEo/BT1PXoC+Q8j40Osn23R+s8wCxLNa
-         x+EUawQBbUm7qNoHA47f/gBRr0FSI3FVoWBxIInQbNPyCNjFVBm6oPVwqwDgQt8wrtWE
-         O08ZlXeCDpwVwN6mdf8KoMU6YJ2dmhWxcbzCTUbK5DOq/0N2nKEs51rTMQdU52JG2TDa
-         rYPQ==
+        d=gmail.com; s=20260707; t=1796558412; x=1797163212; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=97yQDrkIGVLsXHbiyt/Z65tAkjUHgApEJfhataI9wp0=;
+        b=U10+AMHmZgRkX4EpcNo4U89MyktI9BZ4S3fHIdPtFNKVP2UXdTXf+xeEoJIjcr19Mc
+         5sQML7YndvF7RuBh1xRszhwhggsXC6yh2DzFY11eBXbGw0EwJ5opNXiGp1ocQU2GUN1B
+         fkPJpBxOXiMVlpnOovewX+UuOdalqNaiQoqZMk8n5hFSR7g65eGuIzWvHp7jZoH9g/uc
+         AQPHOPb3kR4Vjcwp0IJbSut+nak1TCXGpwYIQGWW4p1eKSzQVviffdnr3k1VXzMNIrhH
+         tBWaq1MwzOkPEZ7DlosveMRwyJCa8CY2PAmTBcWp7iunKQ5qnAgV8UQMDKV5jmSxpXBI
+         Rp/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796558172; x=1797162972;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WFiqMV8A7yudCkFFy4kUQHwVjLG+y+WnEdMy/SK22qA=;
-        b=LDBAgVoctGwArEXNN6RauHCBjJdJv+Xqs9sve5vQMWqzf3Y1SbWWQIWvoFQnSe6Fr8
-         mqysXKhyr0U6hfmpegyDEbg3F6EynibYGk8UXDMJlEYHwXx1SAl512m1uF8ICYRyXhCy
-         NXg/zf+xbpNsvuUGy8H3Y0LExVmpNrqXzQcVTOioXOiR4DXqmlQ166GesgdqkhR5ZtAV
-         XdxE2OFId8ebm96Ld8NylQ09EabtVn/ydLN2Ya0mhz1vUzBaBUuNvnR0fFIcKz8rIJZe
-         kvyCsk3joCebCqX8m5ZWjZAbr5QQnekh/lm+M7be/iN5eLcNXqcYCmmBI1t2ucRpPXxM
-         Tjug==
-X-Forwarded-Encrypted: i=1; AL+hErHd20u9b3mkAad78cnAQts7nMnYgjXSsi0n92/f/GUqgSAqPjDXDIX2h2Htyq/tSR5uHW8t@lists.linux.dev
-X-Gm-Message-State: AB4q+uEF25SNnGbFBIvEn1rGWN5NgiAZDhhpaOi4RguPUXG/I0yBwqaG
-	ZYUwBxTU2fp5PdL+JbIG/rwZMGO9CT0NJzvTDqqsNnlNeKDrQHDrG52+
-X-Gm-Gg: AZFdTZdKYawm6QoDXICBLlov7TIGPXczQjhx2VeGMvJZd2IvmLRuNpoHYkWiRtDz4g3
-	ASACVdM1qXKpktyuFsFOsevqAu8+Z5ZWLYUVTe4SXrPNN/1HjsRMtXgjrwUsDF/gvJsUX09WEmh
-	T5BIZ6lUEJl2AcGz+wdoihzQOes/5hf7ALF9Oxc0+EQD/wPbyrcKuz37Nv4bYPNuptkOMS2N+eZ
-	/UfORO9Kt8K1DUGBXcQdEfxmT3OnrzWRNq4wMepYu54cfEaeIS1J0RgN50QR1T3xSFA9RbloaXy
-	e4GRGXC951kqspvMw4oAE0wPd+QSSC70gREJusYY80RF5re/6MD1/4K7F8GUwHNTJqtGjCknD0D
-	loIiXjwG2lcJ5VbhqhM0J/teIM1hB2QJZX0DOzxTPNCakszzkBEoquYXAl+XfFHcwEUKlBg0TQN
-	lCqkioY3Ba0B6onNT2DwlYvg+je4h0KxiPTLa+0+4cF3jGootlU6akgI/xTtMTL+kLPl8rKVsmR
-	yqE7FUxZGxv03ftPJXP+EtdxbQto6BNprWo/RS2N7NzQ/d3zA5uEWnMZg92t2d5GXG0I0CVB2Qk
-	eqt5yHEi7wc9f0zkf+NNAgqM93jo2trAeNQN/1yU2U4=
-X-Received: by 2002:a17:903:4590:b0:2ef:eaa8:9b55 with SMTP id d9443c01a7336-2f1ba16f003mr67354135ad.53.1796558172191;
-        Sun, 06 Dec 2026 03:56:12 -0800 (PST)
-Received: from ustb520lab-MS-7E07.. ([123.124.147.27])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1e21b9acbsm25894195ad.63.2026.12.06.03.56.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 03:56:11 -0800 (PST)
-From: Jiaming Zhang <r772577952@gmail.com>
-To: Andreas Gruenbacher <agruenba@redhat.com>,
-	gfs2@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org,
-	Jiaming Zhang <r772577952@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] gfs2: avoid infinite retry on inode hash collision in gfs2_create_inode
-Date: Sun,  6 Dec 2026 19:56:01 +0800
-Message-ID: <20261206115601.482515-1-r772577952@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1796558412; x=1797163212;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=97yQDrkIGVLsXHbiyt/Z65tAkjUHgApEJfhataI9wp0=;
+        b=r+8EUH5jcOp5ee5ex0t7AYkzmnbz2l6Li96KUj5UUYZrH4dEEayMA9W4hBwq2qAkZH
+         s2Jx4gXEbACusffTj3+CvHsp1vQ20v0N0ddg/W12N+TI56JbpwmI5DkoR3PFyc2zylVg
+         Ov7ltraIIxse1hXq840lZ9Oz4TdY4GYORwasnptFLeYkoU3QksSU3y/T34udoHRPvzcA
+         u+XwBesNcViVSWirQjGfFzoyBrVLNGawHaSINShlEiqqRpyLLPo2N65RJf9movjaWLOy
+         3c8tPfLDwbDPS1dHdRUg9w3adiHAWStTb6mWIK85Iv7v++xJjfSAy9sYORcWkti5GufL
+         FJQg==
+X-Forwarded-Encrypted: i=1; AL+hErEGyyRqTV872eZNsleG/qz+y5pvBfhQgl2z1ax9KIM0NfsJdtwxvCSy43FWnyxgbcJXRzEu@lists.linux.dev
+X-Gm-Message-State: APuU4Z9YgMhG2t+uZalVE4Y1ohq9AhJQLU8Iufa/AeMBUOPfEoLO6h7b
+	1la7lNi4Qg8DOGp+lf7QI2DpiUrAZbAGShSqjWu/SsGEyzdyvfql8OMmTTRVSEZySSGMxbsRJU+
+	weStHnSGFtDhsohCIu8c2uhEaJ7KpiFU=
+X-Gm-Gg: AZFdTZclS9gkUZdCvy7wcxRJ+okykLrET69IZs87Y5GE9XNAX3QWqq6i9RDevGiEmbj
+	4DfDmy7Ex9y3A8IKbRUMoYSkuhF7gXOD55QwuxoEdHSbQV8ntDhjn9WNj4AbC3RpjcnpzTtL102
+	24IIiYN0CLukylG4VFq0Z49dMwuPB66fRLAUPggzrbzI9TF/rQ+8VBWOBrBtnhT6CxI1pZCz5H+
+	rstTkFON7f+BgxsuvJ4qaeKMTSfkwATVWOiH51BvcFlaLz8BMOvHiOiiTprPSMxZFp4hhL07mf6
+	kduOY93UCKPDliblzhP4aqZ8sbBhk0oXS7yiK3XrT59XA10aK76Su7EBMVtsZ5laUeh7eu55HIg
+	d6JsG4+ttCVGJPOW3XXENzzyFxZ5wAg/wtKQfgA==
+X-Received: by 2002:a17:907:ea8:b0:c52:4f3a:bb15 with SMTP id
+ a640c23a62f3a-c526220717amr522493366b.19.1796558412251; Sun, 06 Dec 2026
+ 04:00:12 -0800 (PST)
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -96,123 +101,152 @@ List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Jiaming Zhang <r772577952@gmail.com>
+Date: Sun, 6 Dec 2026 19:59:34 +0800
+X-Gm-Features: Aa3M54qb9ltrU-RPfIeBdEkErJb6wMv6esjPsJcBIakn4Zfz6UjMdOg3RZB8GTI
+Message-ID: <CANypQFYTi2tsHRJX2i=KMvSXy29ow5v9xj90cB3a5B-Jd5bygg@mail.gmail.com>
+Subject: [Linux Kernel Bug] KASAN: slab-use-after-free Read in gfs2_release_folio
+To: Andreas Gruenbacher <agruenba@redhat.com>, gfs2@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org, Jiaming Zhang <r772577952@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 
-When creating a new file or directory, gfs2_create_inode() allocates a
-free disk block via alloc_dinode() and hashes the new VFS inode by its
-block address ip->i_no_addr, assuming any -EBUSY collision from
-insert_inode_locked4() is transient:
+Hi Linux kernel developers and maintainers,
 
-	if (error == -EBUSY)
-		goto retry;
-	if (error)
-		goto fail_gunlock2;
+We are writing to report a slab-use-after-free issue in the GFS2
+subsystem, reproducible on the latest version of Linux (v7.4-rc5,
+commit fe6ff8d5d675) and linux-gfs2 for-next branch (commit
+02b63d3f6c2d).
 
-Commit 4ec3c19d058f ("gfs2: Handle -EBUSY result of
-insert_inode_locked4") added that retry loop for brief races against a
-concurrent lookup or failing create of a prior inode at that block.
+It is triggered by mounting a crafted GFS2 image whose journal index
+contains a valid journal followed by a corrupt journal (requiring
+CAP_SYS_ADMIN to mount), causing mount to fail, and then triggering
+memory reclaim.  Below is the kernel report:
 
-On a corrupt image whose resource group bitmap marks a live dinode
-block (such as statfs, rindex, quota, or root) as GFS2_BLKST_FREE,
-alloc_dinode() hands out that already-live block address.
+gfs2: fsid=syz:syz.0: can't read journal index: -5
+==================================================================
+BUG: KASAN: slab-use-after-free in __raw_spin_lock
+include/linux/spinlock_api_smp.h:190 [inline]
+BUG: KASAN: slab-use-after-free in _raw_spin_lock+0x2e/0x40
+kernel/locking/spinlock.c:173
+Read of size 1 at addr ffff888011dc8c60 by task repro.out/9418
 
-inode_insert5() finds the live inode in inode_hashtable, increments its
-reference count, and returns it; insert_inode_locked4() drops that
-extra reference without unhashing the live inode and returns -EBUSY.
-gfs2_create_inode() then spins at retry forever while holding
-inode_lock(dir) and the exclusive directory glock.
+CPU: 0 UID: 0 PID: 9418 Comm: repro.out Not tainted 7.4.0-rc5 #62 PREEMPT(full)
+Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix,
+1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+Call Trace:
+ <TASK>
+ __dump_stack lib/dump_stack.c:94 [inline]
+ dump_stack_lvl+0x10e/0x190 lib/dump_stack.c:120
+ print_address_description mm/kasan/report.c:378 [inline]
+ print_report+0x153/0x7e0 mm/kasan/report.c:482
+ kasan_report+0x147/0x180 mm/kasan/report.c:595
+ __kasan_check_byte+0x2a/0x40 mm/kasan/common.c:588
+ kasan_check_byte include/linux/kasan.h:406 [inline]
+ lock_acquire+0x7d/0x350 kernel/locking/lockdep.c:5916
+ __raw_spin_lock include/linux/spinlock_api_smp.h:190 [inline]
+ _raw_spin_lock+0x2e/0x40 kernel/locking/spinlock.c:173
+ spin_lock include/linux/spinlock.h:347 [inline]
+ gfs2_release_folio+0x10c/0x570 fs/gfs2/aops.c:671
+ shrink_folio_list+0x21a4/0x4bb0 mm/vmscan.c:1570
+ shrink_inactive_list mm/vmscan.c:2148 [inline]
+ shrink_list mm/vmscan.c:2344 [inline]
+ shrink_lruvec mm/vmscan.c:6243 [inline]
+ shrink_node_memcgs mm/vmscan.c:6445 [inline]
+ shrink_node+0x1da4/0x60a0 mm/vmscan.c:6489
+ __node_reclaim+0x2e2/0x9f0 mm/vmscan.c:8019
+ user_proactive_reclaim+0x66f/0x870 mm/vmscan.c:8209
+ reclaim_store+0x69/0xb0 mm/vmscan.c:8275
+ kernfs_fop_write_iter+0x3af/0x540 fs/kernfs/file.c:345
+ new_sync_write fs/read_write.c:575 [inline]
+ vfs_write+0x5d2/0xb40 fs/read_write.c:667
+ ksys_write+0x149/0x250 fs/read_write.c:719
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x17b/0x560 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+ </TASK>
 
-Any concurrent lookup or permission check on that directory blocks
-forever in TASK_UNINTERRUPTIBLE waiting on the directory glock, hanging
-the directory and triggering a hung-task report in gfs2_permission().
-Triggering this requires mounting a crafted GFS2 image (CAP_SYS_ADMIN)
-and creating a file in a directory.
+Allocated by task 9418:
+ init_sbd fs/gfs2/ops_fstype.c:79 [inline]
+ gfs2_fill_super+0x131/0x2790 fs/gfs2/ops_fstype.c:1121
+ get_tree_bdev_flags+0x411/0x4d0 fs/super.c:1821
+ gfs2_get_tree+0x51/0x1e0 fs/gfs2/ops_fstype.c:1331
 
-Use inode_insert5() directly after setting I_CREATING and defer writing
-io_gl->gl_no_formal_ino until insertion succeeds.  Retry with a bounded
-1-second deadline only when the colliding inode is NULL (I_CREATING) or
-has zero links; otherwise report corruption via gfs2_consist_inode(),
-skip deallocating the live block, and fail with -EIO.
+Freed by task 9418:
+ kfree+0x1c9/0x660 mm/slub.c:6930
+ free_sbd fs/gfs2/ops_fstype.c:72 [inline]
+ gfs2_fill_super+0x1579/0x2790 fs/gfs2/ops_fstype.c:1315
+ get_tree_bdev_flags+0x411/0x4d0 fs/super.c:1821
+ gfs2_get_tree+0x51/0x1e0 fs/gfs2/ops_fstype.c:1331
 
-Fixes: 4ec3c19d058f ("gfs2: Handle -EBUSY result of insert_inode_locked4")
-Closes: https://lore.kernel.org/lkml/CANypQFZ_xTpeMAMNh_yQBsyEMvGYEQ-NeHv=tGghj3LHpR=muA@mail.gmail.com/
-Cc: stable@vger.kernel.org
-Assisted-by: Antigravity:Gemini
-Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
----
- fs/gfs2/inode.c | 35 ++++++++++++++++++++++++++++-------
- 1 file changed, 28 insertions(+), 7 deletions(-)
+The buggy address belongs to the object at ffff888011dc8000
+ which belongs to the cache kmalloc-8k of size 8192
+The buggy address is located 3168 bytes inside of
+ freed 8192-byte region [ffff888011dc8000, ffff888011dca000)
+==================================================================
 
-diff --git a/fs/gfs2/inode.c b/fs/gfs2/inode.c
-index 75fb1a0c9142..2541c04b9d1f 100644
---- a/fs/gfs2/inode.c
-+++ b/fs/gfs2/inode.c
-@@ -18,6 +18,7 @@
- #include <linux/iomap.h>
- #include <linux/security.h>
- #include <linux/fiemap.h>
-+#include <linux/sched/signal.h>
- #include <linux/uaccess.h>
- 
- #include "gfs2.h"
-@@ -709,13 +710,14 @@ static int gfs2_create_inode(struct inode *dir, struct dentry *dentry,
- 	const struct qstr *name = &dentry->d_name;
- 	struct posix_acl *default_acl, *acl;
- 	struct gfs2_holder d_gh, gh;
--	struct inode *inode = NULL;
-+	struct inode *inode = NULL, *old;
- 	struct gfs2_inode *dip = GFS2_I(dir), *ip;
- 	struct gfs2_sbd *sdp = GFS2_SB(&dip->i_inode);
- 	struct gfs2_glock *gl = NULL, *io_gl;
- 	int error, dealloc_error;
- 	u32 aflags = 0;
- 	unsigned blocks = 1;
-+	unsigned long deadline = 0;
- 	struct gfs2_diradd da = { .bh = NULL, .save_loc = 1, };
- 	bool xattr_initialized = false;
- 
-@@ -846,14 +848,33 @@ static int gfs2_create_inode(struct inode *dir, struct dentry *dentry,
- 	if (error)
- 		goto fail_dealloc_inode;
- 	gfs2_cancel_delete_work(io_gl);
--	io_gl->gl_no_formal_ino = ip->i_no_formal_ino;
- 
-+	inode_state_set_raw(inode, I_CREATING);
- retry:
--	error = insert_inode_locked4(inode, ip->i_no_addr, iget_test, &ip->i_no_addr);
--	if (error == -EBUSY)
--		goto retry;
--	if (error)
--		goto fail_gunlock2;
-+	old = inode_insert5(inode, ip->i_no_addr, iget_test, NULL,
-+			    &ip->i_no_addr);
-+	if (old != inode) {
-+		bool retry = !old || !old->i_nlink;
-+
-+		iput(old);
-+		if (retry && !fatal_signal_pending(current)) {
-+			if (!deadline) {
-+				deadline = jiffies + HZ;
-+				cond_resched();
-+				goto retry;
-+			}
-+			if (time_before(jiffies, deadline)) {
-+				schedule_timeout_killable(1);
-+				goto retry;
-+			}
-+		}
-+		gfs2_consist_inode(dip);
-+		error = -EIO;
-+		gfs2_glock_put(io_gl);
-+		ip->i_no_addr = 0;
-+		goto fail_free_inode;
-+	}
-+	io_gl->gl_no_formal_ino = ip->i_no_formal_ino;
- 
- 	error = gfs2_glock_nq_init(io_gl, LM_ST_SHARED, GL_EXACT | GL_NOPID,
- 				   &ip->i_iopen_gh);
+Following is the root cause analysis for this issue.  Note that the
+analysis was performed with the assistance of an LLM, and we have tried
+our best to ensure its accuracy.
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
--- 
-2.43.0
+The slab-use-after-free occurs in gfs2_release_folio() when memory
+reclaim evicts a cached GFS2 metadata folio whose owning superblock
+structure (struct gfs2_sbd) was already freed during a failed mount.
+gfs2_release_folio() retrieves that freed superblock pointer from the
+folio's glock address space and attempts to lock its log spinlock.
 
+GFS2 caches inode metadata blocks in a per-glock address space that
+stores a raw, uncounted pointer back to the filesystem's gfs2_sbd
+structure.  Because that pointer carries no reference count, every
+glock address space and its cached folios must be torn down before
+free_sbd() frees the superblock structure.
+
+During mount, init_journal() calls gfs2_jindex_hold() to scan the
+journal index and load each journal inode onto the journal list.  If an
+earlier journal succeeds and caches a metadata folio while a later one
+fails on a corrupt block, gfs2_jindex_hold() returns an error with the
+earlier journal still queued.
+
+init_journal() then jumps to the fail label instead of fail_jindex,
+bypassing gfs2_jindex_free().  As a result, the mount error path in
+gfs2_fill_super() frees gfs2_sbd while the leaked journal inode, its
+glock address space, and its cached metadata folio remain on the page
+reclaim LRU.
+
+When memory reclaim later evicts that leaked folio, gfs2_release_folio()
+dereferences the dangling superblock pointer to acquire the log
+spinlock, causing a slab-use-after-free read and potential memory
+corruption.
+
+To fix this issue, we can jump to fail_jindex on gfs2_jindex_hold()
+error in init_journal() and remove the unused fail label, so
+gfs2_jindex_free() releases any already-loaded journal descriptors and
+their glock address spaces before free_sbd() runs:
+
+diff --git a/fs/gfs2/ops_fstype.c b/fs/gfs2/ops_fstype.c
+index 6ec47376aecf..cb1b8ab65bb8 100644
+--- a/fs/gfs2/ops_fstype.c
++++ b/fs/gfs2/ops_fstype.c
+@@ -713,7 +713,7 @@ static int init_journal(struct gfs2_sbd *sdp, int undo)
+  error = gfs2_jindex_hold(sdp, &ji_gh);
+  if (error) {
+  fs_err(sdp, "can't read journal index: %d\n", error);
+- goto fail;
++ goto fail_jindex;
+  }
+
+  error = -EUSERS;
+@@ -826,7 +826,6 @@ static int init_journal(struct gfs2_sbd *sdp, int undo)
+  gfs2_jindex_free(sdp);
+  if (gfs2_holder_initialized(&ji_gh))
+  gfs2_glock_dq_uninit(&ji_gh);
+-fail:
+  iput(sdp->sd_jindex);
+  return error;
+ }
+
+The kernel console output, kernel config, and C reproducer are available
+on Google Drive:
+https://drive.google.com/drive/folders/1byykXG3V0npbHD9K5g8SriVDDF0N0rQ1?usp=sharing
+
+Best regards,
+Jiaming Zhang
