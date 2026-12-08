@@ -1,66 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796609362;
-	b=tveFZJ5Psle7VRfggP/O9pz2lRo5w+9L5jYSCqjC+J8F7LgK6cjtWjCQ3wEpJ54HIlit
-	 hFY4arrabvQ1A7GE+0KF6IeAPNlC0V7DrKzwoseMei592PaCtmU65WBGae0Djs3yYjTtL
-	 /w3g4aLJaaq7SsPxK5WEwK2uq3hJ6BAleFzi2RgJOovdhf7pHb4l1PX+qyhw4wuY1HtCz
-	 mhiagiPeqRLTKcyZxItfRyb+Yh7PgGJBkqSuBmRYRSVXJsv+szXk6vwhQ+YpEj7WKUq9P
-	 mEBsGXNO/SUNEaX/xTemdAZY1TvAnAwT5vUDGw5G6DczCqjlw83ldPjJRJXqrpseRZg==
+	t=1796719564;
+	b=I1mU4lO+9LfyOs2XVT/SCgq3hp5i5mxy5N/ewnv0ftLkw2kGuXxOz5gumSf9grzSeUPN
+	 jYYL6zPxVVNw8ruZje65nS9JeBeVkbMJgxNFhN9xaVwhaWj7py86Dvynn/yQAWQNmiXpL
+	 igycDycAxVW2NV9Hp3Tq8GGzBtHBglEvUkXsFi+SMsWJDjmZdklRfOph4n6xqRcf2AOFh
+	 dwwiGmgJbAOLmq8wqHCB4OyQ1bbZ41rzKgkkLhqp8zdd54XEq4yJ31jevFdyepBvyrLC6
+	 pe2mvaQLGwGiXSP0Qv6j49voPsxZe2+3d+Od6A7cxbSV4Wwio/uuPH+FOQC5jRkcKzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796609362;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=925EvjJ1Xin6SHZ0KfsviRDWtLVOeDAZDRVcCI1xrP0=;
-	b=3d0ApovZiYXaSYYOF6PE2u88FOjx+9yPUqjBxf2iqPZq5AhCwaIzGVDxW7eH0pIbKbLT
-	 5K+cv5gfdqrqGD/CgnKxAsZbLd3UM4WxX3a0iSXSFIE5Fe5g0gxrcUMkqES9rGiz9ggoz
-	 lMUqJHXGMbp1Y80SsetE0zhTZ7bfgPR9hh+31VniK+PCzfVDtsYxck30a9XVOr8dUIfBL
-	 /aPxeP8SY6bZHxeCevQL87BX8+oUENzDZeLS7oFEEY9phLJGZ1/EjbIpxzK/UGor3bSmx
-	 k/O3JF+N2ijPcuRGEnXqxuH/Ru7rFi2MnRc/g1HUsNHYtARMDDh96g4zVizOmILgnrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719564;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=H9PwbR8DOzgJYcLzKa5dVL/SJue88hEmexz9U2lQvrw=;
+	b=GtJsiDNG0fnEmCB/PQYydPypqSlE46+aVc2q3oTSGZhAehPz3Yp1zYeUqjOeVrkAdZXj
+	 B22a+366PqZ4RVY5swdupqsgbdwO2JsBJVGNgb9Z+dC6d0s4RAEZAvncc2RaRWU2kTS0i
+	 ZhadLNJDa9Io2r+GkqtyNJMuKR+cK1Ult3vBjhZ51qnZNnh2e6rw1CBHYdlQ76q12kV4p
+	 lKkl+zTJoWWbGWc/8esdPNvY7Nz/iOrV+GGAUaXIDLjWhyhP0CfPzNPIoNaRlgf1NfZhZ
+	 JPJEYeKhKDdNbGN5sSEs3yTogW1BDHNMUN+CJlTnsy8lvoxtuA3n9ch6eXt9mZu3DGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniontech.com;
-	spf=pass smtp.mailfrom=uniontech.com;
-	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=HnS6Rpkd;
-	arc=none smtp.remote-ip=54.254.200.92
-Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.160.72
+Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 647E1606A681
-	for <gfs2@lists.linux.dev>; Mon,  7 Dec 2026 02:09:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 647E1606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=HnS6Rpkd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
-	s=onoh2408; t=1796609166;
-	bh=925EvjJ1Xin6SHZ0KfsviRDWtLVOeDAZDRVcCI1xrP0=;
-	h=From:To:Subject:Date:Message-Id:MIME-Version;
-	b=HnS6Rpkd1P1+8jCMV/J3fBvFrB8s7EoKsrbu6uZS4yHMc0hNkOpCOORMWeprN4m4h
-	 UR5mW3KSeHBM0Oq3pGD3JPxzz5KSLCKUol2igPMlTW7oIfTdTqDCqbUtQHdDsWC760
-	 gtY1QbJvqpGEJVs0nvVvpyZJpH6EtJGrPePHbYZw=
-X-QQ-mid: esmtpsz18t1796609054t2a453f7f
-X-QQ-Originating-IP: cFrFs3GbkD4fP/fHOk6BhuJ82tD5vnjxxgT8PmDzkF0=
-Received: from localhost.localdomain ( [124.126.19.250])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Mon, 07 Dec 2026 10:04:11 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 4420668697731237456
-EX-QQ-RecipientCnt: 6
-From: xuehaolin@uniontech.com
-To: aahringo@redhat.com,
-	teigland@redhat.com
-Cc: gfs2@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	xuehaolin <xuehaolin@uniontech.com>
-Subject: [PATCH v3] dlm: fix out-of-bounds read triggered by short rcom messages
-Date: Mon,  7 Dec 2026 10:04:09 +0800
-Message-Id: <20261207020409.1423117-1-xuehaolin@uniontech.com>
-X-Mailer: git-send-email 2.20.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92E1A606A32F
+	for <gfs2@lists.linux.dev>; Tue,  8 Dec 2026 08:46:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92E1A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-47cfa971c9eso822002fac.0
+        for <gfs2@lists.linux.dev>; Tue, 08 Dec 2026 00:46:03 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796719562; x=1797324362;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=H9PwbR8DOzgJYcLzKa5dVL/SJue88hEmexz9U2lQvrw=;
+        b=LgGM8KBVa3oTtCtGTf5zQTyZxY3wJsxlgy0fCfFWZFdVILq6G9s70K8twYqOuDwsYP
+         ST8Cjz4vSTHDJuDDDp1qdD1WgGk2nZjkfnxkz/+o5NOMYqtwRdWXmUiOYLq60COBSqJK
+         tJ7kRHjc8VJXKnC7yVgITx1B0HSCVeICx6dOrcDOyhtc6zjwVmNp0v8d8+VpUu9XSmeJ
+         h8yi6mp/6Vv9oGbTCN1cXPUMpwzq6nVfm5UNesPpvD/PzdaIL+wXmsASq7DBgkJrrogB
+         V6DY4uJepMinwdStfz905O5iJi/KZ6+bJOctesYApl2O4O320e7xc9RzSyNqRKAntCI6
+         bzsQ==
+X-Forwarded-Encrypted: i=1; AL+hErGyonT3CXfCh6vFuqQd+xBbIfdda512n1c2y+oeMwsMw13zf3ZZOsDJozvvFq59XBbCRAcV@lists.linux.dev
+X-Gm-Message-State: APuU4Z/3+ym5iisOSOjS5ku392LeEiYXxGWxMJCcu40blQZzdXtd/MyV
+	0D/XypgzA5ypNlcIRCIK4PjOFRUs274gwvpRzb7mociM1liykjlpBJUNQncS1yDtBEkqzbRgL++
+	rByDvN8Mx1V7cRLfvnrAKkpzKMs72370dme0kSDuumtM7nekasYboHP6NNTg=
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -70,167 +58,150 @@ List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: MIGBBOK2RQC48W3b349eeHhY7SiOY9hxdVs8gZUXhvo9guBWZyStwpbC
-	ZxsOMYZn4z3ggrNaqW90q5NWILLJBz0rhqmH85JvmUQNRfrZTLiGu4WU//VCb0Lm3Tvo9nZ
-	HkULcAijGcU5sNNBDksMpTJjXYAIUIZPxUPTrpyiJ7AULjI/dO8aYQGv3xzJzBFI+2GmTsP
-	hKjwjU71fBpn8jP5hM3dPApmQ3s3QDckGcxHTPuxc/UYnDQU1zQEhSwPgNtesTR7ZM3x2vC
-	h2AuEXGdJg3yAZcvPc50Su1LsXQYPbo16BBmIGrSeeaiMHnfACdvkZwDWESTl2b27nYHgnc
-	YFV+VZE6N/LPR54F3xZYsWiaYS86JwwBJc6uo/1VntnioMCQAhCQSLxsQMvxNOHMoFKkUSi
-	nXq1ee20lgXHoWhd6ivhWUHyUrnsdFs6R7We2H5QQI4Yg6kzN1DgsppFKlGkF6ObkO/rkp/
-	f+sD86hM+n5t07JaIIV5i6Y1Fa/Yl5CO3hSgMDO/q/7VUfYJOa6E0JgfkdPWfwTqtUesjn3
-	jGYOY3uNEKcG/Q6Sds8JdLUWC476dtW4fhMY6vS15aL3PBeJds2XfXTT810EMuC6XqYIge1
-	zhWx4un+ltLgZKMwiBd8uArojkif4FMmmjpNB+gsvtqOJyiFvCEATUV0pi399/tyZwr0xex
-	bpmSjWjOmNtBca/3vmkug6NhvcJNn7EDOShwk87XkekCC/19gpprftqcIs980bLBS6dFGqn
-	xGxhDGnHbIbZq3jEfMTr90b3CQVlKJYbfddJn4bDVkIqNx4TN32FsKfCpAQRgOEM/DQ7Oqu
-	4aN4Y+akxfbC1O9MZ1hXENMpyyP+BVM8mJNKvKh0cx8FTggFWVKSAUlHSTkxhVe8iSX80Ui
-	QturGezpRBoR1CgSfZ1kBJWEArXIAjb1HkpAQ4fYKmaLNruZYvAHtRplQ3g40s72iKRvMbx
-	N+HrXkfiigL/rxFg5xROfA1ugvv5tQo0hMQS24cw5I6LPfLrQMm8zowTMdKQbPy/fZDqJ6U
-	JjIknm+krqRASsE0xKtzILRFaVY7BjBlqn+qeIGA==
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-X-QQ-RECHKSPAM: 0
+X-Received: by 2002:a05:6808:448b:b0:57e:989d:e941 with SMTP id
+ 5614622812f47-57f7ae41220mr2096661b6e.18.1796719562711; Tue, 08 Dec 2026
+ 00:46:02 -0800 (PST)
+Date: Tue, 08 Dec 2026 00:46:02 -0800
+In-Reply-To: <cover.1796132090.git.info@massivetech.ru>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b17c3ca.5bcce40b.3b9993.009d.GAE@google.com>
+Subject: [syzbot ci] Re: fs: return ERR_PTR() from iget_locked() and friends
+From: syzbot ci <syzbot+ci2f3c6065b9875b66@syzkaller.appspotmail.com>
+To: adilger.kernel@dilger.ca, agruenba@redhat.com, al@alarsen.net, 
+	alison.schofield@intel.com, almaz.alexandrovich@paragon-software.com, 
+	amarkuze@redhat.com, amir73il@gmail.com, anna@kernel.org, 
+	anton.ivanov@cambridgegreys.com, asmadeus@codewreck.org, 
+	bharathsm@microsoft.com, brauner@kernel.org, ceph-devel@vger.kernel.org, 
+	cgroups@vger.kernel.org, chao@kernel.org, chengzhihao1@huawei.com, 
+	coda@cs.cmu.edu, codalist@coda.cs.cmu.edu, code@tyhicks.com, corbet@lwn.net, 
+	dave.jiang@intel.com, devel@lists.orangefs.org, dhavale@google.com, 
+	dhowells@redhat.com, djbw@kernel.org, dlemoal@kernel.org, 
+	driver-core@lists.linux.dev, dsterba@suse.com, dwmw2@infradead.org, 
+	ecryptfs@vger.kernel.org, ericvh@kernel.org, frank.li@vivo.com, 
+	fuse-devel@lists.linux.dev, gfs2@lists.linux.dev, 
+	glaubitz@physik.fu-berlin.de, gregkh@linuxfoundation.org, guochunhai@vivo.com, 
+	hannes@cmpxchg.org, heming.zhao@suse.com, hongbohbli@tencent.com, 
+	hubcap@omnibond.com, hyc.lee@gmail.com, idryomov@gmail.com, 
+	info@massivetech.ru, jack@suse.cz, jaegeuk@kernel.org, jaharkes@cs.cmu.edu, 
+	jefflexu@163.com, jfs-discussion@lists.sourceforge.net, jkoolstra@xs4all.nl
+Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-From: xuehaolin <xuehaolin@uniontech.com>
+syzbot ci has tested the following series
 
-The dlm_validate_incoming_buffer() in midcomms.c only checks that
-received messages are at least sizeof(struct dlm_header) (16 bytes).
-It does not verify that rcom messages meet the sizeof(struct dlm_rcom)
-(48 bytes) minimum.  A malicious cluster member can send a DLM_RCOM_LOOKUP
-or DLM_RCOM_NAMES message with h_length set to 16, causing the payload
-length calculation in receive_rcom_lookup() / receive_rcom_names():
+[v1] fs: return ERR_PTR() from iget_locked() and friends
+https://lore.kernel.org/all/cover.1796132090.git.info@massivetech.ru
+* [PATCH 1/3] fuse: return ERR_PTR() from fuse_iget()
+* [PATCH 2/3] hfs: return ERR_PTR() from hfs_iget()
+* [PATCH 3/3] fs: return ERR_PTR() from iget_locked() and friends
 
-  len = le16_to_cpu(rc_in->rc_header.h_length) - sizeof(struct dlm_rcom);
+and found the following issue:
+general protection fault in fuse_fill_super_common
 
-to produce a negative value (16 - 48 = -32).  In the LOOKUP path, the
-negative len is passed to dlm_master_lookup() -> _dlm_master_lookup(),
-where the signed comparison "len > DLM_RESNAME_MAXLEN" (-32 > 64)
-evaluates to false, allowing the negative length to reach
-jhash(name, len, 0); promoted to unsigned for jhash it becomes
-approximately 4 GB, triggering an out-of-bounds read and kernel
-oops/panic (CWE-125, remote DoS).  In the NAMES path, the negative
-inlen reaches dlm_copy_master_names(), where the signed "inlen > 1"
-check misroutes it — a logic bug rather than an out-of-bounds access.
+Full report is available here:
+https://ci.syzbot.org/series/ec83714d-a265-4f5b-9208-95c48615c79f
 
-Fix this by restoring the sizeof(struct dlm_rcom) length check in
-dlm_midcomms_receive_buffer_3_1() and adding it to the DLM_RCOM case of
-dlm_midcomms_receive_buffer_3_2() before the rcom type is read: the
-DLM_MSG case validates its message size, but the DLM_RCOM cases lost
-this check when the midcomms receive path was restructured, leaving
-only a stale "length already checked" comment.  Without it, short rcom
-messages reach dlm_receive_buffer() and the recovery layer, where
-fields beyond the validated header are read and, in the lockspace
-not-ready path, echoed back to the peer.  Additionally, guard the
-entry of dlm_receive_rcom() with the same check as defense-in-depth
-covering all rcom entry paths, using a rejection log that references
-only the validated header fields, and harden _dlm_master_lookup() in
-lock.c by adding a "len < 0" guard to the existing bounds check, in
-case other call paths bypass the rcom dispatch validation.
+***
 
-Found by an internal automated security research pipeline (static
-analysis scan with automated triage and audit).  The fix was drafted
-within the same pipeline and is submitted after review by the human
-signer.  Reproduction was confirmed on a test VM with a kernel module
-demonstrating the out-of-bounds read.
+general protection fault in fuse_fill_super_common
 
-Fixes: 63e711b08160 ("fs: dlm: create midcomms nodes when configure")
-Signed-off-by: xuehaolin <xuehaolin@uniontech.com>
+tree:      linux-next
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/next/linux-next
+base:      29beb21c21ada7207692b2d69fc58dcd15dab6e9
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/1cb576ac-6670-493a-afe5-2bdb2200d703/config
+syz repro: https://ci.syzbot.org/findings/b98303b3-4ccd-41a3-95ca-e9db7d5fb476/syz_repro
+
+RBP: 00007f4ce903a18b R08: 0000200000000380 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f4ce9236038 R14: 00007f4ce9235fa0 R15: 00007fff90ed6868
+ </TASK>
+Oops: general protection fault, probably for non-canonical address 0xdffffc0000000087: 0000 [#1] SMP KASAN PTI
+KASAN: null-ptr-deref in range [0x0000000000000438-0x000000000000043f]
+CPU: 1 UID: 0 PID: 5989 Comm: syz.0.54 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+RIP: 0010:fuse_get_root_inode fs/fuse/inode.c:1120 [inline]
+RIP: 0010:fuse_fill_super_common+0xae4/0x11c0 fs/fuse/inode.c:1900
+Code: 4c 89 f9 45 31 c0 45 31 c9 6a 00 e8 96 9d ff ff 48 83 c4 08 48 89 c3 48 85 c0 74 5b 48 8d bb 48 04 00 00 48 89 f8 48 c1 e8 03 <42> 80 3c 20 00 74 05 e8 80 fc cd fe 48 ff 8b 48 04 00 00 48 b8 f8
+RSP: 0018:ffffc9000397fa80 EFLAGS: 00010207
+RAX: 0000000000000087 RBX: fffffffffffffff4 RCX: 0000000000000000
+RDX: 0000000000000006 RSI: ffffffff8e8d2a8a RDI: 000000000000043c
+RBP: ffffc9000397fbd8 R08: ffffffff91dfbbbf R09: 1ffffffff23bf777
+R10: dffffc0000000000 R11: fffffbfff23bf778 R12: dffffc0000000000
+R13: 1ffff1102cf7789d R14: 1ffff9200072ff5c R15: ffffc9000397fb00
+FS:  00007f4ce9ed66c0(0000) GS:ffff8882a756a000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 0000200000001000 CR3: 00000001af30e000 CR4: 00000000000006f0
+Call Trace:
+ <TASK>
+ fuse_fill_super+0x98/0x120 fs/fuse/inode.c:1952
+ get_tree_super fs/super.c:1548 [inline]
+ get_tree_nodev+0xbe/0x150 fs/super.c:1568
+ fuse_get_tree+0x29d/0x3b0 fs/fuse/inode.c:2025
+ vfs_get_tree+0x92/0x2a0 fs/super.c:2171
+ fc_mount fs/namespace.c:1300 [inline]
+ do_new_mount_fc fs/namespace.c:4067 [inline]
+ do_new_mount+0x325/0xb00 fs/namespace.c:4143
+ do_mount fs/namespace.c:4507 [inline]
+ __do_sys_mount fs/namespace.c:4734 [inline]
+ __se_sys_mount+0x31d/0x420 fs/namespace.c:4711
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x00007f4ce8fa9b59
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f4ce9ed6028 EFLAGS: 00000246 ORIG_RAX: 00000000000000a5
+RAX: ffffffffffffffda RBX: 00007f4ce9235fa0 RCX: 00007f4ce8fa9b59
+RDX: 0000200000000340 RSI: 0000200000000300 RDI: 0000000000000000
+RBP: 00007f4ce903a18b R08: 0000200000000380 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f4ce9236038 R14: 00007f4ce9235fa0 R15: 00007fff90ed6868
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:fuse_get_root_inode fs/fuse/inode.c:1120 [inline]
+RIP: 0010:fuse_fill_super_common+0xae4/0x11c0 fs/fuse/inode.c:1900
+Code: 4c 89 f9 45 31 c0 45 31 c9 6a 00 e8 96 9d ff ff 48 83 c4 08 48 89 c3 48 85 c0 74 5b 48 8d bb 48 04 00 00 48 89 f8 48 c1 e8 03 <42> 80 3c 20 00 74 05 e8 80 fc cd fe 48 ff 8b 48 04 00 00 48 b8 f8
+RSP: 0018:ffffc9000397fa80 EFLAGS: 00010207
+RAX: 0000000000000087 RBX: fffffffffffffff4 RCX: 0000000000000000
+RDX: 0000000000000006 RSI: ffffffff8e8d2a8a RDI: 000000000000043c
+RBP: ffffc9000397fbd8 R08: ffffffff91dfbbbf R09: 1ffffffff23bf777
+R10: dffffc0000000000 R11: fffffbfff23bf778 R12: dffffc0000000000
+R13: 1ffff1102cf7789d R14: 1ffff9200072ff5c R15: ffffc9000397fb00
+FS:  00007f4ce9ed66c0(0000) GS:ffff8882a756a000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f852e1193b0 CR3: 00000001af30e000 CR4: 00000000000006f0
+----------------
+Code disassembly (best guess):
+   0:	4c 89 f9             	mov    %r15,%rcx
+   3:	45 31 c0             	xor    %r8d,%r8d
+   6:	45 31 c9             	xor    %r9d,%r9d
+   9:	6a 00                	push   $0x0
+   b:	e8 96 9d ff ff       	call   0xffff9da6
+  10:	48 83 c4 08          	add    $0x8,%rsp
+  14:	48 89 c3             	mov    %rax,%rbx
+  17:	48 85 c0             	test   %rax,%rax
+  1a:	74 5b                	je     0x77
+  1c:	48 8d bb 48 04 00 00 	lea    0x448(%rbx),%rdi
+  23:	48 89 f8             	mov    %rdi,%rax
+  26:	48 c1 e8 03          	shr    $0x3,%rax
+* 2a:	42 80 3c 20 00       	cmpb   $0x0,(%rax,%r12,1) <-- trapping instruction
+  2f:	74 05                	je     0x36
+  31:	e8 80 fc cd fe       	call   0xfecdfcb6
+  36:	48 ff 8b 48 04 00 00 	decq   0x448(%rbx)
+  3d:	48                   	rex.W
+  3e:	b8                   	.byte 0xb8
+  3f:	f8                   	clc
+
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
+
 ---
-Resent to gfs2@lists.linux.dev (previous submissions were not delivered
-due to not being subscribed).
-
- fs/dlm/lock.c     |  2 +-
- fs/dlm/midcomms.c | 15 ++++++++++++---
- fs/dlm/rcom.c     |  6 ++++++
- 3 files changed, 19 insertions(+), 4 deletions(-)
-
-Changes in v3:
- - also restore the sizeof(struct dlm_rcom) check in the DLM_RCOM case
-   of dlm_midcomms_receive_buffer_3_2(): 63e711b08160 dropped the check
-   for both protocol versions, and a short 3.2 rcom message reaches the
-   same stale-commented rc_type read; it can also reach the lockspace
-   not-ready path in dlm_send_ls_not_ready(), which reads rc_id/rc_seq
-   past the packet and echoes them back to the peer
- - drop the stale "length already checked" comment it replaced
-
-Changes in v2:
- - restore the sizeof(struct dlm_rcom) length check in
-   dlm_midcomms_receive_buffer_3_1(); the DLM_MSG case kept its check
-   when the midcomms receive path was restructured, the DLM_RCOM case
-   lost it, leaving a stale "length already checked" comment
- - stop dereferencing rc->rc_type in the short-message rejection path
-   of dlm_receive_rcom(); the guard now logs the validated h_length
-   only, since rc_type sits beyond the 16 bytes that
-   dlm_validate_incoming_buffer() guarantees
- - point Fixes at 63e711b08160, the commit that dropped the midcomms
-   length check, instead of the original DLM import
-
-diff --git a/fs/dlm/lock.c b/fs/dlm/lock.c
-index c715e171bab7..56ec68e28f93 100644
---- a/fs/dlm/lock.c
-+++ b/fs/dlm/lock.c
-@@ -1270,7 +1270,7 @@ static int _dlm_master_lookup(struct dlm_ls *ls, int from_nodeid, const char *na
- 	int our_nodeid = dlm_our_nodeid();
- 	int dir_nodeid, error;
- 
--	if (len > DLM_RESNAME_MAXLEN)
-+	if (len < 0 || len > DLM_RESNAME_MAXLEN)
- 		return -EINVAL;
- 
- 	if (from_nodeid == our_nodeid) {
-diff --git a/fs/dlm/midcomms.c b/fs/dlm/midcomms.c
-index 045431524494..bc52c43b0700 100644
---- a/fs/dlm/midcomms.c
-+++ b/fs/dlm/midcomms.c
-@@ -700,9 +700,13 @@ static void dlm_midcomms_receive_buffer_3_2(const union dlm_packet *p, int nodei
- 		/* these rcom message we use to determine version.
- 		 * they have their own retransmission handling and
- 		 * are the first messages of dlm.
--		 *
--		 * length already checked.
- 		 */
-+		if (msglen < sizeof(struct dlm_rcom)) {
-+			log_print("rcom msg too small: %u, will skip this message from node %d",
-+				  msglen, nodeid);
-+			goto out;
-+		}
-+
- 		switch (p->rcom.rc_type) {
- 		case cpu_to_le32(DLM_RCOM_NAMES):
- 			fallthrough;
-@@ -815,7 +819,12 @@ static void dlm_midcomms_receive_buffer_3_1(const union dlm_packet *p, int nodei
- 
- 	switch (p->header.h_cmd) {
- 	case DLM_RCOM:
--		/* length already checked */
-+		if (msglen < sizeof(struct dlm_rcom)) {
-+			log_print("rcom msg too small: %u, will skip this message from node %d",
-+				  msglen, nodeid);
-+			return;
-+		}
-+
- 		break;
- 	case DLM_MSG:
- 		if (msglen < sizeof(struct dlm_message)) {
-diff --git a/fs/dlm/rcom.c b/fs/dlm/rcom.c
-index be1a71a6303a..fe23b92a3faf 100644
---- a/fs/dlm/rcom.c
-+++ b/fs/dlm/rcom.c
-@@ -586,6 +586,12 @@ void dlm_receive_rcom(struct dlm_ls *ls, const struct dlm_rcom *rc, int nodeid)
- 	uint32_t status;
- 	uint64_t seq;
- 
-+	if (le16_to_cpu(rc->rc_header.h_length) < sizeof(struct dlm_rcom)) {
-+		log_error(ls, "rcom message from %d is too short (%u bytes)",
-+			  nodeid, le16_to_cpu(rc->rc_header.h_length));
-+		return;
-+	}
-+
- 	switch (rc->rc_type) {
- 	case cpu_to_le32(DLM_RCOM_STATUS_REPLY):
- 		reply = 1;
--- 
-2.43.0
-
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
