@@ -1,82 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800101;
-	b=sGGfF05snNKwTxaVsp/lj6kcOelbQyuepxGkSCP60gRko5zf1L1MU5w+4YodxJugsTct
-	 qzuoaQws0+Rr8/483KlIMBQshEsEi6N79dHXKnUgD10Cl7WslXm3p0qn434dY72kd+Jpu
-	 3BMKmkvmieyugkD8wH4oCThq+DwBK2ZtmF8IK9VmFKnUgNBg/EYtMa1V94TyUSQ5dm/9H
-	 qvRsxrImkgJi7Uo2rruoLrezrqTCy9jkdWegf0q97U8bAMM6gUqguIBJHaRaFAOxS2+Mc
-	 g9PNjipl06aHMG8ivrO5CDQmjj9DXoy3oEmAjdG86vIktCuivLyiYWgBnR9P9IabDaQ==
+	t=1796800911;
+	b=rxh+b6S7CPV21nqFopKRzn6fdgNXDr4FawDiddLvC0UpS6UwV6Hjw5xc25MxaUvwxt4d
+	 SWpZ5Loqk14C5cdXsWvdZXgfTntNUnDIcoG95t7D1qiOP8FBxnqTOFmMTXsxdUkO/b0Th
+	 FnGp+mlrhUK1NUApDz/fI/X01B+HOnyuUtrwYpC1HNLvCx3fY9y3JE4E5uS0wgI5yJ6Iv
+	 kX/AGKxWHB1a7d+hg9ghldUaXlToeyZd5FmR25qpIxK+3R1+G2H+q4nQI8eCvmBu19jO2
+	 0jMH62nQC95iQJJm+Bb2xqVaXEh2kCKctbZ0GjvzTMkFx9JEMi49F4SocOvoGXKWAlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800101;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=IpLtB5NSddy21aD8FhrQ2XOc2e2u0Zh5f1wq3pT0ioI=;
-	b=kpGAK3NiJ0+uUdkvF1dGSFQ84k99UffEyEg9/iycQxs77N/IZNxtWquM74WaOp7fMhvA
-	 tz8j6KdSC3U696lwz1M2+kcYonUe2zbRDbtoFKZDQrcKgoQT39HsrDWv9TVoLej6NxIho
-	 tor8x4ReZ6mXaQou271g4aXnFdfpc8zOzp6qmekW0WF6LAiygBlHoim903WTy8VUiAYk+
-	 0PmaX7nAMOvlOTSW9ttvi8HGvnvkEQBP7dkwOHhBil5AvcSGHtP30XgjDge4LD8OH33uI
-	 OOVelaiyFtm6mKexNfAGaZriACHhWFCW+32Y2aF8ZqCM4ofQ101C/p6+GzVfJyA5HiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796800911;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=go1FSPzxKZtY3JD9eYZVZEf42th4fU/sb9Wcle9vK3U=;
+	b=rOo5e/fm/5aeoRrXXQMX1hPpk0TCdttN9mZ/j1w/656a/8iuHApEWXrVH+HgD1xYYd7e
+	 VvwpsHdShHed7UZgDOfoKA5ZSQsw2jiwyHiUxICWhAUhOQB5a59OrWn50WnXZwVGe4R6s
+	 +VUuwI3IRQVEodm+tajcCBXmzCeNHCxN7l/90jW9D87Wh805OpZrLYe+O4pYral1U3vTu
+	 ruETN+DwUw2lwcqdH4iUJRo1DwbYnFQgqQt1Ox0QE6vVawub+0ICdgFGWSUxReLEerl/m
+	 IIinvzx6QY7nCy4MW42ToBmn81UTFM2sZKOTlPTfhyJzik6Asdl6yF+59OZuUYPcwjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=talkjune.com;
-	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
-	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=c4mTLJXI;
-	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=SPGakTHB;
-	arc=none smtp.remote-ip=104.30.0.203
-Received: from a-cad.cloudflare-email.net (a-cad.cloudflare-email.net [104.30.0.203])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WNnQjVhm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48EB8606A31D
-	for <gfs2@lists.linux.dev>; Wed,  9 Dec 2026 07:08:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48EB8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFEAF606A680
+	for <gfs2@lists.linux.dev>; Wed,  9 Dec 2026 07:21:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=c4mTLJXI;
-	dkim=pass (2048-bit key) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=SPGakTHB
-DKIM2-Signature: i=1; m=1; t=1796800100; d=talkjune.com; mf=PGIxYXVqNDZh
-	eGtyemh6eTR2dHFxZzJyajU1NXZod3I0ZHB4ZDY0M2o2dTR0MzYzaTZkanFAY2YtYm91bmNl
-	LnRhbGtqdW5lLmNvbT4=; rt=PGdmczJAbGlzdHMubGludXguZGV2Pg==; s=cf-bounce:
-	rsa-sha256:bHFUzbkxxgQPd3PeYsw+8nZ/qxeYKDQO1LHbZ/jojRMW5qZHi7R9mByH5efQM4pp
-	2EzGL1VrZHYWl1uEFaZd0clXhevURWLfTE4nH+nexSlW70Ve0wGny5JG5YNtpKmjaiyrh9Qc
-	HoKgsqmKgZ4dTt3ApBFnkO+VG9Bzz3TnJx1ZPn9PlxnR4HkkyjJeONzgz0/ZL41LXZtR2BTu
-	SF9CXdu0XdP+SdZudLmC6z2P7xmg+4aQm7+b+qLDylxCkCN6xjEMmzSyCU59/0QLuaT3HotB
-	I2/s9CEWQHWZh90vHswLLkkgbFL1nTBWJ1h+02CZ0e9bORq3eNbtyfE4BY3jfA==;
-Message-Instance: m=1; h=sha256:XtFXDO93UJ2LZ1EytnukB98GqXIDObkZxScB7co6
-	p24=:O2CufKTpJoKM2nEXrApfgBQe6gCbQnaPy0/5BvPH5xw=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
-	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796800100; x=1797404900; bh=
-	IpLtB5NSddy21aD8FhrQ2XOc2e2u0Zh5f1wq3pT0ioI=; b=c4mTLJXIaK0M+yzvlj7q8+9SeNA
-	zEiwwtiM2fhWzdp9K5KZIPKuR20FQY49pIgbUOSzuAU/xkg2Apl41rjtYoyL+Elku4KS96GX9zc
-	9AETwRj9Oh0Yg+9U3WKp5Iu/8fTnIATr05ajK1GCU3nU2VZLCAmvinkVicZzOp+BA034e1xRaqP
-	YXQTi69HS5r9rJE2lwYcyvrqPdOC9AyDpEJPlnQ7ENJPpZEAgzrs68fc4PeZ7oXFmjkUVcEM8jX
-	+5kVGeYVsyhu5/n0ayJ0GavSTZsa8fvFGR0iljg3Ww35DLxPyjl/XWixWsbicuUCaLUY6LGSG9A
-	OTAZ4peZJZacJiA==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
-	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796800100; x=1797404900; bh=
-	IpLtB5NSddy21aD8FhrQ2XOc2e2u0Zh5f1wq3pT0ioI=; b=SPGakTHBoo6DwKRwkWR09GfVTfw
-	t5iXZC0FEMcIiLEz6Mk3QDWu7pz7yaj+Eb5NTVGty74+5zQJeU3vihpmr8FPXuKpj05iRLR6Ku2
-	9d/Df+1n+3fQQYqQ0eEDm54N/SRJdYuSOW7m+GhqqNCydNWpxJWIE2lFR7V26iya+RvvAsS8dc6
-	f23UUK6txgzAVwtfJBzYZIcvV2FWjQPrfzWUabTqp2FqUHQSFhwqGO/7LcrDgxsH3UAAz+ihwPh
-	BusQDJAqciz0vCKI/0GaihG5n57WFT4ZpPLw2VQEM6djvtJrv8rHDpS36FFnIDXhDKOF+ZxkmlH
-	WiUkVHsmqLS4WcA==;
-Feedback-ID: talkjune.com:5:3:Cloudflare
-From: "Mar Dominguez" <mar@talkjune.com>
-Message-ID: <4TcqVBIFvtkoT7pbh7mFx0Gi2D0mprxH23Ek@talkjune.com>
-Date: Wed, 09 Dec 2026 07:08:18 +0000
-Subject: [PATCH 2/2] dlm: check the length of a status request before
- reading its flags
-To: "Alexander Aring" <aahringo@redhat.com>, "David Teigland" <teigland@redhat.com>, gfs2@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <Alq1u0x0JkKRdSo2A6gzNMd0RPQozVJCBL3X@talkjune.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WNnQjVhm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 451221F0092B;
+	Wed,  9 Dec 2026 07:21:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796800910;
+	bh=go1FSPzxKZtY3JD9eYZVZEf42th4fU/sb9Wcle9vK3U=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=WNnQjVhm2gzZCBRgOzkkycVmQOBRwobeh1fMrFsZdL53s1ueGAYxVTptVk9NYosC1
+	 vZ7dEKXtXUVpG5vSVmKTUcjP3D+gFJHPniTgFw1bbbTWUF3aujr2uSIJngfo9ZC2Ar
+	 Ec2fJRHvAgRytvcCVlkuTvgWpXpmOyul9PpVWg3abNlBT4BGkrICuvCD4UGJO3+YW+
+	 +1o26kNgxD9RzOsBQY5rajMCMU7ynC6binsXyqaiOMGxn/v5/rG4/xXlDzkty7HsW8
+	 zIMi7cOdx726UH2Y+5RjRqc138go5rvaAQzpc3Fu025BU6mtAUlY5Gf9SifQXY3lrO
+	 rxrikrNR8XB8Q==
+Message-ID: <sashiko-outbox-258214@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] dlm: check the slot count of a status reply against
+ its length
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mar Dominguez" <mar@talkjune.com>, "Alexander Aring" <aahringo@redhat.com>, "David
+ Teigland" <teigland@redhat.com>, gfs2@lists.linux.dev
+In-Reply-To: <8Wou33pbXLpsi12pXeaaT4Qu4pJC63XbLcIW@talkjune.com>
 References: <Alq1u0x0JkKRdSo2A6gzNMd0RPQozVJCBL3X@talkjune.com>
+ <8Wou33pbXLpsi12pXeaaT4Qu4pJC63XbLcIW@talkjune.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -86,57 +61,66 @@ List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 7bit
+Date: Wed, 09 Dec 2026 07:21:49 +0000
 
-receive_rcom_status() reads rs_flags from the struct rcom_status that
-follows the struct dlm_rcom of a DLM_RCOM_STATUS request from a node
-with slot support, without checking that the request carries it.  The
-midcomms receive path only checks that a message holds a struct
-dlm_header, so a 48-byte request makes it read four bytes past the
-message.  They come from whatever follows the message in the receive
-buffer, or from past the buffer when the message ends it, and decide
-whether the reply carries slots.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dlm: dlm_slots_copy_in() mutates ls_generation before
+  h_length check
+--
 
-dlm_rcom_status() always sends a struct rcom_status, so drop shorter
-requests from nodes with slot support.  Requests from nodes without it
-carry none and are answered as before.
+commit 519a24afca0cfacbc8fa6654bd7d2ac452385404
+Author: Mar Dominguez <mar@talkjune.com>
 
-Found and written with an LLM coding assistant.  Tested with KUnit
-tests on UML with KASAN that pass crafted status requests to
-dlm_receive_rcom(): on the unpatched tree a 48-byte request from a node
-with slot support, in a buffer of exactly 48 bytes, triggers a
-slab-out-of-bounds read of size 4 in dlm_receive_rcom() (where
-receive_rcom_status() is inlined), 0 bytes to the right of the 48-byte
-region; with this patch it is dropped, while a full request and a
-48-byte request from a node without slot support still go on to build a
-reply.  Not tested on a running cluster.
+dlm: check the slot count of a status reply against its length
 
-Fixes: 757a42719635 ("dlm: add node slots and generation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mar Dominguez <mar@talkjune.com>
----
- fs/dlm/rcom.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+This patch adds a length check in dlm_slots_copy_in() to verify that
+rf_num_slots fits within the status reply's h_length before iterating
+over the slot entries.
 
-diff --git a/fs/dlm/rcom.c b/fs/dlm/rcom.c
-index be1a71a630..f9e63dd58b 100644
---- a/fs/dlm/rcom.c
-+++ b/fs/dlm/rcom.c
-@@ -238,6 +238,12 @@ static void receive_rcom_status(struct dlm_ls *ls,
- 		goto do_create;
- 	}
- 
-+	if (le16_to_cpu(rc_in->rc_header.h_length) <
-+	    sizeof(struct dlm_rcom) + sizeof(struct rcom_status)) {
-+		log_error(ls, "%s short message from %d", __func__, nodeid);
-+		return;
-+	}
-+
- 	rs = (struct rcom_status *)rc_in->rc_buf;
- 
- 	if (!(le32_to_cpu(rs->rs_flags) & DLM_RSF_NEED_SLOTS)) {
--- 
-2.53.0
+> diff --git a/fs/dlm/member.c b/fs/dlm/member.c
+> index 3a1c558ce9f6d..e1f6990bc02a4 100644
+> --- a/fs/dlm/member.c
+> +++ b/fs/dlm/member.c
+[ ... ]
+> @@ -118,6 +119,18 @@ int dlm_slots_copy_in(struct dlm_ls *ls)
+>  	if (!num_slots)
+>  		return -1;
+> =20
+> +	/*
+> +	 * ls_recover_buf holds the reply as received, h_length bytes of it.
+> +	 * Every slot the reply claims must be inside the message.
+> +	 */
+> +	len =3D le16_to_cpu(rc->rc_header.h_length);
+> +	if (len < sizeof(struct dlm_rcom) + sizeof(struct rcom_config) +
+> +		  num_slots * sizeof(struct rcom_slot)) {
+> +		log_error(ls, "%s num_slots %d too large for length %u",
+> +			  __func__, num_slots, len);
+> +		return -1;
+> +	}
 
+[Severity: Medium]
+Can this leave ls->ls_generation overwritten when a malformed reply is
+rejected?
 
+Earlier in dlm_slots_copy_in(), ls->ls_generation is assigned from
+rf->rf_generation before num_slots or h_length are validated.  Because
+dlm_recover_members_wait() ignores the -1 return value, the corrupted
+generation persists through recovery into dlm_lsop_recover_done().
+
+If ls->ls_generation is zeroed, dlm_receive_message() also hits
+WARN_ON_ONCE(!ls->ls_generation) and drops blocked lock messages.
+
+Also, neither dlm_receive_rcom() nor check_rcom_config() checks that
+h_length covers struct rcom_config.  A truncated reply reads zeroed
+rf->rf_generation and rf->rf_num_slots from the tail of ls_recover_buf,
+zeroes ls->ls_generation, and returns at !num_slots before this check.
+
+Checking h_length against struct dlm_rcom plus struct rcom_config before
+reading rf fields, and validating num_slots and the full slot-array
+length before updating ls->ls_generation, would avoid mutating lockspace
+state on rejected or truncated replies.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/Alq1u0x0JkKRdSo2A6g=
+zNMd0RPQozVJCBL3X@talkjune.com?part=3D1
