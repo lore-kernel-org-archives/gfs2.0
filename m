@@ -1,59 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267647;
-	b=e5VOHmnhG1MB30MIhlmFeYelzAqXAK60DTp7FIRwXd1cTC0gVNaFhfPyt35Zfjam9D43
-	 AIP5D9MqqrFiD/nUA4qxJ8oxYtvKXGgwT9J6rjB5Gd0NDl4Lqo6tW4TtEB2jqegUDqPxD
-	 zdbyRfu4kyww1fGQSylMii7BVOyTG/hpz0dhT4JjumttISILMVvl2eMyARL2xuIUNMUED
-	 QaS0XQodRuEFAg0G5i2ffu7JuAFBB+seir9GvyoTXxxeUkkZenwoMRD4UPDQfiw6jyJmb
-	 U7jYhoIxoveLfBRevMHCoyjwZ7/n6/FotnLRTu33J+p6XxzL2Ck0PsaElAIgco1myHg==
+	t=1797275258;
+	b=1LcUV+vY5P37RlfNwWnD/p1Jh7kT8GkNgWMed1G6y21CqdIiWqj+dKOfWfLW9hGGyjhh
+	 KLi0BMGO/o+mlt6WLphexuk3jiBXok5q9RjS0eq/+vjFltDnjwauX/3kg1WFlvEPwI2Bh
+	 kp0+C7YwY0CZzY/35z8gmKHZjeONuzxSGW2s9D1b4HYDEBpyLCs6BbpnDKTguQjgPVRVN
+	 EqXgrY7rHlzhU2IeDnuYjO5ypZFi+AckxuopIQroKeLNtak+abkpM6Khs3DwrUqAqUPrM
+	 KfnZwMmblL5+duwNeL+TbSxk5v3T0t/KcUt3mTFIcxUChm+6u++IewbYu54nD6kxxfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267647;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=PPLT923iGeJbb0wXLXx6AOpu/rJdRQNJ0Zq21I9Cs8I=;
-	b=m6Bc8nPmBPmoINQFK4LD0C/1Ut6+obGIeHNTVUs5Ro8EENmd33hHjZ7xXMQxZZeCbgRn
-	 32KfFDz5jpeA87H4N9DtdYTNwDQym5Sg6V36/KmGOFb7H973CBnK7niqw0xJYNqaXPGe0
-	 Tp5awWKn7KoInaEvV7FQjpJDU1HcZTD2yFlL+31tmp/BKGyfLStYBGGtJTDsWsCEe0Bcc
-	 hqiddFBI6OLcVvUSaxmLo7DhhuNIBmqUNSfvsvm1jlUHd5eoTRDYMNZMNySTDumSa0gZi
-	 /m03XWu3x6MAIpWHGgTcyc5pzl1igjU9J1jNvQ/RiQcyfJhKsla7KNrdbezy8aR+x9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275258;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type;
+	bh=sVIVsf5b+QqP9iZVl1gawTR4dKO4D1FljHC9EdVcIbg=;
+	b=3LZ6ASf0TcotdbNJ4spKZdvu2HLAbW3cfpB1X///3rsQ5s0jnTAgVjgZZuj/rASRinGv
+	 gtLUl53ttDxRRqiMgt0chBjBCWNItIo7zh53tqw97acw6KbWap69dXSTNceL/QR9ektPi
+	 uIieD2svSbivMGlDFrti3qLKPRmaFmlBF5RXx8ThEkPEZmnGRVvDtsQWa+K8oVgtdeQQv
+	 Rhc18jE1r+04KSWHT/oBjnKivyZek6ZhbBgldXVyALLJ9Qdbp4sSAkZr3IfvXynb477H6
+	 BlUNin7BGzouK3XxIQQxZerLZFYRySJnPqyeguOXbmzMDOxi0GZWlZ3zS6Xc1U1anGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j6yY1wkL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RTeLVNJ8;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71AF1606A32C;
-	Mon, 14 Dec 2026 17:00:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 449EB606A31F
+	for <gfs2@lists.linux.dev>; Mon, 14 Dec 2026 19:07:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 449EB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j6yY1wkL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 948511F00936;
-	Mon, 14 Dec 2026 17:00:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797267647;
-	bh=PPLT923iGeJbb0wXLXx6AOpu/rJdRQNJ0Zq21I9Cs8I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j6yY1wkLWw4mnLhf6llBU4Qeq3RLuYSBtmaTZo7ODBoZ5aE5hQsGiznW2rUQJb0k+
-	 P0GrmJdMCEafP7YRzdGPQ3jBAOuRMbDS8O2idEFaMrcTaiWOfZKxpXTejpwEdekpZw
-	 TKE5u5bcervgIto7eQNo8fiLCYY9r7Rg7M06ySzqxQVG0dE+8QsfFPa5EuhiRDjvFQ
-	 5bHDK1tVkvge9UQ2jUarjTkzdR4t9xBrAJJL9sEw7UgeDmkqDZ20PDWeIhtWJOqrzm
-	 +vWlfSvIY9xoRHhe5Y73Dfkh0f644qQLj1WV49RSTHKSP1TD75IQTwQqAyInSE/uU9
-	 cPKYPLsMPcjrA==
-Message-ID: <sashiko-outbox-269099@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 9/9] selftests/filesystems: add fiemap tests
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christian Brauner" <brauner@kernel.org>, "Jan Kara" <jack@suse.cz>, "Christoph
- Hellwig" <hch@lst.de>
-Cc: "Chris Mason" <mason@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, linux-ext4@vger.kernel.org, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, gfs2@lists.linux.dev, ocfs2-devel@lists.linux.dev, dsterba@suse.cz, tytso@mit.edu, "Mark
- Fasheh" <mark@fasheh.com>, "Joel Becker" <jlbec@evilplan.org>, "Joseph Qi" <joseph.qi@linux.alibaba.com>
-In-Reply-To: <20261214-work-fiemap-kbuf-v1-9-f7b64765130b@kernel.org>
-References: <20261214-work-fiemap-kbuf-v1-0-f7b64765130b@kernel.org>
- <20261214-work-fiemap-kbuf-v1-9-f7b64765130b@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RTeLVNJ8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797275256;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=sVIVsf5b+QqP9iZVl1gawTR4dKO4D1FljHC9EdVcIbg=;
+	b=RTeLVNJ8a4woN4kIpKh7BrkAz85j18r5t86hO8Y/Dd/Pfq4iCWoWDCbEBW2Wd1EELpP1BX
+	V+/196GAROdX2M1tG/JWbA69Nq89wQTzWqUgXXRWGt9TqDRzrcXQgTBV61YXiKHmdFTM07
+	dRixed4nSLP3hEVKQ/jtUFqTU3qSWD8=
+Received: from mail-yx1-f70.google.com (mail-yx1-f70.google.com
+ [74.125.224.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-259-83ijj1s0NYyq0WeK9Cka5w-1; Mon, 14 Dec 2026 19:07:34 +0000
+X-MC-Unique: 83ijj1s0NYyq0WeK9Cka5w-1
+X-Mimecast-MFC-AGG-ID: 83ijj1s0NYyq0WeK9Cka5w_1797275254
+Received: by mail-yx1-f70.google.com with SMTP id 956f58d0204a3-67a781c1069so4876d50.1
+        for <gfs2@lists.linux.dev>; Mon, 14 Dec 2026 11:07:34 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797275254; x=1797880054;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=sVIVsf5b+QqP9iZVl1gawTR4dKO4D1FljHC9EdVcIbg=;
+        b=02b7wHpzf3zod6Vezyau0Q4AEy9kYgvN9KJCpwtyRf9gmKmPEOVquLER5HqNmIsnOc
+         iLGuV3t1xv2rkRAWWoDKhpgTbPbUoQ2eCjMjZLdXvXuO5vv69CPINmhnWyftanO1VKpr
+         0qg1AQE3jo3dZzTfKnfmpyRT80uPWf+Xc5syI8ZGU8YyhLFPxICWXs7jP/UNggeXm1bC
+         AEupWl5wkfLl4Jz+xQ1LMLDIaBbN2cvQhVTkBWU4iB6bnzX8oA4W6+mmGlstUZTNIZ9y
+         IVhPPBRjPyGywVtZFNcnbQzHsrsDoBzGzst32NW507xePBbhk+6lb5E9wZQvUdH3e5zS
+         zKWA==
+X-Forwarded-Encrypted: i=1; AL+hErE56SB0+9UG2o0xozE9tNBXfSXHtuvzNbAztLdYGaEriajwUdK7jx6l6RlbxvdDce35smE1@lists.linux.dev
+X-Gm-Message-State: AB4q+uE+CjRbawYSO92ADjuSvBbQd8VH0jIVYJyZ8288BgCDtB/l/RAK
+	Y7LQI3ZKMCpuq/k8BYKki2rupHG0zF8lg0GAIoXEUJkkWsITAS9AzkmDB2AKMNcYnI3p20y3rEx
+	W7+hkUADzl0+J2Iorc4qwF7wraIq/NdYtGjdLh4KFzagwVW69Y/J6iXeXVFOJD3WvZvvL+wU7ow
+	eWyWkNRO6RlCIOylzuJeBhPDpIZB5++A==
+X-Gm-Gg: AZFdTZdsCPyvkI6O9PTXsZD1E+bD6a6U7NWJcXXDIj4GZ0toM0yJUGfFlc6inFCitDr
+	DiQQqAQPchiPnzL0F/Szu2PnpgaYYddzWdSPr79QkRaVHEjw1lTRviYYDj5dpOOeNONcybV17No
+	TKYXLAEqj9u+VhTw+BZzk7xhxSHQJ6hgz6plNtFLt+nH+nuvZfdzT5oPrMvsj0mpVvexSxGQoJJ
+	S65h5xDzKWANxDFTFsrMQDCEJDxheN3nthiD4ef9fZY3A==
+X-Received: by 2002:a05:690e:1907:b0:67d:e499:b287 with SMTP id 956f58d0204a3-68067dc8439mr3393927d50.22.1797275253785;
+        Mon, 14 Dec 2026 11:07:33 -0800 (PST)
+X-Received: by 2002:a05:690e:1907:b0:67d:e499:b287 with SMTP id
+ 956f58d0204a3-68067dc8439mr3393910d50.22.1797275253066; Mon, 14 Dec 2026
+ 11:07:33 -0800 (PST)
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -63,125 +88,142 @@ List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 17:00:46 +0000
+References: <20261214-work-fiemap-kbuf-v1-0-f7b64765130b@kernel.org>
+In-Reply-To: <20261214-work-fiemap-kbuf-v1-0-f7b64765130b@kernel.org>
+From: Andreas Gruenbacher <agruenba@redhat.com>
+Date: Mon, 14 Dec 2026 20:07:21 +0100
+X-Gm-Features: Aa3M54q5pm0-xqBWdvQTfNuQvtbcEH2PmDlPArE2c80WlRFrgq6p8sbD-1Yzu3g
+Message-ID: <CAHc6FU75hJ6UpOO5KUmLJpXsNSwiVug5=o9iChpxSsbH=W+6ew@mail.gmail.com>
+Subject: Re: [PATCH 0/9] fs: don't copy fiemap extents to userspace under
+ filesystem locks
+To: Christian Brauner <brauner@kernel.org>
+Cc: Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>, linux-fsdevel@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, linux-btrfs@vger.kernel.org, 
+	linux-ext4@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, gfs2@lists.linux.dev, 
+	ocfs2-devel@lists.linux.dev
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: _QbNbaaadwcnDf5R2tonPijunjbfbtl_DOCFjIzVIaA_1797275254
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] selftests/filesystems: unaligned stack buffer cast in
-  fiemap_walk()
-- [Medium] selftests/filesystems: fiemap_test fails on unwritable
-  working directory
-- [Low] selftests/filesystems: hardcoded NR_EXTENTS misses 64K-page
-  fiemap batching
-- [Low] selftests/filesystems: probe FIEMAP before writing file in
-  FIXTURE_SETUP()
---
+On Mon, 14 Dec 2026 at 17:44, Christian Brauner <brauner@kernel.org> wrote:
+> FS_IOC_FIEMAP copies every extent to userspace from inside ->fiemap().
+> So the copy and with it any page fault on the caller's extent array
+> happens under whatever the filesystem holds at that point. For ext4
+> that's inode_lock_shared(), for xfs it's the iolock, nilfs2 even holds
+> inode_lock(). And ext4, f2fs, nilfs2 and gfs2 support fiemap on
+> directories so there it's the i_rwsem of the directory.
+>
+> We should avoid taking page faults under filesystem locks. A page fault
+> can take a very long time. It can wait for reclaim, for a memcg that's
+> at its limit, for a FUSE server or for userfaultfd. And everyone who
+> needs the lock waits.
+>
+> And the page fault can end up in the same filesystem again. The extent
+> array can be a mapping of the file that is being mapped. We've been
+> fixing bugs caused by this in individual filesystems for a while now:
+>
+> * commit b0ad381fa769 ("btrfs: fix deadlock with fiemap and extent locking")
+> * commit 04100f775c2e ("ocfs2: fix recursive semaphore deadlock in fiemap call")
+> * commit e411d74cc5ba ("gfs2: fiemap page fault fix")
+>
+> That's three different workarounds for the same bug in three
+> filesystems and none of them helps anyone else. The gfs2 one doesn't
+> even help gfs2 with the directory case because it faults the array in
+> with i_rwsem held. Everyone else is still exposed and the next
+> filesystem that takes a new lock in ->fiemap() will run into the same
+> problem.
+>
+> So let's fix this in the VFS for all filesystems.
 
-commit a59582920c464c1a698923e1556f7128164d9fa6
-Author: Christian Brauner <brauner@kernel.org>
+Thanks, this is a much appreciated improvement.
 
-selftests/filesystems: add fiemap tests
 
-This commit adds a kselftest for FS_IOC_FIEMAP that exercises extent
-counting, varying array sizes, sub-extent ranges, FIEMAP_FLAG_SYNC,
-faulting arrays, and self-mapped file arrays against a single-extent walk.
+> fiemap_fill_next_extent() stores the extents in a kernel buffer and we
+> copy them to userspace after ->fiemap() returned when the filesystem
+> doesn't hold any locks anymore. The buffer is a single page, same as the
+> buffer btrfs uses. I'm not allocating anything based on fm_extent_count.
+> Userspace can ask for 76 million extents.
+>
+> If the caller's array has room for more extents than fit into the page
+> and the filesystem stopped because the page was full we call ->fiemap()
+> again for the range behind the last extent. That is what userspace has
+> to do anyway when its array is too small. filefrag, xfs_io and e4defrag
+> all do it and btrfs and cifs already do it internally. A request that
+> only counts extents doesn't need a buffer and nothing changes for it.
+>
+> Unfortunately two filesystems get continuing behind the last extent
+> wrong today:
+>
+> * btrfs reports the same extents again if the range starts in the
+>   middle of a prealloc extent or a hole that has delalloc ranges in it.
+>   That's already a bug without this series. filefrag gets duplicates
+>   and never gets past that extent. And btrfs does the same to itself
+>   when it restarts after it flushed its own buffer. With 100 delalloc
+>   ranges in a prealloc extent a single fiemap call returns 100000
+>   extents of which 99872 are duplicates and a request that only counts
+>   extents spins in the kernel until writeback got rid of the delalloc
+>   ranges.
+>
+> * EXT4_IOC_GET_ES_CACHE reports nothing if it starts in a gap of the
+>   extent status cache.
+>
+> What changes for userspace:
+>
+> * A caller with a large array could rely on most filesystems mapping
+>   all extents without dropping i_rwsem. Now it's dropped after each
+>   page of extents, i.e., after 73 extents with 4k pages. So the file can
+>   change in between just like it can between two calls. I don't think
+>   that's a problem. It was never a snapshot as neither writeback nor
+>   mmap writes care about i_rwsem and all the tools I looked at have to
+>   continue across calls anyway.
+>
+> * If the extent array is bad we only notice after a page of extents has
+>   been mapped. It's still -EFAULT.
+>
+> * btrfs reports a prealloc extent from the start of the range if the
+>   range starts in the middle of it. That's what ext4 and xfs do for all
+>   extents.
+>
+> I've compared the fiemap output of v7.4-rc1 and this series for files
+> and directories on ext4, ext2, xfs, btrfs, f2fs, nilfs2, gfs2, ocfs2,
+> ntfs3 and overlayfs from the same images. It's identical apart from the
+> things above. The fstests fiemap group gives the same results on ext4,
+> xfs, btrfs and f2fs. And there's a selftest.
+>
+> Mapping a file with 100000 extents is about 6% faster on ext4 and about
+> 12% faster on xfs because we do one copy_to_user() per page of extents
+> instead of one per extent. btrfs is unchanged.
+>
+> The workarounds in btrfs, ocfs2 and gfs2 are removed in this series.
+>
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+> ---
+> Christian Brauner (9):
+>       btrfs: don't report ranges in front of the fiemap range
+>       ext4: continue EXT4_IOC_GET_ES_CACHE behind a gap in the cache
+>       fs: add vfs_fiemap()
+>       ext4: use vfs_fiemap() for EXT4_IOC_GET_ES_CACHE
+>       fs: copy fiemap extents to userspace after ->fiemap() returned
+>       gfs2: don't handle page faults in gfs2_fiemap()
+>       ocfs2: don't drop ip_alloc_sem in ocfs2_fiemap()
+>       btrfs: remove the fiemap extent buffer
+>       selftests/filesystems: add fiemap tests
+>
+>  Documentation/filesystems/fiemap.rst              |  17 +-
+>  fs/btrfs/fiemap.c                                 | 165 ++----------
+>  fs/ext4/extents.c                                 |  16 +-
+>  fs/ext4/ioctl.c                                   |  29 +--
+>  fs/gfs2/inode.c                                   |  16 --
+>  fs/ioctl.c                                        | 163 +++++++++---
+>  fs/ocfs2/extent_map.c                             |   6 -
+>  include/linux/fiemap.h                            |   8 +-
+>  tools/testing/selftests/filesystems/.gitignore    |   1 +
+>  tools/testing/selftests/filesystems/Makefile      |   2 +-
+>  tools/testing/selftests/filesystems/fiemap_test.c | 297 ++++++++++++++++++++++
+>  11 files changed, 489 insertions(+), 231 deletions(-)
+> ---
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> change-id: 20261214-work-fiemap-kbuf-9bc1be299b5f
 
-> diff --git a/tools/testing/selftests/filesystems/fiemap_test.c b/tools/te=
-sting/selftests/filesystems/fiemap_test.c
-> new file mode 100644
-> index 0000000000000..1d31616a32307
-> --- /dev/null
-> +++ b/tools/testing/selftests/filesystems/fiemap_test.c
-> @@ -0,0 +1,297 @@
-
-[ ... ]
-
-> +/* Enough extents to need the caller's array filled in several rounds. */
-> +#define NR_EXTENTS 300
-
-[Severity: Low]
-Is 300 extents enough to exercise multi-round batching on 64 KiB page
-kernels?
-
-In fs/ioctl.c, vfs_fiemap() sizes each batch with FIEMAP_BATCH_EXTENTS
-(PAGE_SIZE / sizeof(struct fiemap_extent)), which is 1170 extents on 64 KiB
-pages.  On those kernels every test finishes in a single batch and never
-covers the multi-round path.  Scaling the extent count from
-self->page_size / sizeof(struct fiemap_extent) would cover 64 KiB page
-architectures as well.
-
-[ ... ]
-
-> +static int fiemap_walk(int fd, __u64 start, __u64 length,
-> +		       struct fiemap_extent *extents, unsigned int max)
-> +{
-> +	char buf[sizeof(struct fiemap) + sizeof(struct fiemap_extent)];
-> +	struct fiemap *fm =3D (struct fiemap *)buf;
-
-[Severity: Medium]
-Can casting buf to struct fiemap * cause misaligned accesses in
-fiemap_walk()?
-
-buf is a char array with 1-byte alignment, while struct fiemap and
-struct fiemap_extent require 8-byte alignment for their __u64 fields.  The
-64-bit stores in fiemap() and struct reads in fiemap_walk() are undefined
-behavior and can crash with SIGBUS in FIXTURE_SETUP() on strict-alignment
-architectures.  Declaring a composite struct (or aligning buf with
-_Alignas(struct fiemap)) avoids this.
-
-[ ... ]
-
-> +FIXTURE_SETUP(fiemap)
-> +{
-> +	char path[] =3D "fiemap_test.XXXXXX";
-> +	struct fiemap fm;
-> +	struct stat st;
-> +	char *buf;
-> +	int ret;
-> +
-> +	self->page_size =3D sysconf(_SC_PAGESIZE);
-> +	self->fd =3D mkstemp(path);
-> +	ASSERT_GE(self->fd, 0);
-
-[Severity: Medium]
-Will FIXTURE_SETUP() hard-fail when the test binary directory is not
-writable?
-
-tools/testing/selftests/kselftest/runner.sh changes the working directory
-to the test binary's directory before running each test.  When that
-directory is mounted read-only or owned by another user, mkstemp() fails
-with EROFS or EACCES and breaks all 8 tests instead of falling back to
-TMPDIR or skipping with a reason.
-
-> +	ASSERT_EQ(unlink(path), 0);
-> +	ASSERT_EQ(fstat(self->fd, &st), 0);
-> +
-> +	/* A block of data, a hole of the same size, and so on. */
-> +	buf =3D malloc(st.st_blksize);
-> +	ASSERT_NE(buf, NULL);
-> +	memset(buf, 'f', st.st_blksize);
-> +	for (int i =3D 0; i < NR_EXTENTS; i++)
-> +		ASSERT_EQ(pwrite(self->fd, buf, st.st_blksize,
-> +				 (off_t)i * 2 * st.st_blksize), st.st_blksize);
-> +	free(buf);
-> +	ASSERT_EQ(fsync(self->fd), 0);
-> +
-> +	ret =3D fiemap(self->fd, &fm, 0, FIEMAP_MAX_OFFSET, 0, 0);
-> +	if (ret && (errno =3D=3D EOPNOTSUPP || errno =3D=3D ENOTTY)) {
-> +		close(self->fd);
-> +		SKIP(return, "FS_IOC_FIEMAP not supported by filesystem");
-> +	}
-
-[Severity: Low]
-Should FIXTURE_SETUP() probe FS_IOC_FIEMAP before writing the file?
-
-ioctl_fiemap() returns -EOPNOTSUPP immediately on an empty file when
-inode->i_op->fiemap is NULL.  Because each of the 8 TEST_F cases runs
-FIXTURE_SETUP() in its own child, filesystems without FIEMAP support and
-large st.st_blksize (such as NFS, up to 1 MiB) end up writing hundreds of
-megabytes and calling fsync() per test case before skipping, which risks
-hitting TEST_TIMEOUT_DEFAULT or ENOSPC.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-work-fiema=
-p-kbuf-v1-0-f7b64765130b@kernel.org?part=3D9
+Andreas
