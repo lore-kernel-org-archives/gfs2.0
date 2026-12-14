@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234000;
-	b=0mmjFU/lDH6jHAroaUi61PQ99iubMewAD+y89xNdgHOnrOsdVXJMpyQuDS2Ny1EptDPE
-	 fFaInongH2u70IbFgAeMI5bMLelpooq/BgDD5pMRCcvQYiid5hrmhtZJl0qiplJGzLw+9
-	 XZtvPVKooiM6hFJkKbcyxhBAqDlfQM8J4B+o+/aypwywAgjoh9aIDBp+TW3HMoX/PofQj
-	 8nXSNn9GOxK0WMFO+tqD7HZGfqm8ukGDzoGlDvD8bne12l319t5CrbDj4zwWSSCLA5vot
-	 jNixCAQcmm6YUNA+dgcJhythdafO+XzZDmFPCYs0fe0eNISsFNYPzxYi8gX9POS25gQ==
+	t=1797248883;
+	b=5M4wGfegQDrijyV/9zKzx1CRhq3g5zeF+V5nuwB5lJ73bJFMnXmoSENz/4UEgyZhITtD
+	 J+7NVRyTlK3xmY6CaeEDg4wTBDiMska6umlps+qXn8SDe3FEEmqs6i25RLO2dI6hIUZsk
+	 ZhfZzQyh+GvvieUb+tKh16JEiqgS//+s9F7HPRXZfwbYR6HRnrkFHuepGGgiTTFVHs/49
+	 VngQwjz0Suc16IC1lnyd8k6aXkqukZInsHLWgDJaMY/PkqbapLXAKQ6RaVTEtueHgdMpU
+	 NkNvwxOL/xF62zbjCr0tlao0ugvQdQMZn5Vo5KdSlezDJEQFE8IZjfjJkqCScfq1r0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234000;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=MqIhkBIUZlfrHe4v7XdrxU0pOrS3oIEs68W+PrjNlZc=;
-	b=Mvn8gYQ13YltTw2cgJd5aGIO8qUXSEmJqkfsCZ1uvcCOdtrzZ5omXSUAACHLLrddVrAy
-	 IQ5mivuKPwn5pXkpd8EkGEp8jKnrV5dHhsFzQ9jYWm/uPZ04WKMd+uNRMPuqj3prPgJN+
-	 8BdzXvtALXifFTzwt4ip4Aumq2dIQ9TugXQx07D/IkggredwLAyNfn+e95l7hsVRE2eTN
-	 hgNBzPzG4PM7N5O1uj1VAENSu8dkv4bEPRvMLKcrzRvRg4ru4og5QZsYgTTqLjJcNrrPE
-	 D2BXAfAneMq85xeaEffni9gQLB3duu5J/J3x1bOrvxezmMIhOQKs5hEGcJUzubmGGfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248883;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=oERasN8E3sWiy5NVH4f99gp1ngWySdzS3XfbPotJMh4=;
+	b=Zt+aKoIRGWJ2hutdXXRH2GomI9IOBtTvSPZBqsUVdQ7xNj0cC8Wr453/xfCYF2Qn8ku/
+	 wA5Jv6QXCyMEVlvAXD4vvw1rR1XUc1eIgxHW91DG8cLbmN38HreQJZopPxU6CZ186glHd
+	 8AqGij90OeX5RsvCnW16WRCtXSY131jvQO3hcTyZwU7t8hKaRG33FMjlvLMUSX9EjiWfm
+	 XhcCiGj6ugg3IHj4eAAUlSRyvsakvunXb4Kl5WonVdZe68yLTEVTsbtsCCAxKsYXjFxfY
+	 MVXsy6Y15WNX87x2SPQRRhb/GUEOLU+23FNy3dpQVS4AM6GUu+td2NV1lRKNWMXXo6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="xp/YUDMX";
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kh2+ch3U;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B931F606A327;
-	Mon, 14 Dec 2026 07:39:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B931F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC568606A31D;
+	Mon, 14 Dec 2026 11:48:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xp/YUDMX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=MqIhkBIUZlfrHe4v7XdrxU0pOrS3oIEs68W+PrjNlZc=; b=xp/YUDMX+yMznt+CkRfRvlpBjQ
-	2bIztKTWIE87bPMfWp/iaGNb+AJceK9b+GHI0npiZjpf1iGESzJrEdFj+AVdMlTkapyfrFJ3qWF+T
-	Hssr5IAFtveKhQXuGBALgP8opIVK0xG6bwLwS7WbDDPo6rTYz/xx9CCgRC5cdVC2FuN+RVyl95aNO
-	8kN1JDBNCdFSAhkvRUV8iakM7YwNIiOBuHbzwOBVpqkO7zQpssPmA5J3VBWz8QH8hLj744HRSap22
-	pFveAsd4MixwuzN2thw7JUdLFsUhk4G43wuMJ8nIutwXWCj9oRnCb5aLhx3+oVwTkzxe3XW0nEWQy
-	+CXfJPhg==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0f8-00000006Whq-3Z4f;
-	Mon, 14 Dec 2026 07:39:58 +0000
-Date: Sun, 13 Dec 2026 23:39:58 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: Christopher Lusk <clusk@northecho.dev>
-Cc: sashiko-reviews@lists.linux.dev, Christian Brauner <brauner@kernel.org>,
-	Theodore Ts'o <tytso@mit.edu>, Namjae Jeon <linkinjeon@kernel.org>,
-	Hyunchul Lee <hyc.lee@gmail.com>,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	Christoph Hellwig <hch@infradead.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>,
-	Andreas Gruenbacher <agruenba@redhat.com>,
-	Sungjong Seo <sj1557.seo@samsung.com>,
-	Yuezhang Mo <yuezhang.mo@sony.com>,
-	Zhan Xusheng <zhanxusheng1024@gmail.com>,
-	linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org,
-	linux-mm@kvack.org, gfs2@lists.linux.dev, ntfs@lists.linux.dev,
-	exfat@lists.linux.dev, linux-fsdevel@vger.kernel.org,
-	ntfs3@lists.linux.dev
-Subject: Re: [PATCH RFC v4 3/3] iomap: don't stop zeroing for a fatal signal
-Message-ID: <ax-dTsRJog1QOGzu@infradead.org>
-References: <20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev>
- <20261212-b4-ext4-eintr-v4-3-08bf52277046@northecho.dev>
- <sashiko-outbox-266837@kernel.org>
- <CALgo1C8bp-fQrjqdJ-WUecztyA7T86N_+cuWwji1AdmzBeT3gw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kh2+ch3U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE1A51F00936;
+	Mon, 14 Dec 2026 11:47:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797248883;
+	bh=oERasN8E3sWiy5NVH4f99gp1ngWySdzS3XfbPotJMh4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Kh2+ch3UvUn0kHXT0W81CNZ3mmyx2LioC2vsjxIBBBue9wsftWLfHzshaAotbY0Q2
+	 X5o8NK/A5S7dvE6LOMMDQQHEETWsLnU62SM1OLwjt42wISGBPjS9sJLQ3NHZhzfeJ5
+	 1SVJuoC2KK2uQWKjyOCjcOUAupUhfaRiRwebQq3PCNrIXP/IJ8/Bel0BvvtHwbd+k0
+	 Y3RltiM5GXKtC6cijA4ubhSF8kUEeR695MPsUERjR6ByeJXHjI1dE5RJdqNQsITu3G
+	 PJNRNUkWFsbPQUsXaocOHpQeGg86lCqXEn7wjqgzGnUjECVQHzhTWOjZ86Is/u1l05
+	 WnQEJut08cZJg==
+From: Christian Brauner <brauner@kernel.org>
+To: Andreas Gruenbacher <agruenba@redhat.com>,
+	Christoph Hellwig <hch@infradead.org>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Huang Shijie <huangsj@hygon.cn>,
+	viro@zeniv.linux.org.uk,
+	jack@suse.cz,
+	axboe@kernel.dk,
+	gnoack@google.com,
+	paul@paul-moore.com,
+	jmorris@namei.org,
+	serge@hallyn.com,
+	legion@kernel.org,
+	aleksa@amutable.com,
+	libaokun@linux.alibaba.com,
+	ebiggers@kernel.org,
+	djwong@kernel.org,
+	sandeen@redhat.com,
+	zhongyuan@hygon.cn,
+	fangbaoshun@hygon.cn,
+	yingzhiwei@hygon.cn,
+	wujianyong@hygon.cn,
+	shijie8@gmail.com,
+	wangfengyu@hygon.cn,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	gfs2@lists.linux.dev
+Subject: Re: [PATCH v5 02/10] vfs: add for_each_inode()
+Date: Mon, 14 Dec 2026 12:47:50 +0100
+Message-ID: <20261214-zupft-beinbruch-arztbesuch-4483b55a9075@brauner>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <CAHc6FU5L5oc7gnsDZb-TwMDYhg1Ha9Oi5qUyB_0hCtSbFGz5Dg@mail.gmail.com>
+References: <20261201064639.811114-1-huangsj@hygon.cn> <20261201064639.811114-3-huangsj@hygon.cn> <aw6GYtXXhsLm3Eox@infradead.org> <CAHc6FU5L5oc7gnsDZb-TwMDYhg1Ha9Oi5qUyB_0hCtSbFGz5Dg@mail.gmail.com>
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -83,13 +83,52 @@ List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CALgo1C8bp-fQrjqdJ-WUecztyA7T86N_+cuWwji1AdmzBeT3gw@mail.gmail.com>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2236; i=brauner@kernel.org; h=from:subject:message-id; bh=XOrxF6kpHllrM8x6h6aP1z6C8/tNC+eCoOpMD//ejvg=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrH9doMHyz6t/EK2/pRTtQeO7T8qxggz9MmdUBE X68f/AcUKWJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCax/XaAAKCRCOsFbVPuyx LVM1EADN2kK99RIsz/G/JnDLfHwiyKTRNsXW87xzTKTfbLZMhv9EPE/3Ee3VIkk9ekdNx1bRNtn 63RK1Veu/Y3KtcnFUMvuvwCD2oTGyqHeVUmuK1DugNzc2W4T1cd1io+PByiWslZK/KJXGduaoRL RYjOwuFbkA01JqToYjQFdf0SHRSmFeqknmvqFfSthm7XwXHLxtplikYhJIzr0aWbhPGdEqXj2Eh alQG0L3Y9yN/Hyf2s3u/+0cnSuW1bLpO9lTvxrKHtn+6dUOTn8RaM/eTey7058r9/7YeVWGQ5B5 NwtkAvKDD63UQqEBan9RVnH1etlhbZDhW20N2EpU0XbVksaYXMvs3uWz5cDFjTjk7f1gvhVtcur uM9E96I/vsAB9AEMDiJ17APPlRLpvs9PlUmq5WQ+dl0+DkW47MM10MWWSUNyAu9dN8xfxriv4vG WAKSc5GSLeTkxOtarma5zMG5n4JdidELBPoc+HUBo9YdrpgTyzz9rCMKSYOGKdZaPmxvinN33aL 50f5D0SE6IVbgOTwuM1i4raZtWdO6UvmpfGnw3eYxkROC8kw3QuT3uUoHLBbxCKc5MUdxRpwzRd hLy+KTUlXt4M6K4t0ylfFEzu2sQoXyFi8toCpU2TRaWDsYalIDGzbVPGee227masIuRTtki6zZp IOZgL1fe9T
+ wGWXg==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026 at 10:25:17AM -0500, Christopher Lusk wrote:
-> Carlos, Christoph: do you want that zeroing to stay killable?
+On Tue, Dec 01, 2026 at 12:36:48PM +0100, Andreas Gruenbacher wrote:
+> The problem is that in some of those loops, we need a custom
+> precondition checked while the inode is locked. In the
+> for_each_inode() implementation from this posting, that precondition
+> is macro expanded. In a writeback_iter() type approach, that
+> precondition needs to go into a callback, and that is a really, really
+> bad idea we should rather avoid. A "simple" writeback_iter() interface
+> simply doesn't work here.
 
-I'd rather not have it killable at least for now.
+I don't think a callback is that bad here. It's also what Jan could get behind
+on v1 (cf. [1]). That way drop_pagecache_sb() can keep skipping inodes without
+pages without a pointless __iget()/iput() roundtrip. It isn't a callback that
+does the actual work for the caller.
 
+> On top of that, we still have evict_inodes() with a
+> for_each_inode_locked() type loop with an additional precondition that
+> is checked before the inode is locked, and hook_sb_delete() with a
+> for_each_inode() type loop with the same kind of precondition. We
+> could leave those as they are, or we could complicate the iterator
+> infrastructure to make it fit those cases as well.
+
+Leave them as they are for now. They look at i_count before they take
+i_lock and Jan already said that evict_inodes() is special enough to
+leave it alone.
+
+> So what's the conclusion: that we don't really want to change things
+> at all? Or that we want to change things towards a filesystem specific
+> iterator construct as a first step towards eliminating the inodes
+> list?
+
+Neither. Let's go back to the plain iterator I sketched on v2 (cf. [2])
+that v4 implemented but without the cleanup class and without the
+flags. So it takes s_inode_list_lock, grabs a reference to the next
+eligible inode, drops the lock again and hands the inode out:
+
+	while ((inode = sb_inode_iter_next(&iter))) {
+		/* inode is referenced and unlocked */
+	}
+	sb_inode_iter_end(&iter);
+
+with the optional ->eligible() callback from above as the only extra.
+
+[1]: https://lore.kernel.org/all/wrknznlm52ffratfpdoe3otqhkgyd45vgmvtjkixrvurwpplyu@sfpz3yiwhidy
+[2]: https://lore.kernel.org/all/20261120-mitverantwortlich-drehbaren-kantholz-241300d20168@brauner
