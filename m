@@ -1,99 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797175530;
-	b=NDxcdq+hBMIDPNsO2yAzSyv197tmO3wpKSxSIgU27P8fNi89VVy8Vi7uOI6kccLVqMsC
-	 wqIgCUb601GJ3uhTADf457kp6MZX6TvKWmduygx9jtuISJJ27jPlAIDhOHwYY0EFC3bjn
-	 BodaZ+znH4W/Dlf0300Nc6mRIHVTIOchD2ENOUofwcMzpt34j7GwMEEkdGZekVRNVonJ8
-	 Tgt02bRt/kKcSCxzbnNhMVw1awStGTSg0LN0gnvZXcQS+dcaB4B5durVpusvSBeFtQQUb
-	 BIabFbAE4+ln3K3YKOMkf+alimilP5GfmcZsEBktbfTtydFdUacBhZ7WzzaQEWUFyBQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797175530;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=OzxIcHvhJJF4UGpj3UJ2ZnPuKJNwU/PR41FuNXweyZM=;
-	b=Oa+8D60b+wkYy846cWauEoxVUqPRtWXrQ8pfUHFcjcIMg1FUxSRaJk0K9EZidfUgviqZ
-	 98c1kUVtbsWsJBLKNfksvZM1BYatYV/dwY7FR8jC6IfYGjnoZ5jIBm9jlfD6AcPkjm+qy
-	 v+uKwk8G1ChK1+iCbsECOYFqHUvriBX3RO0qQmp5cMFup0M3sJhpMsvAzIIr6kXNhqzNt
-	 1TY4Zb9IxL/Fgc/6ZLk2aZ+ypoZk+TaiEH6JXa9OdC/KpNkJJXHc64oQx9sR2tDsHIKcM
-	 jUS7N1VByg7BqbbefiDU4DzpggL775TBfAbSa/2eNp/76P370eKo2Fv9fruOgFfT8OQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=northecho.dev;
-	spf=none smtp.mailfrom=northecho.dev;
-	dkim=pass header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lXrnFwZZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.178
-Received: from mail-oi1-f178.google.com (mail-oi1-f178.google.com [209.85.167.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797214153;
+	b=10TIrWj/5BwHZZay4c1GI4Pd2i2UJk2Ktkqc496pSfltjUsbvpAzNd8jju2fOAeufROG
+	 VcIIKb0KgOKGeOFSKSFma1TTiJXrFIIXWEiX/nUYHsoJkFk4CN4TpUh+VZPm6u1Za0S0O
+	 Z5ezqnlfB1hL9NbY3yQFMs97aV9zkVgzBokxa+6sCUJpk4DPc496hrVFRSGfFx9hOJg1b
+	 rsVuKxjxdIhiDGvqNk+sa9MsmGzCMNp73cuNFt2ySFe4iSWWNnmOplPXemfrc2pIpe8r7
+	 41sja8p+QcCR0pfex3VHj2w4G92J/c2FKRJoVY28ynfEWDLrphQF7pkGjE8yzFtVOfw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214153;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=1zT8XydnE3wFtOApVXezeLyEWYCsCNVnV1RjC1pl3To=;
+	b=f1zNqidL3Uj9nsGL7c4Khr5MBlwyBXnmxLiiJi/oi0o9JgZ813NkfY8CpEclJGTG4JEB
+	 QUfC5aKbMmwNleRHmM/8m9IFMANHt7bXaDvF35T0WfVVE+THwYTcftIZyQWeBe/o6fynn
+	 8lnu2b2GiRCNIRXkMEWqkHPl1ydRuYHGHvYs903satS+/OyzFnRPMe8dzM7j0xxOn4/g7
+	 C+Aw4cD0Ft+TZZcobv2Qc0PX+p+9c8tUkbRrgWy7j0m0IMmyeaGbfxebWrACHKrjcJJ06
+	 NQK9YwlQ3hXAyj5y92iG3h0hsM0qljqx/BhkPFcM1iq1pPt4aQ08PUbWuDALQbVIO1g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=NEb2137D;
+	arc=none smtp.remote-ip=54.92.39.34
+Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABEE6606A32E
-	for <gfs2@lists.linux.dev>; Sun, 13 Dec 2026 15:25:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABEE6606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=northecho.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=northecho.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C077A606A31D
+	for <gfs2@lists.linux.dev>; Mon, 14 Dec 2026 02:09:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C077A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lXrnFwZZ
-Received: by mail-oi1-f178.google.com with SMTP id 5614622812f47-4e5c8b3facaso633586b6e.1
-        for <gfs2@lists.linux.dev>; Sun, 13 Dec 2026 07:25:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797175528; cv=none;
-        d=google.com; s=arc-20260327;
-        b=klIo2LwuEnPSTBoVdEyuSpk1zHvsoUQWgJna5GbWiUZ0YPLbFoHaSr0FRPUQE99KNi
-         d8vx+lRjk0tCL3ORELICwNiAo3uDcm7M6QraDnaxqagRRbzUSup60oM2E/pUY4oZHPyA
-         drG4PFTK7BTcFIIzkSEg4Ty85IMmJ9s6ud9ekBhKbPrl2CqEb9DmooUTFCJAQx0o2Mgj
-         Gv78TwVUTEyIroHKtzaxYK86vNHYMy4Y/LldgorGIaacDK+5T49M1+6gGSF4QR75F9oV
-         7bHW+qL/111CYlcqlVcRBBd5R1FkarYqYb94n3C5+nYJQ6AAAi0I1uFCHqi4Zp7LUBAC
-         Dp3A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=OzxIcHvhJJF4UGpj3UJ2ZnPuKJNwU/PR41FuNXweyZM=;
-        fh=V5tshy8lSUKwcE76f2pKUmewD+XSF+9knVtxdOtTs7k=;
-        b=iGmSWhGZQCvRU0UV5KCofBmDPRxfiMTmcWeOBT4trzUblqIPJ/kHiE4tvwUL0hrCBA
-         UZIzOljHcZ1TEymsoXdchLe/o5UiayEuGhLju/OcL4milG8p4ILcwCzIeztvBswmzqwZ
-         xHycIvwGrJGxxZHhxohUj+5hMay03RcM6YdizpEMEz6CyQ+hoJUwku/OC94GLZKLbXpB
-         mST/K0aRIleFuS83cMVLOnRwPro8qvVuyVH4+Lo9cVQJd8+JJ42kF8H+SG5ueujp1ZmQ
-         5lEYLxfd0IppgsrRaSdhqNO3xCNPxicG1OBY0CN8qmesm5qpsoXjDdRD7wdaIool7L9X
-         I1Yg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=northecho-dev.20260707.gappssmtp.com; s=20260707; t=1797175528; x=1797780328; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OzxIcHvhJJF4UGpj3UJ2ZnPuKJNwU/PR41FuNXweyZM=;
-        b=lXrnFwZZzmIPSY0y/Jv7kvwBXkGfXj7tDiHBgNXw3Kfc9AJKzfLtFrycM0w2z7s5td
-         OebbAObpolwS3aDyoc/uL+fPoUDVbJ191KWJJjSxHa2maYBUzc5i9v0ZYvMpJHlcFl8/
-         EaKeG1lu8bbKwfFN89t0wKTeVr0cQpgk8lxcVS3H+0bC80vmgsTT5svwrAfHDibf7vNW
-         3UiIFg1SCzS+SxR8M7ju0UrRKPO5C1oehrKaiNZarN6iSuSq4CvzwVBUJIk+FxLcnGFI
-         yQ2/9jlQnPdPd/JAvAFVIUZfhFFJmoCZDPuSWMWRi8o81cK6m33Ac8UJnQuAIaH+VY2y
-         3TIg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797175528; x=1797780328;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=OzxIcHvhJJF4UGpj3UJ2ZnPuKJNwU/PR41FuNXweyZM=;
-        b=t1YzHKHtf3GIuQdtjgQh1pMsyy0MffeklZxss4AIeVHReZgUnBx3CN86pAVPL/UrzV
-         9XaVPtfwyR9HPM0uqTewee2c4LDinLPmKkaXQ2CxJRP7ZVLb0CQOg+2zU+8AjdFanC1G
-         973gc4/ze1gI+gR6ADEBFaiX5D8bzMVFE3xf0OnupMwHrWI7XzzvpHeiMJkPxkteo+L5
-         Jd2V/qCmDUmzNCS7hmomCGWQYqCD3DihMKihw0Lc7zdPnF2i6ARuYtdFP+ehO7VBmps1
-         5MyfA97xYRLBT5P7Ml/9B6wdTCeybqgZpydgF5dseCEgEhNJYSZqsLawwtrjvdF1lpg3
-         hD1A==
-X-Forwarded-Encrypted: i=1; AL+hErEvbcDPNAq3nAj6bfgGJRPsJmYqiMnyCXCaLS35UZhnihvNuF34Z7+9ShZDNvQTkGCRy94I@lists.linux.dev
-X-Gm-Message-State: APuU4Z9Bap7moimmEtGckvkbe0nAGy+3oy9dRE4nrLU80CH2OnbDei3m
-	9cuHeKDL+ykT1UAyLl5/BsEgQr3xv47mDsv2GzwmfZRogFOaxCkfWa29lUfyS0i6dWCLgNbcjJq
-	/1ZwKHx4EQK+3+C1CYfR1QDMXdYMANQzXsaigRZD3LSg=
-X-Gm-Gg: AZFdTZd2Xu3UShEOJm1cQ+8xsquLbTLONzXPX1PXeNsZCe9nxQoXtSl8e6Lwhv1TFdl
-	xNgR8oLK6s+nYfpeApKM7uzvKigxKZBr+CKoPRVaITTc8wJw8VJ3AE/U28frYlooOXZmqXpcBFX
-	qY4dnpanYnsfHHTrLt9CYG2DsBuRFyZ+CQDpQjar4esudi77dh/qHMRYxjXSYzwACBDdJbIuULt
-	2wMncYp9tU17CL6p+ZH9HCIiTCzR0m/CYLrYrtD1wDSIfaRSaoBlnfu7yRHXAkuTT4J/OgZF6tq
-	7pkTPq73JfFPJXZCRv6TIUOCEC6LCmixhN9nu+ye4RZZIP8MQTu8zZtYuZOkecQgIS4zTQrQbRv
-	U11r/nCYfS08/OqdabVWo97XzRKVv9Duk93nsiDg9OzbgO9gKJeXRdL39
-X-Received: by 2002:a05:6808:1a08:b0:574:6f37:6720 with SMTP id
- 5614622812f47-57fe171554amr10698202b6e.2.1797175528572; Sun, 13 Dec 2026
- 07:25:28 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=NEb2137D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1797214136;
+	bh=1zT8XydnE3wFtOApVXezeLyEWYCsCNVnV1RjC1pl3To=;
+	h=From:To:Subject:Date:Message-Id:MIME-Version;
+	b=NEb2137DokR1zehRU12kNY6rWPDvqK5Uq8MhllSiadjZj08+Md9dTRyKRblAfnbyT
+	 khPNd59pIXnWElC3qvdFqRGf7ZALp/E4F4wCEnVKsdQm8tvLBDa7AHa8DCqRH/Ou+d
+	 y6Mr+suZPQ8AqFQUDdLYo3F6JUYffGNFQSA3CVJQ=
+X-QQ-mid: zesmtpgz5t1797214133t062253d7
+X-QQ-Originating-IP: TZmKNr0i1UFSjYLj0CfYcGZQeb0apSqomyMJHpwemZk=
+Received: from localhost.localdomain ( [124.126.19.250])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Mon, 14 Dec 2026 10:08:51 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 7877641845830892658
+From: xuehaolin@uniontech.com
+To: aahringo@redhat.com,
+	teigland@redhat.com
+Cc: gfs2@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v4 0/3] dlm: fix out-of-bounds read triggered by short rcom messages
+Date: Mon, 14 Dec 2026 10:08:46 +0800
+Message-Id: <20261214020849.550590-1-xuehaolin@uniontech.com>
+X-Mailer: git-send-email 2.20.1
+In-Reply-To: <20261207020409.1423117-1-xuehaolin@uniontech.com>
+References: <20261207020409.1423117-1-xuehaolin@uniontech.com>
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -103,57 +70,84 @@ List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev>
- <20261212-b4-ext4-eintr-v4-3-08bf52277046@northecho.dev> <sashiko-outbox-266837@kernel.org>
-In-Reply-To: <sashiko-outbox-266837@kernel.org>
-From: Christopher Lusk <clusk@northecho.dev>
-Date: Sun, 13 Dec 2026 10:25:17 -0500
-X-Gm-Features: Aa3M54o8J2O8GprsNv5T81UR7N-KstPI2ReGpYCM969Uxjv9udVlBvNwpo52zBo
-Message-ID: <CALgo1C8bp-fQrjqdJ-WUecztyA7T86N_+cuWwji1AdmzBeT3gw@mail.gmail.com>
-Subject: Re: [PATCH RFC v4 3/3] iomap: don't stop zeroing for a fatal signal
-To: sashiko-reviews@lists.linux.dev
-Cc: Christian Brauner <brauner@kernel.org>, "Theodore Ts'o" <tytso@mit.edu>, 
-	Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, 
-	Christoph Hellwig <hch@infradead.org>, Michal Hocko <mhocko@suse.com>, 
-	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
-	Jan Kara <jack@suse.cz>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>, 
-	Carlos Maiolino <cem@kernel.org>, Andreas Gruenbacher <agruenba@redhat.com>, 
-	Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
-	Zhan Xusheng <zhanxusheng1024@gmail.com>, linux-ext4@vger.kernel.org, 
-	linux-xfs@vger.kernel.org, linux-mm@kvack.org, gfs2@lists.linux.dev, 
-	ntfs@lists.linux.dev, exfat@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	ntfs3@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz6b-0
+X-QQ-XMAILINFO: NpfbsqbTlzxUGbYpnrIu/ZpqOg9uQKf3guyMfUho9N+A6T8aFJi7fQTQ
+	NEi9OhLBmyJA6U5nDT1m5uxnM9Yqlqkxn2xESh6EgWKFjjQZAM5fYUIjJgiDGugk5vJWeF4
+	50v+M9wPoEVqAha5C5hC+XU6yCFeOAdxKIPog+G91A5AJEIW/kGjyK8kwt3XZBpCpHpVyhV
+	IXfcoJ4BGR2IGTq3ShOFioJcwIvxyTCiGRQLh30J9FePV+RgK5ekA+qgc4n93DY8TpsqzjR
+	DWPpJHofk71A3IQ0BzaL8W9Pc7cQcAgo4zchupx/MRK/hl2BK3sF8oD7mVjlbmgg9HT0+sm
+	mLpzlEfNz6frqdZZtgneQtOrPzvWDDlWwV32OezBwP9IVEpszj+GFjbaXuisLXw7OfrncTG
+	TT4B0WyzrvxfbH4uvfviJ39KozmuueZcCc/XAG06o+J/scNomEHnwglmQhcyG75Y6n6CN5+
+	x0SIBPQ8WEizwAQFKokvNvADBZdKEsGR9G6AN5gQsc65ZoN5884ZgGieQc4h3umZXVUEkL7
+	mB6B0ZbnN/CM4P66/8fYrDtXDP20V43ftaaxzKONK1p1HKqocuv+r1cUOT3PNVaI3D8A1R5
+	7A3iViwxtTJjlLw6TBy/J7xnvmUbiy8mghWb2hOQA5ddxB0BrhTzH/mz7jSZqtF12vR4TcJ
+	WiUxQ58D0vtLTa5OLvx4wB9707CzxMopM2/Cc5bbNyv8juJhGg6dju1CiUtwFy3wlZCAcCp
+	IZzpzzNWwYyVyaTz+Azs7Az2cXTRwWhNTIN/nBTMCfYD4YllsAxKJhjNJVE64K0CBhCCuOK
+	Ut3nEzXXsW69BIh6cEhZ+fN6nN3u+E3LeQBFk7YfLMCB4uFsMT7r93pyKyWtSmiGDCy4Pf5
+	IWwR8xwGp6H70YBto91JCn3XucNpP7tcp//ThN0VnIhjHHRIBpLX6XO+JA7Yjc7NH/QjvaD
+	RsTAfwEq1CPu71AeyqD+QDmIYZKS/Yni29CXf81VIFblpUUKiYdFbod4kPBb+CaZEgd2Fu0
+	g7JYLSAw==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+X-QQ-RECHKSPAM: 0
 
-On Sun, Dec 13, 2026, sashiko-bot wrote:
-> [Severity: High]
-> Does skipping fatal_signal_pending() here regress unaligned hole punches
-> in ntfs_fallocate() into an unkillable, arbitrarily large zeroing loop?
+From: xuehaolin <xuehaolin@uniontech.com>
 
-Yes. I missed this caller. On a sparse ntfs3 file with 640 MiB
-allocated past the initialized size, a killed unaligned punch exits
-3-4 ms after the kill without the series and 152-160 ms after it with
-v4, having zeroed the whole range.
+This is a respin of the v3 patch split into three separate patches,
+as requested by Alexander Aring.
 
-v5 will convert this call to iomap_zero_range_killable() in patch 2;
-with that change the punch exits 4-6 ms after the kill.
+Patch 1 fixes the root cause in midcomms.c: commit 63e711b08160
+dropped the sizeof(struct dlm_rcom) length check from the DLM_RCOM
+cases of dlm_midcomms_receive_buffer_3_1() and
+dlm_midcomms_receive_buffer_3_2() during the midcomms receive path
+restructure.  Without it, short rcom messages reach the recovery
+layer, where fields beyond the validated 16-byte dlm_header are read,
+and in the lockspace not-ready path, echoed back to the peer.
 
-> [Severity: Medium]
-> Can this also make XFS realtime hole-punch zeroing unkillable across
-> nearly 2 GiB of pagecache on bigrtalloc files?
+Patch 2 adds a defense-in-depth check at the entry of
+dlm_receive_rcom() in rcom.c, covering all rcom entry paths in case
+the midcomms layer validation is bypassed.
 
-It can, for up to two realtime extents. But xfs_free_file_space()
-zeroes after it has unmapped the full extents, so stopping there
-leaves the punch half done, like the other punch paths this series
-leaves alone.
+Patch 3 hardens _dlm_master_lookup() in lock.c by changing the len
+parameter to unsigned int, so that a negative length (from a bypassed
+or future call path) is automatically caught by the existing
+len > DLM_RESNAME_MAXLEN check.
 
-Carlos, Christoph: do you want that zeroing to stay killable?
+Found by an internal automated security research pipeline (static
+analysis scan with automated triage and audit).  The fix was drafted
+within the same pipeline and is submitted after review by the human
+signer.  Reproduction was confirmed on a test VM with a kernel module
+demonstrating the out-of-bounds read.
 
-> [Severity: Low]
-> Should the Fixes tag cite d1908f52557b
+Changes in v4:
+ - split the single patch into three, each with its own Fixes tag
+   (requested by Alexander Aring)
+ - change _dlm_master_lookup() len parameter to unsigned int instead
+   of adding a "len < 0" guard (requested by Alexander Aring)
 
-I'd keep 68738d77ce86. Nothing I know of hits this before ext4 started
-zeroing through iomap, and d1908f52557b would send the fix back to
-v4.10.
+Changes in v3:
+ - also restore the sizeof(struct dlm_rcom) check in the DLM_RCOM case
+   of dlm_midcomms_receive_buffer_3_2()
+ - drop the stale "length already checked" comment it replaced
+
+Changes in v2:
+ - restore the sizeof(struct dlm_rcom) length check in
+   dlm_midcomms_receive_buffer_3_1()
+ - stop dereferencing rc->rc_type in the short-message rejection path
+   of dlm_receive_rcom()
+ - point Fixes at 63e711b08160, the commit that dropped the midcomms
+   length check
+
+xuehaolin (3):
+  dlm: restore rcom length check in midcomms receive path
+  dlm: add rcom length check at dlm_receive_rcom() entry
+  dlm: change _dlm_master_lookup() len to unsigned int
+
+ fs/dlm/lock.c     |  6 +++---
+ fs/dlm/midcomms.c | 15 ++++++++++++---
+ fs/dlm/rcom.c     |  6 ++++++
+ 3 files changed, 21 insertions(+), 6 deletions(-)
+
+--
+2.43.0
