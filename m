@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797215226;
-	b=RF5J+3VkIw+hP+bjUaYdzrjEqVOWFBeSQPXA9sGeAWKlEwboczGb7TPX7EvvJTUizqnX
-	 xITlykWNkVRWQFpd47deW1ZVdX7+kISNo5WADu0QuIGG2zzQEG57vS96OLsVSnl+zAew0
-	 4ROkbz5viOqXlPk3BVk+V9ezhuNzLqY2O4+yrLfNel37v8wateDyUkXMwJOFtuM2M9U+4
-	 0Xe/KtQTjtr2zUlrETv0BgbCejtFmsQkBhFvA6qCcDkTiiuFT0GlWyHY3/+G4+UEFRfut
-	 PPw4T9duum/JchlrvcdMjWyh9ix1OyqlUuX7MJtG1ZcIBWddXgqY/zR/7/RbexHVvOQ==
+	t=1797215298;
+	b=3xcCZbYK8wdcwGZ38vJx0gQbqhO36UeyAl1HpQe8gK2LDCrU2lUJPionuZLuIkaJFnf1
+	 TQV7afrHaOF7ZdcMsI7mgptCSQul5G3JhshodhUkpb2i882MbY8Zztn4PbQ27u6mDvIIe
+	 aaW5TVdXjCWV/wcAasyiiMrps9qSc9U4oRJFcuBIBJR3B75jW+lV4Sl3Jtqw/NIybpbPQ
+	 l1P/7V3sKo1u/k+yhLCLUkO1uTydlR0jUk6Wsy2P4Ld8/e5KmTX4C56E+o50GyiU3FyII
+	 OSswv/fSYwJyUYaFY3RYv9FMzi3xL18orMeDYybHL2c2TjvDCYUWGaUnXVA55xAIJxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797215226;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797215298;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Pc6ZtGKI7xyxm5ctBjA5lzKp6WGxDPwFLzHmhTegaco=;
-	b=lvIpjsIBvLLSNq7hodQobUGcTdtKQGtOzJjTg5fwy0ig5Qhq5qbkIw/QxHwO1g5mhyGk
-	 gxzk2eZgjrwzbjEs39cHZ5OMDZGJTOp/aibRG464QldeW2727MBgWZ22T4JwOBf0QZeBe
-	 TQEE3V8eAXr+DKFkIULst8JNfOn4lVem5FiouuDIfvGNI+yRrjS7Hj5ryejKeo4PVpsYG
-	 Axi4k4H9byQVWznR4GVB85MAAs7Sy6E4CB2u0jPf2YTpoIxx58qH1IFI7kkg+xfOERFI8
-	 7inaKG1WKe4XqpIOTF7vA2aFDa4tOLMNMEZ/vafjJnBnEwiR6vlJjguao526Y+7DSjA==
+	bh=uwDSkBvbdv8KrnK8HaNnZH0pZBv5TUcLYeHu+ekYo4E=;
+	b=fB1PmczllTkaRkxC9ACbWB0JyCt3bPLSEJOACc46F7XeAf1pqCBdU7+pwmS/2qw5D+Re
+	 XPkgptzY3/JV2L9cPh4s+B+kKaJOuoGttoQ8hgz4yfHp/otbYuoQyx6SPZhTOgqmRQyAp
+	 G4ZcfJQVvX+1vFbEdT6Vl/12qfpqftGCG1I3F6ZsMrjyYHjiUTdIr3fKklyPDByX9pv1B
+	 KnBT+Ss7Y0qypvSwhWp6gRUt0KYstNPrLjT61C5WuQWyk5Rgou5RKJV6N5BWvVdMxCRJ8
+	 o0jDScVwfiCbREs/x4Fr5M6QhkS/7S8cpywWpTE8gbwQskI2CSzPHRsbpSyvyBSEXdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cIlKl/nd";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEFxg63z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0FD8606A31D
-	for <gfs2@lists.linux.dev>; Mon, 14 Dec 2026 02:27:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74AB1606A31D
+	for <gfs2@lists.linux.dev>; Mon, 14 Dec 2026 02:28:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIlKl/nd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E75D1F00936;
-	Mon, 14 Dec 2026 02:27:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEFxg63z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 278EC1F00936;
+	Mon, 14 Dec 2026 02:28:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797215226;
-	bh=Pc6ZtGKI7xyxm5ctBjA5lzKp6WGxDPwFLzHmhTegaco=;
+	s=k20260515; t=1797215298;
+	bh=uwDSkBvbdv8KrnK8HaNnZH0pZBv5TUcLYeHu+ekYo4E=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cIlKl/ndRAJ/0zxYghihaGfedge+RCrJS0WrFcCdPRx4M+SV+1ajiZIht58PEBEO5
-	 H/Y1DogTomjGY/V71R4wpNJbTdIyh6xyShu77zbI9RdoIhd+p36/+t5YV+Cqh8W0v0
-	 muXM2t8wlbi1vGqJ9/KBRErkGXupft7a2Efk0Y4W9BqoasTrHRQ71i9S4PKGPoum/j
-	 yzKnZSy48rxDNQ/E5opJHSTe0bgP0+Pt3GDtoPhG/yebr3T8YxIoogAZd8Ld4FVxxL
-	 UTo2zxFAW6dwDBLDiWN131j7VHlhbRuKgJQJSWyXCQj5bTVLwt6KOV4JrxiqDHSAAm
-	 i+QZaY9ONtAYg==
-Message-ID: <sashiko-outbox-267635@kernel.org>
+	b=cEFxg63zfS6tA7EiKC4RQrzwF9DLIylHrKhXI31v3gxzAiR7JMIms+mOYfR3/T5Z0
+	 0advQvvPGs0k2oC5agBeUaQ/vCbfZ44mAeGVQTA5+7z/9xM6R4gnOXG648jjOfua2g
+	 SLia8GY9Lh6RpvkiI8opynU69g3uo7vvoBiHShgVYFEJEU3LZRQg5oGE1c6WvhQwSN
+	 grlLgLTHIk5mLAw953sS6oD0KbiG0Z7Rkn2Ce+9Ucxv1Yk2VCITCXfSQFqN9wDflOW
+	 MjKxAksaUaPT7rx+blXx2u2YvjCuJfpOrnb7+3lUlZa5dz6KoIFeQ7Jmdni/HnX7DA
+	 gHkd4Jg20FLbA==
+Message-ID: <sashiko-outbox-267639@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/3] dlm: add rcom length check at dlm_receive_rcom()
- entry
+Subject: Re: [PATCH v4 3/3] dlm: change _dlm_master_lookup() len to unsigned
+ int
 Reply-To: sashiko-reviews@lists.linux.dev
 To: xuehaolin@uniontech.com, aahringo@redhat.com, teigland@redhat.com
 Cc: gfs2@lists.linux.dev
-In-Reply-To: <20261214020849.550590-3-xuehaolin@uniontech.com>
+In-Reply-To: <20261214020849.550590-4-xuehaolin@uniontech.com>
 References: <20261207020409.1423117-1-xuehaolin@uniontech.com>
- <20261214020849.550590-3-xuehaolin@uniontech.com>
+ <20261214020849.550590-4-xuehaolin@uniontech.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: gfs2@lists.linux.dev
@@ -61,66 +61,56 @@ List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 02:27:05 +0000
+Date: Mon, 14 Dec 2026 02:28:17 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] dlm: commit message misstates rc_type offset in struct dlm_rcom
-- [Low] dlm: dlm_receive_rcom() length check misses dlm_receive_buffer()
-  entry path
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dlm: incorrect Fixes trailer citing e7fd41792fc0 instead of
+  c04fecb4d9f7
 --
 
-commit 0e23cb019da811dce728377bce288e28fcda77b0
+commit a4d33f074bdd8decd7248f2ecebf2a15810b58ae
 Author: xuehaolin <xuehaolin@uniontech.com>
 
-dlm: add rcom length check at dlm_receive_rcom() entry
-
-This commit adds a sizeof(struct dlm_rcom) length check at the start of
-dlm_receive_rcom() to reject truncated recovery messages before accessing
-fields past dlm_header.
-
-> The rejection log references only the h_length field from the validated
-> 16-byte dlm_header, not rc_type (which sits at offset 20, beyond the
-> 16 bytes that dlm_validate_incoming_buffer() guarantees).
-
-[Severity: Low]
-In struct dlm_rcom, rc_type sits at offset 16 immediately after the
-16-byte struct dlm_header, not offset 20 (which is rc_result).  Avoiding
-rc_type in the log is still right, since offset 16 is past dlm_header.
-
-> diff --git a/fs/dlm/rcom.c b/fs/dlm/rcom.c
-> index be1a71a6303af..fe23b92a3faf2 100644
-> --- a/fs/dlm/rcom.c
-> +++ b/fs/dlm/rcom.c
-> @@ -586,6 +586,12 @@ void dlm_receive_rcom(struct dlm_ls *ls, const struc=
-t dlm_rcom *rc, int nodeid)
->  	uint32_t status;
->  	uint64_t seq;
-> =20
-> +	if (le16_to_cpu(rc->rc_header.h_length) < sizeof(struct dlm_rcom)) {
-> +		log_error(ls, "rcom message from %d is too short (%u bytes)",
-> +			  nodeid, le16_to_cpu(rc->rc_header.h_length));
-> +		return;
-> +	}
-> +
->  	switch (rc->rc_type) {
->  	case cpu_to_le32(DLM_RCOM_STATUS_REPLY):
->  		reply =3D 1;
+> dlm: change _dlm_master_lookup() len to unsigned int
+>
+> The len parameter of _dlm_master_lookup() is derived from
+> le16_to_cpu(rc_in->rc_header.h_length) - sizeof(struct dlm_rcom)
+> in receive_rcom_lookup().  If a short rcom message bypasses the
+> midcomms length check, this subtraction produces a negative value
+> (int), which passes the existing "len > DLM_RESNAME_MAXLEN" signed
+> comparison and reaches jhash() as an approximately 4 GB unsigned
+> length, triggering an out-of-bounds read.
+>
+> Change the len parameter of _dlm_master_lookup() and the public
+> dlm_master_lookup() wrapper to unsigned int, and update the
+> declaration in lock.h accordingly.  A negative value cast to
+> unsigned int becomes a large positive number, which is caught by
+> the existing "len > DLM_RESNAME_MAXLEN" check without needing an
+> explicit "len < 0" guard.
+>
+> Suggested-by: Alexander Aring <aahringo@redhat.com>
+> Found by an internal automated security research pipeline (static
+> analysis scan with automated triage and audit).  The fix was drafted
+> within the same pipeline and is submitted after review by the human
+> signer.  Reproduction was confirmed on a test VM with a kernel module
+> demonstrating the out-of-bounds read.
+>
+> Fixes: e7fd41792fc0 ("[DLM] The core of the DLM for GFS2/CLVM")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: xuehaolin <xuehaolin@uniontech.com>
 
 [Severity: Low]
-Does checking h_length at the entry of dlm_receive_rcom() actually cover
-all rcom entry paths if midcomms validation is bypassed?
+Should the Fixes tag cite c04fecb4d9f7 ("dlm: use rsbtbl as resource
+directory") instead of e7fd41792fc0 ("[DLM] The core of the DLM for
+GFS2/CLVM")?
 
-Its sole caller, dlm_receive_buffer(), reads p->rcom.rc_type before
-calling dlm_receive_rcom().  When the lockspace is not found and the
-message is DLM_RCOM_STATUS, dlm_receive_buffer() instead calls
-dlm_send_ls_not_ready() and returns, which reads rc_in->rc_id and
-rc_in->rc_seq past the 16-byte header and echoes them back to the peer.
+dlm_master_lookup() and its signed len > DLM_RESNAME_MAXLEN check before
+jhash() did not exist in the initial DLM commit; they were introduced
+later, so this should use:
 
-Moving the length check to the entry of dlm_receive_buffer() before
-reading p->rcom.rc_type would cover both dlm_send_ls_not_ready() and
-dlm_receive_rcom().
+  Fixes: c04fecb4d9f7 ("dlm: use rsbtbl as resource directory")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214020849.5505=
-90-1-xuehaolin@uniontech.com?part=3D2
+90-1-xuehaolin@uniontech.com?part=3D3
