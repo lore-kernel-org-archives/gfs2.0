@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797387383;
-	b=QJkwCKzBWE+dCBypYHq8sTyueQ/OCHhSqrOyC0WVl77GK3yYRP2OIbnGpSP+ZiIiSEtO
-	 SncmJHYQ7SFOmGheg8C0BsMivL0HkrO5yjfszSQAq6MqcT04rBM9lfhvTENpYcZpT9gPN
-	 jZVyyVtXfFf+6szTUbMKCRmDA1/EUApBgXGsCyixlFPlXKQRaxJhEVZlzeNQXDj9/67Le
-	 OSBhnbD4rFLwY1VuMxng7hBakoBXZCfGYnWiUcLFeaGstWxPFyZFhoj8QnafDiA8TFW6l
-	 BrdwgOGDf/1OffTks3AdnoQzzTdPBjAuIIwD1wDG7ENIvZHUDqk/xuEpAgmhjJEoaCw==
+	b=v0K/D2F1tj5H2qs57rQdjv9Tv/uL36/be2SsQuYMZYblfZEQho2APGIJJv8GzLXUUiqD
+	 W2Loyd/E4vhbMTE9EoSvleEwswmAcOMs0OCSnMHpBlGaAH7liItGhR3r0nf1VHpm+ftYx
+	 KC2ViDaxd9giQK9lySB3FyvVIatiMTSQ1bWZttnBOALlhsf9wybFGk1loWsb9e2UI5KiY
+	 Vi/8OHQQWhuhFAIrMEjP0wudYkIRG+WecPU4bjAnn60jC9njnopSB/1a70HdogdZIzkQt
+	 YEv262RYK8AXpBqZGQ8twdCDICVtZEuulcxrGEr2PrW1QuhEAZgfp2b7ewUms5Rpywg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797387383;
 	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=5gFktrJAzbz1nqAwHQ+F39ZSjEUs+kRmswoMH9LD8nE=;
-	b=JsnxLJ6rcXQA28t17GjwRUcI7/O9VBziorDJyD/JqqVdK1hAdOzHhPkCxksL8xjRIW/I
-	 Ym9d0Uh4x16kpEpTbn4SjLThDx8lE2Cp0duTSCvDqj0/s64l8jlEnpFJNQonkFdGyzQ0l
-	 wwkVjq6Old/m6K2IkH3ihuwemDf0CHaKOkX8IjtUWuXX0J78DwxH8qG14HCdXfUoWz27X
-	 ccAGw2uj/mqM+3ljnVGrPLYznNHJvuMQV0jSuLUDS7Tqtjh2e+LNv/CB45Mhw37GD+GHs
-	 25Q7ue9orxp86BY8o/OBXgTH4t5gjENo9BMUdN5OgazgTICuYV34/5/KnQAdQwz05ZA==
+	bh=e9JIAX6pRhLI9WEvcts08FPgJ+vd3dON1pWbvnit3zs=;
+	b=yTz1b5KX6emFruQPLMdeRWo5eMB6P+o45FVl8MZst9ZMzpwjAIWUwhFxQauo0IQAEVYM
+	 MZOMNDWUn36jsVWCRGfLTnTHICh5aMOrZiOd0P4ns4wvNvgs+/eDoyzXidSNdiyEvFkiF
+	 zZgVa3gcavjek/bAq+UuwI+/FSprDV3jmaVm/09tRPdsQL7eVYioVjwQhq82wVN4bIAfe
+	 1T2if8h942rFp3G0qT1Kdog4QmBcfhF33SnfCi6tHYiO5Cj7jLEgq2xbtLzFcS5Z43rlN
+	 M5xp3FfGRZhPZAW5cZ2wPnM3nsQauCzBlTVtHPYXVPqXMyYYhRs4cswrkArhnFxM6DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hygon.cn;
 	spf=pass smtp.mailfrom=hygon.cn;
 	arc=none smtp.remote-ip=101.204.27.37
 Received: from spam01.hygon.cn (unknown [101.204.27.37])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A5B66606A324
-	for <gfs2@lists.linux.dev>; Wed, 16 Dec 2026 02:16:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5B66606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B8B8F606A327
+	for <gfs2@lists.linux.dev>; Wed, 16 Dec 2026 02:16:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8B8F606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
 Received: from maildlp1.hygon.cn (unknown [127.0.0.1])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jpyFp3FgzzVbqZ;
-	Wed, 16 Dec 2026 10:16:14 +0800 (CST)
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jpyFs3FyvzTTKq;
+	Wed, 16 Dec 2026 10:16:17 +0800 (CST)
 Received: from maildlp1.hygon.cn (unknown [172.23.18.60])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jpyFl3GgpzTTKq;
-	Wed, 16 Dec 2026 10:16:11 +0800 (CST)
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jpyFr0lQ3zTTKq;
+	Wed, 16 Dec 2026 10:16:16 +0800 (CST)
 Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
-	by maildlp1.hygon.cn (Postfix) with ESMTPS id 25E3E1031;
-	Wed, 16 Dec 2026 10:16:06 +0800 (CST)
+	by maildlp1.hygon.cn (Postfix) with ESMTPS id C3DBF10721;
+	Wed, 16 Dec 2026 10:16:10 +0800 (CST)
 Received: from hsj-2U-Workstation.hygon.cn (172.19.24.226) by
  cncheex04.Hygon.cn (172.23.18.114) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.1544.36; Wed, 16 Dec 2026 10:16:10 +0800
+ 15.2.1544.36; Wed, 16 Dec 2026 10:16:14 +0800
 From: Huang Shijie <huangsj@hygon.cn>
 To: <viro@zeniv.linux.org.uk>, <brauner@kernel.org>, <jack@suse.cz>,
 	<hch@infradead.org>, <agruenba@redhat.com>, <axboe@kernel.dk>
@@ -52,9 +52,9 @@ CC: <gnoack@google.com>, <paul@paul-moore.com>, <jmorris@namei.org>,
 	<wangfengyu@hygon.cn>, <linux-fsdevel@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>, <linux-block@vger.kernel.org>,
 	<gfs2@lists.linux.dev>, Huang Shijie <huangsj@hygon.cn>
-Subject: [PATCH v6 1/5] vfs: add sb_inode_iter_next()
-Date: Wed, 16 Dec 2026 10:15:57 +0800
-Message-ID: <20261216021601.2270609-2-huangsj@hygon.cn>
+Subject: [PATCH v6 3/5] fs/drop_caches: convert drop_pagecache_sb() to sb_inode_iter
+Date: Wed, 16 Dec 2026 10:15:59 +0800
+Message-ID: <20261216021601.2270609-4-huangsj@hygon.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216021601.2270609-1-huangsj@hygon.cn>
 References: <20261216021601.2270609-1-huangsj@hygon.cn>
@@ -72,143 +72,81 @@ Content-Type: text/plain
 X-ClientProxiedBy: cncheex06.Hygon.cn (172.23.18.116) To cncheex04.Hygon.cn
  (172.23.18.114)
 
-Walking sb->s_inodes requires taking sb->s_inode_list_lock, grabbing a
-reference on the next inode, dropping the lock and then working on the
-inode.  That sequence is open coded in several places, each with its own
-subtleties around rescheduling and iput().
+Convert drop_pagecache_sb() to sb_inode_iter.
 
-Add struct sb_inode_iter, which the caller declares and owns, plus
-sb_inode_iter_next() to step through the list and sb_inode_iter_end() to
-release the last reference.
-
-As the cursor inode is referenced, it cannot be unlinked from sb->s_inodes,
-so the walk resumes from it after the caller has dropped the lock.
-
-Callers that need to filter inodes can provide iter->eligible,
-which is called with inode->i_lock held.
+No functional change.
 
 Signed-off-by: Huang Shijie <huangsj@hygon.cn>
 ---
- fs/super.c                     | 66 ++++++++++++++++++++++++++++++++++
- include/linux/fs/super_types.h | 16 +++++++++
- 2 files changed, 82 insertions(+)
+ fs/drop_caches.c | 40 ++++++++++++++++------------------------
+ 1 file changed, 16 insertions(+), 24 deletions(-)
 
-diff --git a/fs/super.c b/fs/super.c
-index c5a0658f7aaf..dbb12b40ed4e 100644
---- a/fs/super.c
-+++ b/fs/super.c
-@@ -168,12 +168,78 @@ static void super_wake(struct super_block *sb, unsigned int flag)
- 	 * waitqueue_active() check in wake_up_var() sees the waiter.
- 	 */
- 	smp_mb();
- 	wake_up_var(&sb->s_flags);
+diff --git a/fs/drop_caches.c b/fs/drop_caches.c
+index 28c5fb9c7357..d3d131fd3773 100644
+--- a/fs/drop_caches.c
++++ b/fs/drop_caches.c
+@@ -14,45 +14,37 @@
+ #include <linux/swap.h>
+ #include "internal.h"
+ 
+ /* A global variable is a bit ugly, but it keeps the code simple */
+ static int sysctl_drop_caches;
+ 
++static bool invalidate_inode_eligible(struct inode *inode, void *priv)
++{
++	/*
++	 * Skip inodes without pages, unless we need to reschedule: then take
++	 * one anyway so that a long scan of empty inodes cannot stall.
++	 */
++	return !mapping_empty(inode->i_mapping) || need_resched();
++}
++
+ static void drop_pagecache_sb(struct super_block *sb, void *unused)
+ {
+-	struct inode *inode, *toput_inode = NULL;
++	struct inode *inode;
++	struct sb_inode_iter iter = {
++		.sb		= sb,
++		.eligible	= invalidate_inode_eligible,
++	};
+ 
+ 	if (sb->s_bdi == &noop_backing_dev_info)
+ 		return;
+ 
+-	spin_lock(&sb->s_inode_list_lock);
+-	list_for_each_entry(inode, &sb->s_inodes, i_sb_list) {
+-		spin_lock(&inode->i_lock);
+-		/*
+-		 * We must skip inodes in unusual state. We may also skip
+-		 * inodes without pages but we deliberately won't in case
+-		 * we need to reschedule to avoid softlockups.
+-		 */
+-		if ((inode_state_read(inode) & (I_FREEING | I_WILL_FREE | I_NEW)) ||
+-		    (mapping_empty(inode->i_mapping) && !need_resched())) {
+-			spin_unlock(&inode->i_lock);
+-			continue;
+-		}
+-		__iget(inode);
+-		spin_unlock(&inode->i_lock);
+-		spin_unlock(&sb->s_inode_list_lock);
+-
++	while ((inode = sb_inode_iter_next(&iter))) {
+ 		invalidate_mapping_pages(inode->i_mapping, 0, -1);
+-		iput(toput_inode);
+-		toput_inode = inode;
+-
+ 		cond_resched();
+-		spin_lock(&sb->s_inode_list_lock);
+ 	}
+-	spin_unlock(&sb->s_inode_list_lock);
+-	iput(toput_inode);
++	sb_inode_iter_end(&iter);
  }
  
-+static bool sb_inode_iter_check(struct sb_inode_iter *iter, struct inode *inode)
-+{
-+	bool ret = false;
-+
-+	spin_lock(&inode->i_lock);
-+
-+	if (inode_state_read(inode) & (I_NEW | I_FREEING | I_WILL_FREE))
-+		goto out_unlock;
-+
-+	if (iter->eligible && !iter->eligible(inode, iter->priv))
-+		goto out_unlock;
-+
-+	__iget(inode);
-+	ret = true;
-+out_unlock:
-+	spin_unlock(&inode->i_lock);
-+	return ret;
-+}
-+
-+/**
-+ * sb_inode_iter_next - return the next inode of @iter->sb
-+ * @iter: iterator state
-+ *
-+ * The returned inode stays on sb->s_inodes for the next round
-+ * without holding sb->s_inode_list_lock, and has an increased reference
-+ * count.
-+ *
-+ * Return the next inode, or NULL once the walk is over.
-+ */
-+struct inode *sb_inode_iter_next(struct sb_inode_iter *iter)
-+{
-+	struct super_block *sb = iter->sb;
-+	struct inode *prev = iter->inode, *inode;
-+
-+	if (iter->done)
-+		return NULL;
-+
-+	spin_lock(&sb->s_inode_list_lock);
-+	VFS_WARN_ON_ONCE(prev && list_empty(&prev->i_sb_list));
-+	inode = list_prepare_entry(prev, &sb->s_inodes, i_sb_list);
-+	list_for_each_entry_continue(inode, &sb->s_inodes, i_sb_list) {
-+		if (!sb_inode_iter_check(iter, inode))
-+			continue;
-+
-+		spin_unlock(&sb->s_inode_list_lock);
-+		iter->inode = inode;
-+		iput(prev);
-+		return inode;
-+	}
-+	spin_unlock(&sb->s_inode_list_lock);
-+
-+	iter->inode = NULL;
-+	iter->done = true;
-+	iput(prev);
-+	return NULL;
-+}
-+EXPORT_SYMBOL_GPL(sb_inode_iter_next);
-+
-+void sb_inode_iter_end(struct sb_inode_iter *iter)
-+{
-+	iput(iter->inode);
-+	iter->inode = NULL;
-+	iter->done = true;
-+}
-+EXPORT_SYMBOL_GPL(sb_inode_iter_end);
-+
- /*
-  * One thing we have to be careful of with a per-sb shrinker is that we don't
-  * drop the last active reference to the superblock from within the shrinker.
-  * If that happens we could trigger unregistering the shrinker from within the
-  * shrinker path and that leads to deadlock on the shrinker_mutex. Hence we
-  * take a passive reference to the superblock to avoid this from occurring.
-diff --git a/include/linux/fs/super_types.h b/include/linux/fs/super_types.h
-index b09e8b208725..c835e463a34f 100644
---- a/include/linux/fs/super_types.h
-+++ b/include/linux/fs/super_types.h
-@@ -77,12 +77,28 @@ enum freeze_holder {
- 	FREEZE_HOLDER_KERNEL	= (1U << 0),
- 	FREEZE_HOLDER_USERSPACE	= (1U << 1),
- 	FREEZE_MAY_NEST		= (1U << 2),
- 	FREEZE_EXCL		= (1U << 3),
- };
- 
-+/* Caller-owned state for walking sb->s_inodes. */
-+struct sb_inode_iter {
-+	struct super_block	*sb;
-+	struct inode		*inode;
-+	bool			done;
-+	/*
-+	 * Called with inode->i_lock held, after the state checks and before
-+	 * taking a reference. Return false to skip the inode.
-+	 */
-+	bool			(*eligible)(struct inode *inode, void *priv);
-+	void			*priv;
-+};
-+
-+struct inode *sb_inode_iter_next(struct sb_inode_iter *iter);
-+void sb_inode_iter_end(struct sb_inode_iter *iter);
-+
- struct super_operations {
- 	struct inode *(*alloc_inode)(struct super_block *sb);
- 	void (*destroy_inode)(struct inode *inode);
- 	void (*free_inode)(struct inode *inode);
- 	void (*dirty_inode)(struct inode *inode, int flags);
- 	int (*write_inode)(struct inode *inode, struct writeback_control *wbc);
+ static int drop_caches_sysctl_handler(const struct ctl_table *table, int write,
+ 		void *buffer, size_t *length, loff_t *ppos)
+ {
+ 	int ret;
 -- 
 2.53.0
 
