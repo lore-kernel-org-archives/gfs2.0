@@ -1,59 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797395794;
-	b=mI/cQ0G8CiH/DIMAOGFYD/Yri43WifOL3YFCwC4fASAv008WvTwlnwdCwkfR9c0xssSO
-	 LPqNMeAX9EUGTL7lI0ysL/AoQ8CfulpdXwarA81qWAAOGxtFh75sNM6HSQHxcr+cFZYPp
-	 USjkqAAyYKaQiEOoRqe9CmndXyEmlhY8byrTGSr+IdNXtl5uTqjgiEUfHByvPpi+d80t3
-	 rg+NPwjQN8zYMkXhWmscicDfeU9F4AyXmof+WuH4MjdGEuSBXiRUe2y8hUQCzXVTXQQq7
-	 RC9q6YMUyv/SUehRSWe9LOq2RsMApNdZIEj7W7G2OS+lZL/DEh7Mc0MH/aAYkpanSPg==
+	t=1797401668;
+	b=w40TOuzatkOxlE8VlpPIadiLLDYtHqY/z2I+A7LJUaJvlv4rYvZ3tWO3QkS+MGIrBpuZ
+	 Zmcooxlnw2AkuRb1dODEOIDjtxbnoZpTqYS5WDcQViXqTIPniIdP+sDv6zlVFsg7ky4Oc
+	 UYnZFKlvjW5zhlPhlUqMp/nmBaUZNEbfEHepIBNNglwlov1Ajoe/AJR2+lRYkDgFzmcnM
+	 OJKXG//1NEGNnS1+FH6x3EjQpzzFaJOsnpl19hgNSQUKg8kwaLcNEQAYNkCn0FVI1yQJj
+	 BU1G7vRaq16w9ElgFZAvyzvntL+2mjBIDEZZkXPo9xWeadvYq7ky9Mcc1EoM9GT/9iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797395794;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=JDcRE5Y0raLpqlAte4+42ySHylquU79XdIZU2Xm3XTA=;
-	b=Y42Y4nIeBeYca6GX8YckU+fDn6VluNKytE/poBLaOQlGjTW7E9F7uB3gp7n/MqD+GL7O
-	 8Y9x10+hd41O+HGl+uztSNFBN+oIvQUYBz7ZNS5sPUkf4ogmIqDjbDXhDRQp6LZGW6vMt
-	 ErKRjjI5jyB1N/AdxGkFuimrr0d2TvjedDpNuNwMNGnXTSyn7cTuyjV04ynpJVqTysGLb
-	 k5rftruODKxf4WdyR9rBHZRhWQW6z04NKXNoPy6dbaNYId1c1f9e4FcfCMj+0ZP2W9uxE
-	 K8wTcqV3sZEoQSE5SjTdCh6AuObWwU+/elwQbgDSYjQeYPMwgxO+/L/EuMbddjxGgKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797401668;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=mpIB2cvyW/FhbJ/Fq+CAtMZLWD3kHx6w8zx/UYVx+aA=;
+	b=5sDVjT+ML0sS+EbInTkJnuoTbO8M9tgzUfsaLz6bqXAxp5ZiadamHLtkaNJYD4RtXlvZ
+	 WUhA8r3XIX5zQFUR6cjI7GaMMu6YA9Ojuv+Mw1IsryNtR0tpRwDm+Kpc4KUPxmVPKBO91
+	 Rg2Mfxlp1fM5lRmL3uQur7sLGtBGYcAlRubs7wuNmuXnqpJKXY5lVTLhstUrOeoahkNIV
+	 +WzrUrOxYRmUZ2YhYk09g4/3pKSygbJ9bEeGGLPFFSe+VxJZ19aA3pcz1PHIaygwqlImQ
+	 963fKtgzwmfdoNuVDNzQWV86NF++oiqG09umbQhmfDZvjqTc1yf7WuUK/34MIcTbyCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lm4Vzv9b;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15895606A331
-	for <gfs2@lists.linux.dev>; Wed, 16 Dec 2026 04:36:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15895606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lm4Vzv9b
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=JD
-	cRE5Y0raLpqlAte4+42ySHylquU79XdIZU2Xm3XTA=; b=lm4Vzv9bB8+vJgh2/e
-	UHZ6K7Bh6+HV5Fp7jJMMI89B1RBqF1BW+XwrVec/6r/j7K1CKYGk+YVHc9nSauU1
-	lpDjMmtrpA5y8tZCwZQWFvzy9kZw5HMyTxuSRGovPNAY0nJgPp/c+VPNx+CWZIWb
-	Au34tml0yNYk9E0mbCIu4Xt6U=
-Received: from DESKTOP-8BCJEBG (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgDn70VLFSJrs1_3MA--.39181S2;
-	Wed, 16 Dec 2026 12:36:28 +0800 (CST)
-From: Yi Lu <cod2643377464@163.com>
-To: Andreas Gruenbacher <agruenba@redhat.com>
-Cc: Yi Lu <amatri@whu.edu.cn>,
-	Jing Chen <chenjing@whu.edu.cn>,
-	Cong Wu <cnacwu@whu.edu.cn>,
-	Ruichao Liang <ruichao.liang@ntu.edu.sg>,
-	gfs2@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] gfs2: Annotate lockless gl_state heuristic read in fast_to_acquire()
-Date: Wed, 16 Dec 2026 12:36:29 +0800
-Message-ID: <20261216043629.1484-1-cod2643377464@163.com>
-X-Mailer: git-send-email 2.55.0.windows.2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 288FC606A31D;
+	Wed, 16 Dec 2026 06:14:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 288FC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id F2F2368D0D; Wed, 16 Dec 2026 07:14:23 +0100 (CET)
+Date: Wed, 16 Dec 2026 07:14:23 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Christoph Hellwig <hch@lst.de>, Jan Kara <jack@suse.cz>,
+	linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>, linux-btrfs@vger.kernel.org,
+	linux-ext4@vger.kernel.org,
+	Alexander Viro <viro@zeniv.linux.org.uk>, gfs2@lists.linux.dev,
+	ocfs2-devel@lists.linux.dev
+Subject: Re: [PATCH 5/9] fs: copy fiemap extents to userspace after
+ ->fiemap() returned
+Message-ID: <20261216061423.GB19999@lst.de>
+References: <20261214-work-fiemap-kbuf-v1-0-f7b64765130b@kernel.org> <20261214-work-fiemap-kbuf-v1-5-f7b64765130b@kernel.org> <20261215080337.GC26944@lst.de> <20261215-losging-dielenboden-blumen-d3471c9c0552@brauner>
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -63,54 +52,53 @@ List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgDn70VLFSJrs1_3MA--.39181S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Aw4Uuw45uFy5JFWxJw1kKrg_yoW8AF1rp3
-	WfKFsrtFWDGry0v3yvv3ySvFsYga15CF1UtrZYkwnrZFs8JrySkry3tF9rJan0y393uFW8
-	Za1ayrZ3JrZ0qw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jsNVkUUUUU=
-X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC0Qy7qWsiFUwAuAAA3n
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215-losging-dielenboden-blumen-d3471c9c0552@brauner>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-From: Yi Lu <amatri@whu.edu.cn>
+On Tue, Dec 15, 2026 at 02:03:42PM +0100, Christian Brauner wrote:
+> I don't think that works:
+> 
+> * xfs has a per-inode extent count but ext4, btrfs, f2fs, gfs2, ocfs2
+>   and nilfs2 don't. So most filesystems have nothing to size the buffer
+>   with.
 
-fast_to_acquire() is an unlocked first-pass heuristic in
-gfs2_inplace_reserve() that checks whether a resource group glock is
-cached and uncontended before acquiring it via gfs2_glock_nq_init().
+Interesting.  I wonder why everyone is missing out these optimizations.
 
-While list_empty(&gl->gl_holders) and test_bit() already use marked
-accesses, gl->gl_state is a 2-bit bitfield protected by
-gl->gl_lockref.lock and cannot be wrapped in READ_ONCE(). Reading it
-without gl_lockref.lock while another CPU updates the glock state word
-triggers a KCSAN data-race report.
+> * Whoever can write to the file controls the count. Punch every other
+>   block and you've got millions of extents. So we need a cap anyway and
+>   with a cap we need to continue behind the last extent anyway.
 
-Wrap the unlocked gl->gl_state check in data_race(), as an occasional
-stale heuristic read only causes the first pass to skip or try the
-resource group before gfs2_glock_nq_init() serializes properly.
+Yeah, but how is thi relevant?
 
-Fixes: 0e27c18c30f6 ("GFS2: Set of distributed preferences for rgrps")
-Reported-by: Jing Chen <chenjing@whu.edu.cn>
-Reported-by: Cong Wu <cnacwu@whu.edu.cn>
-Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
-Signed-off-by: Yi Lu <amatri@whu.edu.cn>
----
- fs/gfs2/rgrp.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> * Keeping the copy in ->fiemap() means every filesystem has to drop its
+>   locks before copying on its own again. For iomap the filesystem takes
+>   its lock around iomap_fiemap() so iomap_fiemap() can't do it for them.
+>   That's how we ended up with three different workarounds in btrfs,
+>   ocfs2 and gfs2.
 
-diff --git a/fs/gfs2/rgrp.c b/fs/gfs2/rgrp.c
-index 3ac751e..a9db0de 100644
---- a/fs/gfs2/rgrp.c
-+++ b/fs/gfs2/rgrp.c
-@@ -2023,7 +2023,9 @@ static inline int fast_to_acquire(struct gfs2_rgrpd *rgd)
- {
- 	struct gfs2_glock *gl = rgd->rd_gl;
- 
--	if (gl->gl_state != LM_ST_UNLOCKED && list_empty(&gl->gl_holders) &&
-+	/* Lockless heuristic; gfs2_glock_nq_init() serializes acquisition. */
-+	if (data_race(gl->gl_state != LM_ST_UNLOCKED) &&
-+	    list_empty(&gl->gl_holders) &&
- 	    !test_bit(GLF_DEMOTE_IN_PROGRESS, &gl->gl_flags) &&
- 	    !test_bit(GLF_DEMOTE, &gl->gl_flags))
- 		return 1;
--- 
-2.55.0.windows.2
+True.
 
+> The page isn't large either.
+
+I'm not sure what you're trying to say here.  The PAGE is as large
+as the architecture defines it.
+
+> btrfs has allocated one for every fiemap
+> call since 978b63f7464a ("btrfs: fix race when detecting delalloc
+> ranges during fiemap").
+
+btrfs usually isn't really the poster child for highly optimized
+implementations :)
+
+> And 73 extents per pass isn't slow. Mapping
+> 100000 extents is 6% faster on ext4 and 12% faster on xfs than mainline
+> because it's one copy_to_user() per page instead of one per extent. The
+> exception is btrfs on files shared with a snapshot because it sets up
+> its backref cache again for every call. I'll let btrfs keep that across
+> calls in v2.
+
+I'm all for optimizing the user copy overhead, which with SMAP and
+co indeed has a high per-call overhead now.  But it is sad to drop the
+other easy optimizations isntead.
