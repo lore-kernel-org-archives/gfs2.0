@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797387383;
-	b=NjECSgwOAVDcaBJtspVhdmBTOPJLnMi/h2B41DKtX31UKsIiJjzY3RGnFFOleadBjDgW
-	 ej8TfuLxGRPU+dxjSn3FpMYxn4B0StSUOXc2+wjFTKP2Uo1mbBswRuAp6koli/snNvxQ0
-	 co7c26TRoo9G6MXFN7EeavW7Q2Bo1f8edKMj/4q/Txo/DzMqK9kEh7yozI1HIyILIBwjp
-	 g/FhIdzCqyF47O5yGv7hZD6iQnUj5iZS4ewTXQfEcdWJeQ2cE27D5OXuWd3hdYigbYgBH
-	 HDyJ3ekPUuNdDN8wh5Ga4lYkulMA3nOk6Rqrdaw0GDRG1xznDQRWIQ+RkCBTYVe+0pA==
+	b=QJkwCKzBWE+dCBypYHq8sTyueQ/OCHhSqrOyC0WVl77GK3yYRP2OIbnGpSP+ZiIiSEtO
+	 SncmJHYQ7SFOmGheg8C0BsMivL0HkrO5yjfszSQAq6MqcT04rBM9lfhvTENpYcZpT9gPN
+	 jZVyyVtXfFf+6szTUbMKCRmDA1/EUApBgXGsCyixlFPlXKQRaxJhEVZlzeNQXDj9/67Le
+	 OSBhnbD4rFLwY1VuMxng7hBakoBXZCfGYnWiUcLFeaGstWxPFyZFhoj8QnafDiA8TFW6l
+	 BrdwgOGDf/1OffTks3AdnoQzzTdPBjAuIIwD1wDG7ENIvZHUDqk/xuEpAgmhjJEoaCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797387383;
 	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=ehQeMh+UqYy7uIg0L4ebE7kH0a7Qux9OZnXiAzQQqe4=;
-	b=drQeaj176S/szT1gVSfjRi4dDaU3kf1d9xDwvp9ayW5K4fDasLIi4HzgaeqQK1F7OeG0
-	 K3Nq/SBiE3EBXhZ/2E5sjQiy4mGQc481Gu60R2TBmu9XVJulgh0S62ALm1sRPKUjGUGPj
-	 U/4YAt7lVaOJFLyXGVUFCp360zU0oAGBe2ImNuqV/zbXyzooK70gn8xW3ctO/gHfMc4R9
-	 HIF1V9QBu7ioQHjfxCs4WrkzGjlWmwOLU/DIHL37L3O9d3k9gVw7Sx/dtGdYCsmPm/ZNE
-	 Gg3QOs4VsLLLr4deG90fOYIGFG5gsrCsUM6KoU8WbWA0iXenM1W3p1jtIdXy2zxqtSA==
+	bh=5gFktrJAzbz1nqAwHQ+F39ZSjEUs+kRmswoMH9LD8nE=;
+	b=JsnxLJ6rcXQA28t17GjwRUcI7/O9VBziorDJyD/JqqVdK1hAdOzHhPkCxksL8xjRIW/I
+	 Ym9d0Uh4x16kpEpTbn4SjLThDx8lE2Cp0duTSCvDqj0/s64l8jlEnpFJNQonkFdGyzQ0l
+	 wwkVjq6Old/m6K2IkH3ihuwemDf0CHaKOkX8IjtUWuXX0J78DwxH8qG14HCdXfUoWz27X
+	 ccAGw2uj/mqM+3ljnVGrPLYznNHJvuMQV0jSuLUDS7Tqtjh2e+LNv/CB45Mhw37GD+GHs
+	 25Q7ue9orxp86BY8o/OBXgTH4t5gjENo9BMUdN5OgazgTICuYV34/5/KnQAdQwz05ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hygon.cn;
 	spf=pass smtp.mailfrom=hygon.cn;
 	arc=none smtp.remote-ip=101.204.27.37
 Received: from spam01.hygon.cn (unknown [101.204.27.37])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A5A98606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A5B66606A324
 	for <gfs2@lists.linux.dev>; Wed, 16 Dec 2026 02:16:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5A98606A322
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5B66606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
-Received: from maildlp2.hygon.cn (unknown [127.0.0.1])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jpyFp3FsbzTTKy;
+Received: from maildlp1.hygon.cn (unknown [127.0.0.1])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jpyFp3FgzzVbqZ;
 	Wed, 16 Dec 2026 10:16:14 +0800 (CST)
-Received: from maildlp2.hygon.cn (unknown [172.23.18.61])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jpyFn5km5zVbqZ;
-	Wed, 16 Dec 2026 10:16:13 +0800 (CST)
+Received: from maildlp1.hygon.cn (unknown [172.23.18.60])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jpyFl3GgpzTTKq;
+	Wed, 16 Dec 2026 10:16:11 +0800 (CST)
 Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
-	by maildlp2.hygon.cn (Postfix) with ESMTPS id 5414631FA171;
-	Wed, 16 Dec 2026 10:14:25 +0800 (CST)
+	by maildlp1.hygon.cn (Postfix) with ESMTPS id 25E3E1031;
+	Wed, 16 Dec 2026 10:16:06 +0800 (CST)
 Received: from hsj-2U-Workstation.hygon.cn (172.19.24.226) by
  cncheex04.Hygon.cn (172.23.18.114) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.1544.36; Wed, 16 Dec 2026 10:16:12 +0800
+ 15.2.1544.36; Wed, 16 Dec 2026 10:16:10 +0800
 From: Huang Shijie <huangsj@hygon.cn>
 To: <viro@zeniv.linux.org.uk>, <brauner@kernel.org>, <jack@suse.cz>,
 	<hch@infradead.org>, <agruenba@redhat.com>, <axboe@kernel.dk>
@@ -52,9 +52,9 @@ CC: <gnoack@google.com>, <paul@paul-moore.com>, <jmorris@namei.org>,
 	<wangfengyu@hygon.cn>, <linux-fsdevel@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>, <linux-block@vger.kernel.org>,
 	<gfs2@lists.linux.dev>, Huang Shijie <huangsj@hygon.cn>
-Subject: [PATCH v6 2/5] block: convert sync_bdevs() to sb_inode_iter
-Date: Wed, 16 Dec 2026 10:15:58 +0800
-Message-ID: <20261216021601.2270609-3-huangsj@hygon.cn>
+Subject: [PATCH v6 1/5] vfs: add sb_inode_iter_next()
+Date: Wed, 16 Dec 2026 10:15:57 +0800
+Message-ID: <20261216021601.2270609-2-huangsj@hygon.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216021601.2270609-1-huangsj@hygon.cn>
 References: <20261216021601.2270609-1-huangsj@hygon.cn>
@@ -72,101 +72,143 @@ Content-Type: text/plain
 X-ClientProxiedBy: cncheex06.Hygon.cn (172.23.18.116) To cncheex04.Hygon.cn
  (172.23.18.114)
 
-Convert sync_bdevs() to sb_inode_iter.
-No functional change.
+Walking sb->s_inodes requires taking sb->s_inode_list_lock, grabbing a
+reference on the next inode, dropping the lock and then working on the
+inode.  That sequence is open coded in several places, each with its own
+subtleties around rescheduling and iput().
+
+Add struct sb_inode_iter, which the caller declares and owns, plus
+sb_inode_iter_next() to step through the list and sb_inode_iter_end() to
+release the last reference.
+
+As the cursor inode is referenced, it cannot be unlinked from sb->s_inodes,
+so the walk resumes from it after the caller has dropped the lock.
+
+Callers that need to filter inodes can provide iter->eligible,
+which is called with inode->i_lock held.
 
 Signed-off-by: Huang Shijie <huangsj@hygon.cn>
 ---
- block/bdev.c | 47 ++++++++++++++---------------------------------
- 1 file changed, 14 insertions(+), 33 deletions(-)
+ fs/super.c                     | 66 ++++++++++++++++++++++++++++++++++
+ include/linux/fs/super_types.h | 16 +++++++++
+ 2 files changed, 82 insertions(+)
 
-diff --git a/block/bdev.c b/block/bdev.c
-index c9a3d7832c42..7d35e142ebb1 100644
---- a/block/bdev.c
-+++ b/block/bdev.c
-@@ -1333,50 +1333,34 @@ void bdev_mark_dead(struct block_device *bdev, bool surprise)
-  * that needs this for historical reasons. For example, the DASD driver has
-  * historically had a shutdown to offline mode that doesn't actually remove the
-  * gendisk that otherwise looks a lot like a safe device removal.
-  */
- EXPORT_SYMBOL_GPL(bdev_mark_dead);
- 
-+static bool sync_bdev_eligible(struct inode *inode, void *priv)
-+{
-+	return inode->i_mapping->nrpages != 0;
-+}
-+
- void sync_bdevs(bool wait)
- {
--	struct inode *inode, *old_inode = NULL;
-+	struct inode *inode;
-+	struct sb_inode_iter iter = {
-+		.sb		= blockdev_superblock,
-+		.eligible	= sync_bdev_eligible,
-+	};
- 
--	spin_lock(&blockdev_superblock->s_inode_list_lock);
--	list_for_each_entry(inode, &blockdev_superblock->s_inodes, i_sb_list) {
--		struct address_space *mapping = inode->i_mapping;
--		struct block_device *bdev;
--
--		spin_lock(&inode->i_lock);
--		if (inode_state_read(inode) & (I_FREEING | I_WILL_FREE | I_NEW) ||
--		    mapping->nrpages == 0) {
--			spin_unlock(&inode->i_lock);
--			continue;
--		}
--		__iget(inode);
--		spin_unlock(&inode->i_lock);
--		spin_unlock(&blockdev_superblock->s_inode_list_lock);
--		/*
--		 * We hold a reference to 'inode' so it couldn't have been
--		 * removed from s_inodes list while we dropped the
--		 * s_inode_list_lock  We cannot iput the inode now as we can
--		 * be holding the last reference and we cannot iput it under
--		 * s_inode_list_lock. So we keep the reference and iput it
--		 * later.
--		 */
--		iput(old_inode);
--		old_inode = inode;
--		bdev = I_BDEV(inode);
-+	while ((inode = sb_inode_iter_next(&iter))) {
-+		struct block_device *bdev = I_BDEV(inode);
- 
- 		/*
- 		 * The inode does not keep the gendisk of a partition alive, the
- 		 * device does.
- 		 */
--		if (!kobject_get_unless_zero(&bdev->bd_device.kobj)) {
--			spin_lock(&blockdev_superblock->s_inode_list_lock);
-+		if (!kobject_get_unless_zero(&bdev->bd_device.kobj))
- 			continue;
--		}
- 
- 		mutex_lock(&bdev->bd_disk->open_mutex);
- 		if (!atomic_read(&bdev->bd_openers)) {
- 			; /* skip */
- 		} else if (wait) {
- 			/*
-@@ -1388,17 +1372,14 @@ void sync_bdevs(bool wait)
- 			filemap_fdatawait_keep_errors(inode->i_mapping);
- 		} else {
- 			filemap_fdatawrite(inode->i_mapping);
- 		}
- 		mutex_unlock(&bdev->bd_disk->open_mutex);
- 		put_device(&bdev->bd_device);
--
--		spin_lock(&blockdev_superblock->s_inode_list_lock);
- 	}
--	spin_unlock(&blockdev_superblock->s_inode_list_lock);
--	iput(old_inode);
-+	sb_inode_iter_end(&iter);
+diff --git a/fs/super.c b/fs/super.c
+index c5a0658f7aaf..dbb12b40ed4e 100644
+--- a/fs/super.c
++++ b/fs/super.c
+@@ -168,12 +168,78 @@ static void super_wake(struct super_block *sb, unsigned int flag)
+ 	 * waitqueue_active() check in wake_up_var() sees the waiter.
+ 	 */
+ 	smp_mb();
+ 	wake_up_var(&sb->s_flags);
  }
  
++static bool sb_inode_iter_check(struct sb_inode_iter *iter, struct inode *inode)
++{
++	bool ret = false;
++
++	spin_lock(&inode->i_lock);
++
++	if (inode_state_read(inode) & (I_NEW | I_FREEING | I_WILL_FREE))
++		goto out_unlock;
++
++	if (iter->eligible && !iter->eligible(inode, iter->priv))
++		goto out_unlock;
++
++	__iget(inode);
++	ret = true;
++out_unlock:
++	spin_unlock(&inode->i_lock);
++	return ret;
++}
++
++/**
++ * sb_inode_iter_next - return the next inode of @iter->sb
++ * @iter: iterator state
++ *
++ * The returned inode stays on sb->s_inodes for the next round
++ * without holding sb->s_inode_list_lock, and has an increased reference
++ * count.
++ *
++ * Return the next inode, or NULL once the walk is over.
++ */
++struct inode *sb_inode_iter_next(struct sb_inode_iter *iter)
++{
++	struct super_block *sb = iter->sb;
++	struct inode *prev = iter->inode, *inode;
++
++	if (iter->done)
++		return NULL;
++
++	spin_lock(&sb->s_inode_list_lock);
++	VFS_WARN_ON_ONCE(prev && list_empty(&prev->i_sb_list));
++	inode = list_prepare_entry(prev, &sb->s_inodes, i_sb_list);
++	list_for_each_entry_continue(inode, &sb->s_inodes, i_sb_list) {
++		if (!sb_inode_iter_check(iter, inode))
++			continue;
++
++		spin_unlock(&sb->s_inode_list_lock);
++		iter->inode = inode;
++		iput(prev);
++		return inode;
++	}
++	spin_unlock(&sb->s_inode_list_lock);
++
++	iter->inode = NULL;
++	iter->done = true;
++	iput(prev);
++	return NULL;
++}
++EXPORT_SYMBOL_GPL(sb_inode_iter_next);
++
++void sb_inode_iter_end(struct sb_inode_iter *iter)
++{
++	iput(iter->inode);
++	iter->inode = NULL;
++	iter->done = true;
++}
++EXPORT_SYMBOL_GPL(sb_inode_iter_end);
++
  /*
-  * Handle STATX_{DIOALIGN, WRITE_ATOMIC} for block devices.
-  */
- void bdev_statx(const struct path *path, struct kstat *stat, u32 request_mask)
+  * One thing we have to be careful of with a per-sb shrinker is that we don't
+  * drop the last active reference to the superblock from within the shrinker.
+  * If that happens we could trigger unregistering the shrinker from within the
+  * shrinker path and that leads to deadlock on the shrinker_mutex. Hence we
+  * take a passive reference to the superblock to avoid this from occurring.
+diff --git a/include/linux/fs/super_types.h b/include/linux/fs/super_types.h
+index b09e8b208725..c835e463a34f 100644
+--- a/include/linux/fs/super_types.h
++++ b/include/linux/fs/super_types.h
+@@ -77,12 +77,28 @@ enum freeze_holder {
+ 	FREEZE_HOLDER_KERNEL	= (1U << 0),
+ 	FREEZE_HOLDER_USERSPACE	= (1U << 1),
+ 	FREEZE_MAY_NEST		= (1U << 2),
+ 	FREEZE_EXCL		= (1U << 3),
+ };
+ 
++/* Caller-owned state for walking sb->s_inodes. */
++struct sb_inode_iter {
++	struct super_block	*sb;
++	struct inode		*inode;
++	bool			done;
++	/*
++	 * Called with inode->i_lock held, after the state checks and before
++	 * taking a reference. Return false to skip the inode.
++	 */
++	bool			(*eligible)(struct inode *inode, void *priv);
++	void			*priv;
++};
++
++struct inode *sb_inode_iter_next(struct sb_inode_iter *iter);
++void sb_inode_iter_end(struct sb_inode_iter *iter);
++
+ struct super_operations {
+ 	struct inode *(*alloc_inode)(struct super_block *sb);
+ 	void (*destroy_inode)(struct inode *inode);
+ 	void (*free_inode)(struct inode *inode);
+ 	void (*dirty_inode)(struct inode *inode, int flags);
+ 	int (*write_inode)(struct inode *inode, struct writeback_control *wbc);
 -- 
 2.53.0
 
