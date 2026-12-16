@@ -1,63 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797387387;
-	b=agZdsG8yhqIP17D2Rr6Cjvy7RLh+9OqIjngx62HvFzB/TVm4ZmGx0p/9SqpvWveLjojy
-	 WZfcWyNELLq3y9NfEfOgbVPI+009OlYo3aEFxagmhoTpiQw3CqFmqqtc3Sped1XkIgRAC
-	 QU7droxLUDyDdHoJVGSesiCaIUt6cAgkw0zSoQoaZD9O6RdfG3ashs2E5pph5AWWQ7jD2
-	 3XCNZ5lBPFCwi5owoni10x01CxeEVuEdtcSrdy9Ab7JDqXdq6usWryXQizfQChCEVnC5z
-	 uldyl4zNimSPAzp0Ko0LpZriaB50Cv89NlriCTI+a4JYCHAIuqQfh3sbEDiw5FfwptA==
+	t=1797393152;
+	b=pcg7Q2yjJ0tlMeXMbAhzuEwX3j8mHDGtQiMV7cM2MA23o8cA6UV89MHIkvYjnGaJZkGr
+	 b7c116cTKkZfI6A5uQhhpkcKF+F/72jmu1IY7pD/CQy2beIh1sSbKPR5/oJOzbSpsEDzJ
+	 iO/CJOym8PxQX4tgLg1ocLhGP4vKoHhyjgZ3hhR3+LhDXWT7Zy9dLbHXD6KPrgGvuQ9kX
+	 ykTcZeP8zk64oqWMI+Nuz8irR95N71+AiDJmepsZLHj63rxaV+vTKuixb/yuRlobMKtK2
+	 E/zZJEUQwKtDG16mp6kCjvqaQTyvN/GkTAoTFe69sdulRyk9+5e8BELYPcvOR/BXYIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797387387;
-	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=V1eSDjKerFepyp0FOD0KNbQ5LcbjGcHDeUk8aHrWC4U=;
-	b=ZCVVnLImZxb26LclZBKnyytVbwcdjRLX8UU+KjJ/5J/DXusLC8wsn0ngJ2/SpFcl9Kp9
-	 q48B9r6tH4vMF72yPqbzENrME7UBis+5+L9niZu33cxgtef8VBqQLIpVqWHQesRDZkVkb
-	 7EeBRdQNWT4J9zQRwjd8f7Ns0ouAtEMdQlj9cURBP2cQXfAT84TB5YYkIIfj5yWjnVsWt
-	 JyWt6cxDSj4fGsHoGh8tHw80eXNpjVkU5XrHTGTcn2bTWBVAuj6O33CxLZDXLqUzuWFgw
-	 n8axC8d23G4hEeP36Ms0qgmkZ70a3W3Euu88iNHwsAQwpvWrGh1BjIR/fH6aBAkz2yQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797393152;
+	h=DMARC-Filter:DKIM-Signature:Date:User-Agent:From:In-Reply-To:To:Cc:
+	 Subject:X-Original-From:References:X-Lms-Return-Path:Content-Type:
+	 Message-Id:Mime-Version:Content-Transfer-Encoding;
+	bh=BUVJ9C2ieTYTL/Zixn11lH+f4ym+0dtnCKisZkPLjmE=;
+	b=gGL5yroyWsnOf1mqGfvPlboJ8TLYGoxEY6Lnj0exgcCiU9wu7swLlQBXnnPLGLCUVk8T
+	 yVy9gLTDhRpVLNnGzo8xgdyXz4Ssz/Cq7kQBlSXz1oUe/J6Wqlxmxs6PzyG6xzTxgvO3f
+	 f9NCPZUNxXgq0VhpmPLgIBnpPS44hICOKklPRedaN+cy1zq/61kocYXBa33a4Hn4bnPLP
+	 XBrObZvLcAWU78eEKhuP1eXGlsx+z85Y0uCnsdwoa7oqTXyzEjdCvc39L//YIuvL1OSJ8
+	 pRMx0KEiH9f8iTCDsLPMd9Lx6FZvA0WQpvJO/n3qSxn3MC/p2O4/YczLLpzWXHRaRAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hygon.cn;
-	spf=pass smtp.mailfrom=hygon.cn;
-	arc=none smtp.remote-ip=101.204.27.37
-Received: from spam01.hygon.cn (unknown [101.204.27.37])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D2DC2606A326
-	for <gfs2@lists.linux.dev>; Wed, 16 Dec 2026 02:16:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2DC2606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
-Received: from maildlp1.hygon.cn (unknown [127.0.0.1])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jpyFz3G1DzTTKx;
-	Wed, 16 Dec 2026 10:16:23 +0800 (CST)
-Received: from maildlp1.hygon.cn (unknown [172.23.18.60])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jpyFx5DQzzTTKx;
-	Wed, 16 Dec 2026 10:16:21 +0800 (CST)
-Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
-	by maildlp1.hygon.cn (Postfix) with ESMTPS id 69B3910721;
-	Wed, 16 Dec 2026 10:16:16 +0800 (CST)
-Received: from hsj-2U-Workstation.hygon.cn (172.19.24.226) by
- cncheex04.Hygon.cn (172.23.18.114) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.1544.36; Wed, 16 Dec 2026 10:16:19 +0800
-From: Huang Shijie <huangsj@hygon.cn>
-To: <viro@zeniv.linux.org.uk>, <brauner@kernel.org>, <jack@suse.cz>,
-	<hch@infradead.org>, <agruenba@redhat.com>, <axboe@kernel.dk>
-CC: <gnoack@google.com>, <paul@paul-moore.com>, <jmorris@namei.org>,
-	<serge@hallyn.com>, <legion@kernel.org>, <aleksa@amutable.com>,
-	<libaokun@linux.alibaba.com>, <ebiggers@kernel.org>, <djwong@kernel.org>,
-	<sandeen@redhat.com>, <zhongyuan@hygon.cn>, <fangbaoshun@hygon.cn>,
-	<yingzhiwei@hygon.cn>, <wujianyong@hygon.cn>, <shijie8@gmail.com>,
-	<wangfengyu@hygon.cn>, <linux-fsdevel@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-block@vger.kernel.org>,
-	<gfs2@lists.linux.dev>, Huang Shijie <huangsj@hygon.cn>
-Subject: [PATCH v6 5/5] gfs2: convert gfs2_evict_inodes() to sb_inode_iter
-Date: Wed, 16 Dec 2026 10:16:01 +0800
-Message-ID: <20261216021601.2270609-6-huangsj@hygon.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216021601.2270609-1-huangsj@hygon.cn>
-References: <20261216021601.2270609-1-huangsj@hygon.cn>
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=AVN38+TH;
+	arc=none smtp.remote-ip=209.127.230.114
+Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6C50606A31D
+	for <gfs2@lists.linux.dev>; Wed, 16 Dec 2026 03:52:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6C50606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=AVN38+TH
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797393146; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=BUVJ9C2ieTYTL/Zixn11lH+f4ym+0dtnCKisZkPLjmE=;
+ b=AVN38+THtmRWfa6rse+SKxdg+7/6MQT9KFJvXUU+5xWpMk9W+KE1DnJLfCN+il2zyrOucD
+ o2QFxr+UiC3C86uM5scfj/8YjLgYPpdybQ98DLSeCdjrE/L7CYbBetzSUjuDSd+8jm7ux1
+ 5LwtTl0Vlsfo1hjwSeZtRBTmeyMl2jui+XvFtA+dP5Lt7GcKi/NY01wEHrqrDXx4Fj54RW
+ Naq3o0KaHHUML6oU8N05iMblDmY0JEgmR9vw2/iT8yNj0dT3TID1BJA9dYtRhdfiobNDJc
+ T1ka1k+dx82o9QaAW3EF/gjWCX62e9rKKFFZ/PFSnQ2zcGFqiXuh36/saEwfGA==
+Date: Wed, 16 Dec 2026 11:52:13 +0800
+User-Agent: Mozilla Thunderbird
+From: "jiacheng" <jiacheng.98@bytedance.com>
+In-Reply-To: <e1bce40f-b8bf-4791-a906-a7f2cbfceb9a@acm.org>
+To: "Bart Van Assche" <bvanassche@acm.org>, <gfs2@lists.linux.dev>, 
+	<linux-block@vger.kernel.org>
+Cc: "Andreas Gruenbacher" <agruenba@redhat.com>, 
+	"Jens Axboe" <axboe@kernel.dk>, "Tejun Heo" <tj@kernel.org>
+Subject: Re: [BUG] KASAN: slab-use-after-free in bio_associate_blkg_from_css
+X-Original-From: jiacheng <jiacheng.98@bytedance.com>
+References: <09ee2717-ed87-49d9-8ebf-9d8c5587b13f@bytedance.com> <e1bce40f-b8bf-4791-a906-a7f2cbfceb9a@acm.org>
+X-Lms-Return-Path: <lba+26b220af8+0dc1ea+lists.linux.dev+jiacheng.98@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+Message-Id: <55e85f0e-9fc7-4aa8-a389-f365243d3ee1@bytedance.com>
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -66,76 +65,198 @@ List-Subscribe: <mailto:gfs2+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: cncheex06.Hygon.cn (172.23.18.116) To cncheex04.Hygon.cn
- (172.23.18.114)
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 
-Convert gfs2_evict_inodes to sb_inode_iter.
+Hi Bart,
 
-The original code also handed out an inode which was already being
-torn down when need_resched() was set. That is not preserved: taking a
-reference on an I_FREEING inode whose count has already reached zero
-lets a second iput() run on it once the reference is dropped again.
+Thanks for taking a look. I agree that the issue appears to be in GFS2=E2=
+=80=99s=20
+cleanup after a failed mount.
 
-Signed-off-by: Huang Shijie <huangsj@hygon.cn>
----
- fs/gfs2/ops_fstype.c | 29 +++++++++--------------------
- 1 file changed, 9 insertions(+), 20 deletions(-)
+I=E2=80=99ll report this to the GFS2 maintainers and include a link to this=
+=20
+discussion.
 
-diff --git a/fs/gfs2/ops_fstype.c b/fs/gfs2/ops_fstype.c
-index 6ec47376aecf..b31271acb340 100644
---- a/fs/gfs2/ops_fstype.c
-+++ b/fs/gfs2/ops_fstype.c
-@@ -1736,37 +1736,26 @@ static int gfs2_meta_init_fs_context(struct fs_context *fc)
-  * version of evict_inodes() avoids that.
-  *
-  * Modeled after drop_pagecache_sb().
-  */
- static void gfs2_evict_inodes(struct super_block *sb)
- {
--	struct inode *inode, *toput_inode = NULL;
- 	struct gfs2_sbd *sdp = sb->s_fs_info;
-+	struct sb_inode_iter iter = {
-+		.sb = sb,
-+	};
- 
- 	set_bit(SDF_EVICTING, &sdp->sd_flags);
- 
--	spin_lock(&sb->s_inode_list_lock);
--	list_for_each_entry(inode, &sb->s_inodes, i_sb_list) {
--		spin_lock(&inode->i_lock);
--		if ((inode_state_read(inode) & (I_FREEING | I_WILL_FREE | I_NEW)) &&
--		    !need_resched()) {
--			spin_unlock(&inode->i_lock);
--			continue;
--		}
--		__iget(inode);
--		spin_unlock(&inode->i_lock);
--		spin_unlock(&sb->s_inode_list_lock);
--
--		iput(toput_inode);
--		toput_inode = inode;
--
-+	/*
-+	 * Nothing to do with each inode: we only want to bounce it through
-+	 * iput() so that it is evicted while the list lock is dropped.
-+	 */
-+	while (sb_inode_iter_next(&iter))
- 		cond_resched();
--		spin_lock(&sb->s_inode_list_lock);
--	}
--	spin_unlock(&sb->s_inode_list_lock);
--	iput(toput_inode);
-+	sb_inode_iter_end(&iter);
- }
- 
- static void gfs2_kill_sb(struct super_block *sb)
- {
- 	struct gfs2_sbd *sdp = sb->s_fs_info;
- 
--- 
-2.53.0
+Best,
+
+Jiacheng
 
 
+On 12/16/26 2:50 AM, Bart Van Assche wrote:
+> On 12/14/26 11:56 PM, jiacheng wrote:
+>> My understanding is that GFS2 metadata I/O can still reach an
+>> old buffer_head->b_bdev after the corresponding loop block device has
+>> passed the loop removal checks. The block_device object is then=20
+>> reclaimed
+>> through the RCU/device release path. When bio_init() associates the new
+>> bio with a blkcg, blkg_tryget_closest() dereferences
+>> bio->bi_bdev->bd_queue and accesses the freed bdev_cache object.
+>>
+>> Therefore, this appears to be a block_device lifetime issue exposed by
+>> the interaction between GFS2 mount failure/cleanup and loop-device
+>> removal, rather than an isolated blk-cgroup problem.
+>
+> I do not agree. My opinion is that the root cause is in the GFS2
+> filesystem. Please report this issue to the GFS2 maintainers.
+>
+> Thanks,
+>
+> Bart.
+>
+> The opinion of an LLM about the root cause of this issue:
+> -------------------------------------------------------------------------
+> This is not a race between loop_control_remove() and an active mount,=20
+> nor a
+> blk-cgroup bug. setup_bdev_super() holds an open bdev_file that pins
+> bd_openers, BD_INODE(bdev), and bdev->bd_device.kobj, so=20
+> LOOP_CTL_REMOVE cannot
+> free the current mount's block_device.
+>
+> Instead, this is a three-part bug across GFS2, mm/truncate.c, and GFS2's
+> constructor-backed glock slab cache that carries a buffer_head=20
+> referencing a
+> previous failed mount's freed block_device into a subsequent mount:
+>
+> 1. GFS2 accepts an unchecked on-disk block number 0xffffffffffffffff=20
+> ((u64)-1)
+> =C2=A0=C2=A0 and inserts a folio at index =3D ULONG_MAX:
+>
+> =C2=A0=C2=A0 Decompressing the GFS2 image in blkg_uaf_poc.c shows sb_bsiz=
+e =3D 4096
+> =C2=A0=C2=A0 (sb_bsize_shift =3D 12 =3D=3D PAGE_SHIFT, so shift =3D 0) an=
+d journal 0=20
+> (inode 19,
+> =C2=A0=C2=A0 height =3D 2) with metapointers [0x14, 0x15, 0xfffffffffffff=
+fff,=20
+> 0x17, 0x18].
+>
+> =C2=A0=C2=A0 During mount, __fillup_metapath() (fs/gfs2/bmap.c) reads
+> =C2=A0=C2=A0 dblock =3D be64_to_cpu(*ptr) (0xffffffffffffffff) without bo=
+unds=20
+> checking and
+> =C2=A0=C2=A0 passes it to gfs2_meta_buffer() -> gfs2_meta_read() -> gfs2_=
+getbuf()
+> =C2=A0=C2=A0 (fs/gfs2/meta_io.c).
+>
+> =C2=A0=C2=A0 Unlike fs/buffer.c:grow_buffers() (which rejects blocks over=
+flowing=20
+> loff_t
+> =C2=A0=C2=A0 or exceeding MAX_LFS_FILESIZE), gfs2_getbuf() computes
+> =C2=A0=C2=A0 index =3D blkno >> shift =3D ULONG_MAX ((pgoff_t)-1) and ins=
+erts a=20
+> folio at
+> =C2=A0=C2=A0 index =3D ULONG_MAX into the glock's embedded address_space
+> =C2=A0=C2=A0 (gfs2_glock2aspace(gl)). map_bh(bh, sdp->sd_vfs, blkno) sets=
+=20
+> BH_Mapped and
+> =C2=A0=C2=A0 bh->b_bdev =3D bdev_1 (mount 1's loop0).
+>
+> =C2=A0=C2=A0 gfs2_submit_bhs() computes bi_sector =3D 0xffffffffffffffff =
+* 8 =3D
+> =C2=A0=C2=A0 0xfffffffffffffff8 (18446744073709551608), which fails end-o=
+f-device
+> =C2=A0=C2=A0 validation. This leaves bh mapped (BH_Mapped set, bh->b_bdev=
+ =3D=20
+> bdev_1) and
+> =C2=A0=C2=A0 not uptodate (BH_Uptodate clear). gfs2_jdesc_check() then ca=
+lls
+> =C2=A0=C2=A0 gfs2_consist_inode() -> gfs2_withdraw() (setting SDF_WITHDRA=
+WN) and=20
+> fails
+> =C2=A0=C2=A0 the mount with -EIO.
+>
+> 2. truncate_inode_pages_final() fails to remove a folio at index =3D=3D=
+=20
+> ULONG_MAX
+> =C2=A0=C2=A0 on 64-bit:
+>
+> =C2=A0=C2=A0 When mount 1 tears down the journal inode glock (n:2/13),=20
+> __gfs2_glock_put()
+> =C2=A0=C2=A0 (fs/gfs2/glock.c) calls truncate_inode_pages_final(mapping) =
+->
+> =C2=A0=C2=A0 truncate_inode_pages(mapping, 0) ->
+> =C2=A0=C2=A0 truncate_inode_pages_range(mapping, 0, (loff_t)-1) (mm/trunc=
+ate.c).
+>
+> =C2=A0=C2=A0 Because lend has unsigned type uoff_t and equals (uoff_t)-1,=
+ end is=20
+> set to
+> =C2=A0=C2=A0 (pgoff_t)-1 (ULONG_MAX), and all three truncation passes mis=
+s=20
+> ULONG_MAX:
+>
+> =C2=A0=C2=A0 - Pass 1: find_lock_entries(mapping, &index, end - 1, ...) s=
+tops at
+> =C2=A0=C2=A0=C2=A0=C2=A0 ULONG_MAX - 1.
+> =C2=A0=C2=A0 - Tail partial-folio lookup: __filemap_get_folio(mapping, le=
+nd >>=20
+> PAGE_SHIFT,
+> =C2=A0=C2=A0=C2=A0=C2=A0 ...) performs an unsigned shift on uoff_t, looki=
+ng up=20
+> 0x000fffffffffffff
+> =C2=A0=C2=A0=C2=A0=C2=A0 on 64-bit instead of ULONG_MAX.
+> =C2=A0=C2=A0 - Pass 2: find_get_entries(mapping, &index, end - 1, ...) ag=
+ain=20
+> stops at
+> =C2=A0=C2=A0=C2=A0=C2=A0 ULONG_MAX - 1.
+>
+> =C2=A0=C2=A0 As a result, the folio at index =3D=3D ULONG_MAX (with bh->b=
+_bdev =3D=20
+> bdev_1) is
+> =C2=A0=C2=A0 left behind in gla->mapping.i_pages.
+>
+> 3. GFS2 skips the non-empty mapping check when withdrawn and recycles the
+> =C2=A0=C2=A0 poisoned gfs2_glock_aspace across mounts:
+>
+> =C2=A0=C2=A0 Immediately after truncate_inode_pages_final(mapping),=20
+> __gfs2_glock_put()
+> =C2=A0=C2=A0 runs:
+>
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (!gfs2_withdrawn(sdp))
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 GLOCK_BUG_ON=
+(gl, !mapping_empty(mapping));
+>
+> =C2=A0=C2=A0 Because gfs2_jdesc_check() set SDF_WITHDRAWN, the check is s=
+kipped.=20
+> gla is
+> =C2=A0=C2=A0 then freed via RCU to gfs2_glock_aspace_cachep, which uses a=
+ slab
+> =C2=A0=C2=A0 constructor (gfs2_init_gl_aspace_once() in fs/gfs2/main.c).=
+=20
+> Recycled slab
+> =C2=A0=C2=A0 objects are not re-initialized or zeroed, so gla->mapping.i_=
+pages=20
+> retains
+> =C2=A0=C2=A0 the leaked folio (which also stays on the LRU with stale map=
+ping/host
+> =C2=A0=C2=A0 pointers).
+>
+> =C2=A0=C2=A0 After mount 1 fails and releases bdev_1, loop_racer runs=20
+> LOOP_CTL_REMOVE ->
+> =C2=A0=C2=A0 put_disk() -> device_release() -> evict() -> call_rcu(), fre=
+eing=20
+> bdev_1 in
+> =C2=A0=C2=A0 bdev_cache, and LOOP_CTL_ADD creates a new loop0 (bdev_2).
+>
+> =C2=A0=C2=A0 Mount 2 allocates a struct gfs2_glock_aspace in gfs2_glock_g=
+et(),=20
+> receives
+> =C2=A0=C2=A0 the recycled gla (which clears mapping->flags without resett=
+ing=20
+> i_pages),
+> =C2=A0=C2=A0 and looks up blkno =3D 0xffffffffffffffff in gfs2_getbuf().
+> =C2=A0=C2=A0 __filemap_get_folio() returns the stale folio from mount 1;=
+=20
+> buffer_mapped(bh)
+> =C2=A0=C2=A0 is already true, so map_bh() is skipped and bh->b_bdev still=
+ points=20
+> to the
+> =C2=A0=C2=A0 freed bdev_1. Because !buffer_uptodate(bh), gfs2_meta_read()=
+ calls
+> =C2=A0=C2=A0 gfs2_submit_bhs() -> bio_alloc(bh->b_bdev, ...) ->=20
+> blkg_tryget_closest(),
+> =C2=A0=C2=A0 which dereferences bio->bi_bdev->bd_queue (offset 24 in stru=
+ct=20
+> bdev_inode)
+> =C2=A0=C2=A0 and triggers the KASAN slab-use-after-free in bdev_cache.
