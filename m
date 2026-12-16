@@ -1,45 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797387383;
-	b=nFvZ4/eiyzZbT9v6LV4bFVY4Y8uF7+9toF5CspavQweDxbMfTv8QRckeJHYodnCSzWf/
-	 Y+FaOGDz7wexLz1DU2DU4nCujPbHnZbRijEAP/6J2h0Ve5a+3Q7x2aB3cIwx5pYKvxkHt
-	 J0bjH1pzxDZmOZoUdflDe4aEoHHYzc1F4hUAHl1xhKS0liqlFuPKfuwmIOu4tDbnbzzMQ
-	 K707xAAbtg6A8hqdgIZniSUn07BsiKjns6QFJJ2ySoVuwwp3wzDa53SJ3V+X2Y9FQLM6Q
-	 p8AEQe3Hcz0mKfWG1gLmLbVM96fx3P/9nU7l2vYVSWI3qwjPAEt4yCcu1k6bf2M/iLA==
+	b=kJhDjnCS342tMWik2XsQv+y7RYaJY9WI93BQZE6wLPlezV7jI05ivY5S07DHcsJQw5nX
+	 9eZOn1DNJNK54dJbbXf/6sOQEHnHzf9UsbgD9eRmqXHXTupPEATHU22+3KEKhdg+x31zi
+	 mKn1c9xwFXs3fw01N/1w22Jn9rDiJf6ghOPkL0NuOhlfAR0vMoXwzuTe3AO31j0LAGTPd
+	 6SSQKXTnVCLV8QzeHXxBvq2s+a8v6kUztbFNQwEtCvDQD6/Q9ey/XJcQp51p8bPzsbiTK
+	 xB5JeeUQD9XDfM1JMpJJwyi9a+yYg14wjKSGz84sBySvkprGxpXcGH2eS9il39R4Qcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797387383;
 	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
-	bh=bnVc2iZ+AKCcaLO+3w2JgCP51otM8IMz7zYm36rlpXc=;
-	b=KyZK2Dxdta+imfW2fvFOweKt+wY9rgBCvWRAG1bKOtq93frPG6tLovgZNi5L5cjUp01h
-	 cXlQXhnz9TTG22AIDX4Keck6s9cB4jYn2C+v15sE0+DBjf4fxP7LoJTCg7X2zzL/I6ZxN
-	 G7z5qmORoHISnVq4fcxW/ds4NkuxBZ/h/g0kiDWZbSbTQ6EbBLvrsy+Gzaki1nWrUIB08
-	 jUYyLaZg8eOkZoLbRD+5RhtgHBRc+AWOehqxzMWcpjj1nnpCPu5i/pAspTYd+JA0AVeSB
-	 d8HfHpBrWdQDxBpsmNfRF0+DEdlnigM6tLarWKS6prmWVuj//2CB1B/t92D6llHWksA==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=+SZNbBSPbXdZ8OCX3/wdAuym9UtdEDUIgfTO3GIMZb8=;
+	b=Fh5M1cI4JIt5ujbN0bYQUYRh5thLKIb68IkxVeGWzdvkXZA4YAIj0ryfecdEnl0bfBfd
+	 8LCw58XQPfSScjxHYsXQTT6oPn6DnBN5CydwGRyTi7lua5dvr3BVJyUtPLUucHyy8bd+B
+	 54PSZ0pXHSOSZ6idzWgJwxuq2RkdITyozU4tAUWVvj/GWiuki4UZrDLmeFZreXuEKIzSp
+	 FuWJXqtndvV9YIc93g2JiYl61feMCEkiocfdi1MDsSni05YPqmr3KhRogA+dQdMF8mz1j
+	 btxob2p2ompMZeD5vDBOrCwr6JYgraEl93CleeXMiPoCBX51q+Ig1IK3QFGrY9FfjWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hygon.cn;
 	spf=pass smtp.mailfrom=hygon.cn;
 	arc=none smtp.remote-ip=101.204.27.37
 Received: from spam01.hygon.cn (unknown [101.204.27.37])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 43BDB606A31F
-	for <gfs2@lists.linux.dev>; Wed, 16 Dec 2026 02:16:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43BDB606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A6D91606A32C
+	for <gfs2@lists.linux.dev>; Wed, 16 Dec 2026 02:16:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6D91606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
 Received: from maildlp2.hygon.cn (unknown [127.0.0.1])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jpyFl3FmzzTTKp;
-	Wed, 16 Dec 2026 10:16:11 +0800 (CST)
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jpyFw3FvHzTTKw;
+	Wed, 16 Dec 2026 10:16:20 +0800 (CST)
 Received: from maildlp2.hygon.cn (unknown [172.23.18.61])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jpyFj3QLDzTTKq;
-	Wed, 16 Dec 2026 10:16:09 +0800 (CST)
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jpyFt3jntzTTKw;
+	Wed, 16 Dec 2026 10:16:18 +0800 (CST)
 Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
-	by maildlp2.hygon.cn (Postfix) with ESMTPS id 0440F33D5F0E;
-	Wed, 16 Dec 2026 10:14:21 +0800 (CST)
+	by maildlp2.hygon.cn (Postfix) with ESMTPS id 0F70733D5F0E;
+	Wed, 16 Dec 2026 10:14:30 +0800 (CST)
 Received: from hsj-2U-Workstation.hygon.cn (172.19.24.226) by
  cncheex04.Hygon.cn (172.23.18.114) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.1544.36; Wed, 16 Dec 2026 10:16:07 +0800
+ 15.2.1544.36; Wed, 16 Dec 2026 10:16:17 +0800
 From: Huang Shijie <huangsj@hygon.cn>
 To: <viro@zeniv.linux.org.uk>, <brauner@kernel.org>, <jack@suse.cz>,
 	<hch@infradead.org>, <agruenba@redhat.com>, <axboe@kernel.dk>
@@ -51,10 +52,12 @@ CC: <gnoack@google.com>, <paul@paul-moore.com>, <jmorris@namei.org>,
 	<wangfengyu@hygon.cn>, <linux-fsdevel@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>, <linux-block@vger.kernel.org>,
 	<gfs2@lists.linux.dev>, Huang Shijie <huangsj@hygon.cn>
-Subject: [PATCH v6 0/5] vfs: add sb_inode_iter_next()
-Date: Wed, 16 Dec 2026 10:15:56 +0800
-Message-ID: <20261216021601.2270609-1-huangsj@hygon.cn>
+Subject: [PATCH v6 4/5] fs/quota: convert add_dquot_ref() to sb_inode_iter
+Date: Wed, 16 Dec 2026 10:16:00 +0800
+Message-ID: <20261216021601.2270609-5-huangsj@hygon.cn>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216021601.2270609-1-huangsj@hygon.cn>
+References: <20261216021601.2270609-1-huangsj@hygon.cn>
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -69,101 +72,98 @@ Content-Type: text/plain
 X-ClientProxiedBy: cncheex06.Hygon.cn (172.23.18.116) To cncheex04.Hygon.cn
  (172.23.18.114)
 
-Walking sb->s_inodes needs sb->s_inode_list_lock, a reference on the
-next inode, and the lock dropped before the caller can work on the
-inode.  That sequence is open coded in several places, each with its own
-subtleties around rescheduling and iput().
+Convert add_dquot_ref() to sb_inode_iter.
 
-Replace these walks with a caller-owned cursor iterator:
+No functional change.
 
-        struct sb_inode_iter iter = {
-                .sb             = sb,
-                .eligible       = ...,
-        };
-        struct inode *inode;
+Signed-off-by: Huang Shijie <huangsj@hygon.cn>
+---
+ fs/quota/dquot.c | 51 +++++++++++++++++-------------------------------
+ 1 file changed, 18 insertions(+), 33 deletions(-)
 
-        while ((inode = sb_inode_iter_next(&iter))) {
-                /* inode is referenced and unlocked here */
-        }
-        sb_inode_iter_end(&iter);
-
-sb_inode_iter_next() takes sb->s_inode_list_lock, checks the inode state
-under inode->i_lock, takes a reference with __iget(), drops the lock and
-returns the inode.  The returned inode is referenced and unlocked.
-Because the cursor inode is referenced, it cannot be unlinked from
-sb->s_inodes, so the walk resumes from it on the next call.  The caller
-owns the iterator and calls sb_inode_iter_end() to release the last
-reference.  sb_inode_iter_next() returns NULL once the walk is over.
-
-Callers that need to filter inodes can provide iter->eligible, which is
-called with inode->i_lock held, after the state checks and before taking
-the reference.  A rejected inode is skipped without paying for the
-reference round-trip.
-
-Two walks are intentionally left as they are.  evict_inodes() only takes
-inodes whose reference count has already reached zero, pins each one by
-setting I_FREEING, and runs dispose_list() with the list lock dropped.
-landlock's hook_sb_delete() needs its own ihold()/iput_not_last()
-protocol.
-
-  Patch 1 adds sb_inode_iter_next().
-  Patch 2-5 convert the callers that can use referenced inodes:
-          sync_bdevs(), drop_pagecache_sb(), add_dquot_ref() and
-          gfs2_evict_inodes().
-
-
-BTW:
-  This series is based on v7.4-rc7, and applies on top of the last commit
-  of that base, which is the small patch this series depends on:
-
-      v7.4-rc7-15-gcb5abdb0796e
-      commit cb5abdb0796e ("fs/drop_caches: skip filesystems without page cache writeback")
-
-  That patch was posted as:
-      https://lore.kernel.org/all/20260923070116.3226846-1-huangsj@hygon.cn/
-
-v5-->v6:
-   -the interface is back to a plain cursor iterator, as Christian
-    Brauner asked for: a caller-owned struct sb_inode_iter stepped with
-    sb_inode_iter_next() and released with sb_inode_iter_end().  The
-    for_each_inode() macros and the cleanup class are gone.
-
-   -there are no flags.  The optional ->eligible() callback is the only
-    filter hook; it is called with inode->i_lock held, after the state
-    checks and before taking the reference.
-
-   -the jffs2 macro rename patch is gone, because the interface no
-    longer defines a for_each_inode() macro.
-
-   -the locked iterator, v5's for_each_inode_locked(), is not included
-    in this series, nor are the three walks that used it:
-    nr_blockdev_pages(), remove_dquot_ref() and the
-    generic_shutdown_super() poison loop.
-
-   -evict_inodes() and landlock's hook_sb_delete() are left at their
-    baseline, as agreed.
-
-   v5: https://lore.kernel.org/all/20261201064639.811114-1-huangsj@hygon.cn/
-   v4: https://lore.kernel.org/all/20261125091157.1822521-1-huangsj@hygon.cn/
-   v3: https://lore.kernel.org/all/20261120031305.3561045-1-huangsj@hygon.cn/
-   v2: https://lore.kernel.org/all/20261113115702.586594-1-huangsj@hygon.cn/
-   v1: https://lore.kernel.org/all/20261015093854.2082600-1-huangsj@hygon.cn/
-
-Huang Shijie (5):
-  vfs: add sb_inode_iter_next()
-  block: convert sync_bdevs() to sb_inode_iter
-  fs/drop_caches: convert drop_pagecache_sb() to sb_inode_iter
-  fs/quota: convert add_dquot_ref() to sb_inode_iter
-  gfs2: convert gfs2_evict_inodes() to sb_inode_iter
-
- block/bdev.c                   | 47 ++++++++----------------
- fs/drop_caches.c               | 40 +++++++++------------
- fs/gfs2/ops_fstype.c           | 29 +++++----------
- fs/quota/dquot.c               | 51 ++++++++++----------------
- fs/super.c                     | 66 ++++++++++++++++++++++++++++++++++
- include/linux/fs/super_types.h | 16 +++++++++
- 6 files changed, 139 insertions(+), 110 deletions(-)
-
+diff --git a/fs/quota/dquot.c b/fs/quota/dquot.c
+index a3d503591871..9c192edc3e8b 100644
+--- a/fs/quota/dquot.c
++++ b/fs/quota/dquot.c
+@@ -1056,60 +1056,45 @@ static int dqinit_needed(struct inode *inode, int type)
+ 	for (cnt = 0; cnt < MAXQUOTAS; cnt++)
+ 		if (!dquots[cnt])
+ 			return 1;
+ 	return 0;
+ }
+ 
++static bool add_dquot_ref_eligible(struct inode *inode, void *priv)
++{
++	int type = *(int *)priv;
++
++	return atomic_read(&inode->i_writecount) &&
++	       dqinit_needed(inode, type);
++}
++
+ /* This routine is guarded by s_umount semaphore */
+ static int add_dquot_ref(struct super_block *sb, int type)
+ {
+-	struct inode *inode, *old_inode = NULL;
++	struct inode *inode;
++	struct sb_inode_iter iter = {
++		.sb		= sb,
++		.eligible	= add_dquot_ref_eligible,
++		.priv		= &type,
++	};
+ #ifdef CONFIG_QUOTA_DEBUG
+ 	int reserved = 0;
+ #endif
+ 	int err = 0;
+ 
+-	spin_lock(&sb->s_inode_list_lock);
+-	list_for_each_entry(inode, &sb->s_inodes, i_sb_list) {
+-		spin_lock(&inode->i_lock);
+-		if ((inode_state_read(inode) & (I_FREEING | I_WILL_FREE | I_NEW)) ||
+-		    !atomic_read(&inode->i_writecount) ||
+-		    !dqinit_needed(inode, type)) {
+-			spin_unlock(&inode->i_lock);
+-			continue;
+-		}
+-		__iget(inode);
+-		spin_unlock(&inode->i_lock);
+-		spin_unlock(&sb->s_inode_list_lock);
+-
++	while ((inode = sb_inode_iter_next(&iter))) {
+ #ifdef CONFIG_QUOTA_DEBUG
+ 		if (unlikely(inode_get_rsv_space(inode) > 0))
+ 			reserved = 1;
+ #endif
+-		iput(old_inode);
+ 		err = __dquot_initialize(inode, type);
+-		if (err) {
+-			iput(inode);
+-			goto out;
+-		}
+-
+-		/*
+-		 * We hold a reference to 'inode' so it couldn't have been
+-		 * removed from s_inodes list while we dropped the
+-		 * s_inode_list_lock. We cannot iput the inode now as we can be
+-		 * holding the last reference and we cannot iput it under
+-		 * s_inode_list_lock. So we keep the reference and iput it
+-		 * later.
+-		 */
+-		old_inode = inode;
++		if (err)
++			break;
+ 		cond_resched();
+-		spin_lock(&sb->s_inode_list_lock);
+ 	}
+-	spin_unlock(&sb->s_inode_list_lock);
+-	iput(old_inode);
+-out:
++	sb_inode_iter_end(&iter);
+ #ifdef CONFIG_QUOTA_DEBUG
+ 	if (reserved) {
+ 		quota_error(sb, "Writes happened before quota was turned on "
+ 			"thus quota information is probably inconsistent. "
+ 			"Please run quotacheck(8)");
+ 	}
 -- 
 2.53.0
 
