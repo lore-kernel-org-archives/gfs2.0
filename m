@@ -1,92 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797531422;
-	b=rpFjumELAEdSMibS4vr+d6TrrykB+1oB1DAh8I0/Lb/ul7vDLkbXqeggGJn798rda4w7
-	 AqefomwAGxK1azuvsSpsCAn7orm6P7nEnec3rYWq48KVOsLbPFujEKsZ6LCXGyGuUgltw
-	 XTLla8tzwtlHYUQuqHiNiSDXr4RmY1EXeHbICFj4hL1eWV1N/KNF3nDpjsNnvvYPzwC/A
-	 J+6TJSgWYq0uJrfxVehBu95SFJMsdKwiA1hyqLfSZyTcRg1U1oo/tjupn7Zn/UpxhY3RY
-	 2lPwWhewEBq8jg22YMm5C941hBKXyD1dIaeb9vEYbki2EyMdhRTkcQPbv7LwZFdEvhg==
+	t=1797532848;
+	b=Gsq3uFSD/6bCnNbWDTr0ys0RPVzoeD35qyW89YhdcQeEjobey5p0LQuqOgQNRqa3iFsW
+	 m1rt4XPIe9JSHdUpVnVtf0iZBu/SQlVUV/CNt5Wxy9/FpXII6WWp9+vGroC6bdID5J1rZ
+	 YS08X78BhoHD/CWRp3GhqognN/6S5RBcW0vfFteL5y9sstNkclLSvbIdjeveDWlo/FE0d
+	 yOWmbnbIC415aO3D9tY0FpKW4BuOUgwhoIz1hTiYqU2JOv2JtN9pQaq2kWSQETjSfwm5U
+	 guWumO5Q7u+58OZzVcK5NH/W+631T9rjgwOThiZeiUAjJPIwwChcpIM9NQG1zoUIVkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531422;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=wrAljq8liP7XRhl9/Kb3QNJE531HVTFf5I9BeHF+0T4=;
-	b=NxX2bEeHWRNLokR1UKK7H8ZRjFU+w9sSvR5yeuIvLnQ15YbTdNzUMRDdAbT1C1l4u9uz
-	 HFsiSQ7hImnjeFR0k5uiMcgn7yoUBuwob2Ymf+JpY9t62TBkOt9CHInHQO7Pd/NNPFv6R
-	 WfWeYoBCNo+9hz83lUNzXnHyYkIvObA0uHRNY+UvPeiyGqyiTtUbOs7UAUHXrnatolkuY
-	 /4EZms3QF2GtF1vgsWmj+kRaJTH9uqs3BKxWScNFv5XOjFATgxpnJCg3fUwVUH3riIrVQ
-	 XDgicpP3SdFyxxrA8PqySNOOivWLvMT9KllYzF3PAjcN2x4ubqXlraE5JonZZLPojGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797532848;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=mzldvSMQ/sn0b2kfICfet3EDPp7ypbkLxwJdfgpdXkA=;
+	b=md5fbtbR3ohZ/aeb2Vhf+RC8t+itlNBpgcAgGa15eKJOxmurLPg3e+LGe8UNb2SFZMzy
+	 6eie54n3tOIvD+E6/JUXRu2BhumE507WgIpjPVmRcInyjyi6d1p9AK1ix12pt2GZHFgxe
+	 JdPfRu1+lHcdVXvUD6KOJmrxMzFfAXn0FwaYWm0N4DG/C3nZSMeTSyYqTaqV7wk3lXbdk
+	 nqaAOKSt7F/iHmfvdNnamHm8gwFNiEO6DjpTfY5Rz/Ab0KWti8Ik3VdPyw84mFQU9VH9d
+	 qWPLSmNsmjNs82zmFQHkdzHPfNuRTmZdp4DZyJ8XPHcXBjYnqKAk66bf7MN/wZHjqJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XoIqo0Gd;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F/hx7Wou";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8BA9606A329
-	for <gfs2@lists.linux.dev>; Thu, 17 Dec 2026 18:17:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8BA9606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CC35606A31D
+	for <gfs2@lists.linux.dev>; Thu, 17 Dec 2026 18:40:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XoIqo0Gd
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso486722a91.1
-        for <gfs2@lists.linux.dev>; Thu, 17 Dec 2026 10:17:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797531421; x=1798136221; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wrAljq8liP7XRhl9/Kb3QNJE531HVTFf5I9BeHF+0T4=;
-        b=XoIqo0GduloJr9nyJIHiaA2P02ArSkOS3tRB9GfFF7OngIerNYM1cu7Vw4M4pDSDrW
-         INMk82gorJst37JOQgOBvUxxhidrw4ctwc0dg8FvTyQR6QmYOCnzPCK8McTHf8f6azyK
-         7YX3anH84XfCu4zlfFCPkAq7gRtWHSiDAxPAYIVuwzbXbc3R+xFWH3UndQHg5vvFarVJ
-         bTQNMf0RP+LpnENA2fhbRTZsLm+JibhS1MvgK2iGDOGT+KtijLOsoehqbJkN/Cf5Mc3B
-         TcxBeHuxMY7l4GxJq6fh/SZDlgsPTKgZIOli0yOqdZz45p8EiSqCZXuSBcFXeEBBzf+j
-         wkCA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797531421; x=1798136221;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wrAljq8liP7XRhl9/Kb3QNJE531HVTFf5I9BeHF+0T4=;
-        b=VNplr57rZ1wFIyyV7qg01JP/hoBU+olY7Asp25JrEpj7VSQYW8zn9MiVPBOWpcIc2T
-         TYuB2yq5wXMTJuHOvvb8rMPom90rT9UX+xV7tT73R4LapgWHIkIr/N0DD8Et152TYSjz
-         USO/9RgdljdJEzRUyvs+Kv2kqgj1YSZm7vUQVxu12kK8WZtf5kvujs9cGlZ4JIw/XUGv
-         zPYMX9DYHNrjhHZQkVO9IqKlbkZ0E1JOzUh0gqqQuknskEQj98akydq85ePt9Ven+0BC
-         lWa1KhUA14zVC8YpW1ilTbHZpqEprVcIV17Vel1PRDBUqWIdFquBwXx7XWKJjfC3/IBl
-         RSmQ==
-X-Forwarded-Encrypted: i=1; AL+hErFFMMOO/YA6GANQkzoZPFW7h89sQSneA5TTYhBUZt8vmOJwT71s8GJzxCJzA2HoSYJ7iZN5@lists.linux.dev
-X-Gm-Message-State: AB4q+uHt1SW0kBF3yQM1WdL6hpsQv1rGgmGVQj2gLACJhdXMMi+8TQA1
-	av6kzF6V1K8w8KwJ8Sp6tOWlbikPuMzyNmUGF5GejZvY5RGBBdRQiUYh
-X-Gm-Gg: AZFdTZdfVtOYcbsmJkbqTrwINA4KvrW1d7wr2UK3GX7KZLxbiKneSZK2ioM4pcwga9P
-	z8IDZuzis5jZjLgStH3dQvT/wTpYEXt0CI4/sPUZezQ/HK3Z1kYCT1pZraW0phAtMXdlFWmsvJ1
-	5UF9yZzAm/Ej5lHj6qQvAPzZBIHMOTJrzGdjDrSCl/pEv8hW77BckBQ5DKxfPS5StvNCiN6ii24
-	cfu6miX+0ZAvyYUhone+6jLcDeWacoushJkprhV6KqKMwYWaTZStW9VLyJMue0F3Ow0AoMB6th+
-	rUWjA6k0THLendPCB6En4gKvOKmgCvthmuwytYHndHmZgS1iRKu/nFyV/9B471khlNDOlhFxiny
-	riXSGA6HBzH6mZLIPDFztj2xVUPI0XlDViG9v1II7ekN5XrGOaeXxhnbeZ20SNnKwPIRJTER0xd
-	S9ayjFAL2SuZk3A5nqshgR+PE5lRv1omqRDQ1bAJxsRckq6GS03LWQjeGHfa/zbWdYX/tvnnH+9
-	c3owkrkecyoM1DbE2NioFIZWoShBBH8U9tbwZJYAanmlqE3E3JMycBvTgW0mbJeO7CixqLEdB83
-	/Sfe10dcDjwFWhFyd4uFIQ/oTUv/B/9z+TT0YIF3/IZspBxFk8uz6VkmSfNjBAw=
-X-Received: by 2002:a17:90b:590f:b0:3b4:eb3:a34e with SMTP id 98e67ed59e1d1-3b9701fa1b7mr2111563a91.21.1797531420881;
-        Thu, 17 Dec 2026 10:17:00 -0800 (PST)
-Received: from ustb520lab-MS-7E07.. ([115.25.44.221])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d7715sm17296650a91.3.2026.12.17.10.16.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:17:00 -0800 (PST)
-From: Jiaming Zhang <r772577952@gmail.com>
-To: Andreas Gruenbacher <agruenba@redhat.com>,
-	gfs2@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org,
-	Jiaming Zhang <r772577952@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] gfs2: avoid infinite retry on inode hash collision in gfs2_create_inode
-Date: Fri, 18 Dec 2026 02:16:51 +0800
-Message-ID: <20261217181651.3636178-1-r772577952@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/hx7Wou
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D55561F000DB;
+	Thu, 17 Dec 2026 18:40:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797532848;
+	bh=mzldvSMQ/sn0b2kfICfet3EDPp7ypbkLxwJdfgpdXkA=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=F/hx7WousH9nDykDMhhFT/07SS4UdltV++jTWKRipPGtmvnO4py0X4PztBZmbf/Wg
+	 we/CccZZnhrJrlGVTtmvHnkHVURKTW6kqhHQXBJZNjaC5bJLPR3J68nMrrC6tAgda5
+	 RFDKlCyYm53CN3ED9jvYs/Uq0sh9swwdh7oD4+8uePHO8oCoZ/XTf0N9F3C8WHb4LJ
+	 rTpKWKPT3cet7L3DDg3N5h4U+PXjQHraUoIxDGFk23/XbmpMVoDmWb21CmrHhtZ7ZI
+	 IfpjAWD9OTysvyR7QJJvo9V+KO6zwsmHukSImQ0o+wx1DosFNAc9arO0mnch1gjNGp
+	 e6/dKC3pMTq9Q==
+Message-ID: <sashiko-outbox-275938@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] gfs2: avoid infinite retry on inode hash collision
+ in gfs2_create_inode
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiaming Zhang" <r772577952@gmail.com>, "Andreas Gruenbacher" <agruenba@redhat.com>, gfs2@lists.linux.dev
+In-Reply-To: <20261217181651.3636178-1-r772577952@gmail.com>
+References: <20261217181651.3636178-1-r772577952@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -96,146 +59,226 @@ List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 17 Dec 2026 18:40:47 +0000
 
-When creating a new file or directory, gfs2_create_inode() allocates a
-disk block and inserts the new inode into the inode hash table keyed by
-its block address, retrying unconditionally on -EBUSY:
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] gfs2: false-positive withdraw on stale lookup race in
+  gfs2_create_inode()
+- [Medium] gfs2: gfs2_create_inode() frees block of open-unlinked or
+  I_CREATING inode
+- [Medium] gfs2: gfs2_cancel_delete_work() runs before
+  insert_inode_locked4() succeeds
+- [Medium] gfs2: 5-second timeout in gfs2_create_inode() returns -EBUSY
+  on create
+- [Medium] gfs2: NULL glock dereference in gfs2_write_inode() on S_IFBLK
+  unwind
+--
 
-	if (error == -EBUSY)
-		goto retry;
-	if (error)
-		goto fail_gunlock2;
+commit 448439048d2d99b8d473a91f6ca8c17bcf6dec8b
+Author: Jiaming Zhang <r772577952@gmail.com>
 
-If a corrupt resource group bitmap marks a live dinode block (such as
-statfs, rindex, quota, or root) as GFS2_BLKST_FREE, alloc_dinode()
-returns that live block address.  insert_inode_locked4() finds the live
-inode still hashed, drops its temporary reference, and returns -EBUSY.
+gfs2: avoid infinite retry on inode hash collision in gfs2_create_inode
 
-Given a corrupted image, gfs2_create_inode() then spins forever while
-holding inode_lock(dir) and the exclusive directory glock.  Concurrent
-lookups block forever in gfs2_permission().
+This patch replaces the unbounded -EBUSY retry loop around
+insert_inode_locked4() in gfs2_create_inode() with an ilookup5() check
+that withdraws the filesystem on live colliding inodes and bounds other
+retries to 5 seconds or SIGKILL.  It also defers initializing
+io_gl->gl_no_formal_ino and ip->i_gl until insertion and transaction
+setup succeed.
 
-On -EBUSY, inspect the colliding inode with ilookup5().  If it is live
-(i_nlink != 0), report corruption on that inode via
-gfs2_consist_inode(), skip deallocating its block, and fail with -EIO.
+> diff --git a/fs/gfs2/inode.c b/fs/gfs2/inode.c
+> index 75fb1a0c91425..f2cfca90d37de 100644
+> --- a/fs/gfs2/inode.c
+> +++ b/fs/gfs2/inode.c
 
-Otherwise retry for up to 5 seconds, and unwind via fail_gunlock2
-without withdrawing on SIGKILL (-EINTR) or timeout. Defer writing
-io_gl->gl_no_formal_ino and ip->i_gl until insertion and
-gfs2_trans_begin() succeed so early aborts safely free the new blocks.
+[ ... ]
 
-Fixes: 4ec3c19d058f ("gfs2: Handle -EBUSY result of insert_inode_locked4")
-Closes: https://lore.kernel.org/lkml/CANypQFZ_xTpeMAMNh_yQBsyEMvGYEQ-NeHv=tGghj3LHpR=muA@mail.gmail.com/
-Cc: stable@vger.kernel.org
-Assisted-by: Antigravity:Gemini
-Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
----
-Changes in v2:
-- Keep insert_inode_locked4() and inspect collisions via ilookup5().
-- Unwind transient SIGKILL (-EINTR) and 5-second timeout (-EBUSY) via
-  fail_gunlock2 without withdrawing the filesystem.
-- Defer ip->i_gl assignment until after gfs2_trans_begin().
-- Use a boolean retry flag and sample the deadline before each attempt.
-- Report corruption on GFS2_I(old) instead of dip.
-- v1: https://lore.kernel.org/lkml/20261206115601.482515-1-r772577952@gmail.com/
+> @@ -840,20 +843,53 @@ static int gfs2_create_inode(struct inode *dir, str=
+uct dentry *dentry,
+>  	error =3D gfs2_glock_get(sdp, ip->i_no_addr, &gfs2_inode_glops, CREATE,=
+ &gl);
+>  	if (error)
+>  		goto fail_dealloc_inode;
+> -	rcu_assign_pointer(ip->i_gl, gl);
+> =20
+>  	error =3D gfs2_glock_get(sdp, ip->i_no_addr, &gfs2_iopen_glops, CREATE,=
+ &io_gl);
+>  	if (error)
+>  		goto fail_dealloc_inode;
+>  	gfs2_cancel_delete_work(io_gl);
+> -	io_gl->gl_no_formal_ino =3D ip->i_no_formal_ino;
 
- fs/gfs2/inode.c | 49 +++++++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 43 insertions(+), 6 deletions(-)
+[Severity: Medium]
+Should gfs2_cancel_delete_work(io_gl) also be deferred until after
+insert_inode_locked4() succeeds?
 
-diff --git a/fs/gfs2/inode.c b/fs/gfs2/inode.c
-index 75fb1a0c9142..f2cfca90d37d 100644
---- a/fs/gfs2/inode.c
-+++ b/fs/gfs2/inode.c
-@@ -18,6 +18,7 @@
- #include <linux/iomap.h>
- #include <linux/security.h>
- #include <linux/fiemap.h>
-+#include <linux/sched/signal.h>
- #include <linux/uaccess.h>
- 
- #include "gfs2.h"
-@@ -716,8 +717,10 @@ static int gfs2_create_inode(struct inode *dir, struct dentry *dentry,
- 	int error, dealloc_error;
- 	u32 aflags = 0;
- 	unsigned blocks = 1;
-+	unsigned long deadline = 0;
- 	struct gfs2_diradd da = { .bh = NULL, .save_loc = 1, };
- 	bool xattr_initialized = false;
-+	bool retried = false;
- 
- 	if (!name->len || name->len > GFS2_FNAMESIZE)
- 		return -ENAMETOOLONG;
-@@ -840,20 +843,53 @@ static int gfs2_create_inode(struct inode *dir, struct dentry *dentry,
- 	error = gfs2_glock_get(sdp, ip->i_no_addr, &gfs2_inode_glops, CREATE, &gl);
- 	if (error)
- 		goto fail_dealloc_inode;
--	rcu_assign_pointer(ip->i_gl, gl);
- 
- 	error = gfs2_glock_get(sdp, ip->i_no_addr, &gfs2_iopen_glops, CREATE, &io_gl);
- 	if (error)
- 		goto fail_dealloc_inode;
- 	gfs2_cancel_delete_work(io_gl);
--	io_gl->gl_no_formal_ino = ip->i_no_formal_ino;
- 
--retry:
--	error = insert_inode_locked4(inode, ip->i_no_addr, iget_test, &ip->i_no_addr);
--	if (error == -EBUSY)
--		goto retry;
-+	for (;;) {
-+		bool timed_out = retried && time_after_eq(jiffies, deadline);
-+		struct inode *old;
-+
-+		error = insert_inode_locked4(inode, ip->i_no_addr, iget_test,
-+					     &ip->i_no_addr);
-+		if (error != -EBUSY)
-+			break;
-+
-+		old = ilookup5(sdp->sd_vfs, ip->i_no_addr, iget_test,
-+			       &ip->i_no_addr);
-+		if (old) {
-+			bool live = old->i_nlink != 0;
-+
-+			if (live)
-+				gfs2_consist_inode(GFS2_I(old));
-+			iput(old);
-+			if (live) {
-+				error = -EIO;
-+				gfs2_glock_put(io_gl);
-+				ip->i_no_addr = 0;
-+				goto fail_free_inode;
-+			}
-+		}
-+		if (fatal_signal_pending(current)) {
-+			error = -EINTR;
-+			break;
-+		}
-+		if (timed_out)
-+			break;
-+		if (!retried) {
-+			retried = true;
-+			deadline = jiffies + 5 * HZ;
-+			cond_resched();
-+		} else {
-+			schedule_timeout_killable(1);
-+		}
-+	}
- 	if (error)
- 		goto fail_gunlock2;
-+	io_gl->gl_no_formal_ino = ip->i_no_formal_ino;
- 
- 	error = gfs2_glock_nq_init(io_gl, LM_ST_SHARED, GL_EXACT | GL_NOPID,
- 				   &ip->i_iopen_gh);
-@@ -869,6 +905,7 @@ static int gfs2_create_inode(struct inode *dir, struct dentry *dentry,
- 	if (error)
- 		goto fail_gunlock3;
- 
-+	rcu_assign_pointer(ip->i_gl, gl);
- 	if (blocks > 1) {
- 		gfs2_init_xattr(ip);
- 		xattr_initialized = true;
+gfs2_cancel_delete_work() clears GLF_TRY_TO_EVICT and GLF_VERIFY_DELETE
+and cancels io_gl->gl_delete before gfs2_create_inode() knows it owns
+io_gl.  If a colliding inode has eviction or deferred deletion queued from
+iopen_go_callback() or gfs2_drop_inode(), canceling it here prevents the
+eviction that would resolve the collision and permanently drops that work
+when gfs2_create_inode() aborts on -EIO, -EINTR, or -EBUSY.
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
--- 
-2.43.0
+Because gfs2_cancel_delete_work() uses non-synchronous
+cancel_delayed_work(), an already-running delete_work_func() can also
+still read gl->gl_no_formal_ino concurrently with the unlocked write to
+io_gl->gl_no_formal_ino after the loop.
 
+> +	for (;;) {
+> +		bool timed_out =3D retried && time_after_eq(jiffies, deadline);
+> +		struct inode *old;
+> +
+> +		error =3D insert_inode_locked4(inode, ip->i_no_addr, iget_test,
+> +					     &ip->i_no_addr);
+> +		if (error !=3D -EBUSY)
+> +			break;
+> +
+> +		old =3D ilookup5(sdp->sd_vfs, ip->i_no_addr, iget_test,
+> +			       &ip->i_no_addr);
+> +		if (old) {
+> +			bool live =3D old->i_nlink !=3D 0;
+> +
+> +			if (live)
+> +				gfs2_consist_inode(GFS2_I(old));
+> +			iput(old);
+> +			if (live) {
+> +				error =3D -EIO;
+> +				gfs2_glock_put(io_gl);
+> +				ip->i_no_addr =3D 0;
+> +				goto fail_free_inode;
+> +			}
+> +		}
+
+[Severity: High]
+Can a stale NFS file-handle lookup racing with file creation trigger a
+false-positive gfs2_consist_inode() withdraw on a healthy filesystem?
+
+alloc_dinode() marks a free block B as GFS2_BLKST_DINODE before
+gfs2_create_inode() hashes the new inode or overwrites block B in
+init_dinode().  If block B was previously a dinode freed via
+gfs2_free_di(), gfs2_journal_wipe() may have discarded its di_nlink =3D 0
+update, so block B on disk still has a valid dinode with di_nlink !=3D 0:
+
+CPU0                              CPU1
+gfs2_create_inode()
+  alloc_dinode() -> block B
+                                  gfs2_fh_to_dentry()
+                                    gfs2_get_dentry()
+                                      gfs2_inode_lookup(B)
+                                        iget5_locked() hashes old
+                                        gfs2_check_blk_type() succeeds
+                                        gfs2_instantiate()
+                                          reads stale di_nlink !=3D 0
+                                        unlock_new_inode(old)
+                                        no_formal_ino mismatch -> -ESTALE
+                                        iput(old) (stays hashed on LRU)
+  insert_inode_locked4() -> -EBUSY
+  ilookup5() finds old
+  old->i_nlink !=3D 0
+  gfs2_consist_inode()  <-- withdraws healthy fs
+
+When the glock LVB is cold (for example after glock reclaim or on
+lock_nolock), gfs2_inode_already_deleted() does not stop the lookup and
+gfs2_inode_lookup() unlocks old before checking no_formal_ino, leaving it
+hashed on the LRU.  A remote NFS peer sending stale file-handle lookups
+can then take a healthy filesystem offline.
+
+old->i_nlink is also read here without synchronization against concurrent
+link or unlink updates.
+
+> +		if (fatal_signal_pending(current)) {
+> +			error =3D -EINTR;
+> +			break;
+> +		}
+> +		if (timed_out)
+> +			break;
+> +		if (!retried) {
+> +			retried =3D true;
+> +			deadline =3D jiffies + 5 * HZ;
+> +			cond_resched();
+> +		} else {
+> +			schedule_timeout_killable(1);
+> +		}
+> +	}
+
+[Severity: Medium]
+Should the 5-second timeout propagate -EBUSY back to userspace from
+creation syscalls?
+
+When the deadline expires, gfs2_create_inode() breaks out with -EBUSY and
+returns it directly from gfs2_create(), gfs2_atomic_open(), gfs2_mkdir(),
+gfs2_symlink(), and gfs2_mknod(), where POSIX creation syscalls do not
+expect EBUSY.  Under heavy cluster or journal load, a legitimate transient
+lookup or eviction of a prior inode version can exceed 5 seconds and now
+fails spuriously.
+
+In addition, calling ilookup5() after insert_inode_locked4() already found
+and dropped old performs a second hash lookup across a TOCTOU window where
+old may have been unhashed or replaced.
+
+>  	if (error)
+>  		goto fail_gunlock2;
+> +	io_gl->gl_no_formal_ino =3D ip->i_no_formal_ino;
+
+[Severity: Medium]
+Does unwinding through fail_gunlock2 free the dinode block of a colliding
+open-unlinked or I_CREATING inode?
+
+An open-unlinked file remains hashed with old->i_nlink =3D=3D 0, and
+ilookup5() returns NULL when the colliding inode has I_CREATING set.  In
+either case, the loop does not treat the collision as corruption, stalls
+up to 5 seconds holding inode_lock(dir) and d_gh, and then jumps to
+fail_gunlock2 -> fail_dealloc_inode -> gfs2_dinode_dealloc() without
+holding gl or withdrawing.
+
+gfs2_free_di() then marks the colliding inode's block back to
+GFS2_BLKST_FREE on disk and decrements rgd->rd_rgl->rl_unlinked while the
+colliding inode still owns that block.
+
+[ ... ]
+
+> @@ -869,6 +905,7 @@ static int gfs2_create_inode(struct inode *dir, struc=
+t dentry *dentry,
+>  	if (error)
+>  		goto fail_gunlock3;
+> =20
+> +	rcu_assign_pointer(ip->i_gl, gl);
+>  	if (blocks > 1) {
+>  		gfs2_init_xattr(ip);
+>  		xattr_initialized =3D true;
+
+[Severity: Medium]
+Can deferring ip->i_gl assignment past insert_inode_locked4() cause a NULL
+pointer dereference in gfs2_write_inode() when an S_IFBLK create aborts?
+
+When gfs2_mknod() creates a block special file and exits the retry loop
+with -EINTR or -EBUSY (or fails gfs2_glock_get() for io_gl), it jumps to
+fail_dealloc_inode while ip->i_gl is still NULL and I_NEW is clear.
+__mark_inode_dirty() skips its inode_unhashed() check for S_ISBLK inodes,
+so mark_inode_dirty(inode) queues the inode on wb->b_dirty before
+gfs2_dinode_dealloc() sleeps:
+
+CPU0                              CPU1
+gfs2_create_inode(S_IFBLK)
+  ...
+  insert_inode_locked4() -> -EBUSY
+  goto fail_gunlock2
+  mark_inode_dirty(inode)
+    enqueues onto wb->b_dirty
+  gfs2_dinode_dealloc() sleeps
+                                  writeback_sb_inodes()
+                                    I_NEW/I_FREEING clear -> proceeds
+                                    gfs2_write_inode()
+                                      gl =3D gfs2_inode_glock(inode) (NULL)
+                                      gfs2_glock2aspace(NULL)
+                                        gl->gl_ops->go_flags  <-- NULL deref
+
+Unlike gfs2_dirty_inode(), gfs2_write_inode() does not check for a NULL
+gl.  Guarding gfs2_write_inode() with an early return when !gl, or
+skipping mark_inode_dirty() in fail_dealloc_inode when ip->i_gl is NULL,
+would avoid this crash.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217181651.3636=
+178-1-r772577952@gmail.com?part=3D1
