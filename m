@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797586248;
-	b=FMxNX8hp6kymui0agLKUGCKTsr4Tu21i4ocmGBbZIfI3jyStQYaeJkPew4vc8Tk7m3aw
-	 eukCgBbUE6ov5FjlAXiQWzC+sJtZjTE+fEiPIFWb7HkyuAv09CmPCELd1FEX1WpmeZ8Ya
-	 yv28LiVYusHvlaOx/sxCaVPnHYeOiBLbB5d4rJfUM4XARWB2Y9DyqNh77OeImKd8icbU8
-	 DPxvw14RybVFS0OvS8CxcRo53RULcI3qiqguRwYjVJY7qqL/ZaZMRHLQo/z83AgCF3UJ0
-	 lWl7v8B+lDGY3y46mlzfBMdN+rUJFM0vhDykJbfutUCRnZIXV0Ijc6qKpo646owhtPA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797586248;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797587592;
+	b=nX/GsPVXn7L5RthljqXwVfucHnh/f7z8JlbrHHPOda2egzZm1Ru3KtltZd43P7tbBbTq
+	 LL0Bnz6fKe3RySKmncWMNml3TgwySsT8ong4AhdmE1jDDeOwXggPGUQTYhM1+rwqtaYA7
+	 W3mLeqB9J+XjDlRJr5KC1cjWztI+mwf3NNAgS1JuH/WuFpHwfyff27Uy9xnugClqIgx6H
+	 16nzMWLaHvQ+oJVYOxyhlyNoRwxJdCzM+TsOAOK4linH7OXM+sM4DmUQ0u+8h08ZMqT3I
+	 xB6nHdy1KohfQgEd9HjA13rgtd6s1CKTYR7e+UB+lHPcsl4qhNMyOFSE5Fc91DAhArQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587592;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=hzBn576z8VlNKtj8ybl8LnyndXMpe5U/muoXXAq5464=;
-	b=u/rSvHjJR+mRZWBPTBhwho2ppZg0ROw5KD5WAEHwNcnEIYR/bg7aUvUSpRQgpwbd6dp8
-	 v8Egek/5TQzKx7qpnUWSL7/MKJlfCP06HpfV2/cr/IZRtkAskjUAlDowU1dKutT4lxZdt
-	 AInzcYis3ntAFiWyUc2uwRfrUlMF6+/JTss7myWyjr9OnWe44yAwo5gSHAYYLcFrNB5zo
-	 Ij2SPYNl3PdRBmte5UWfUagg93/CE043VJhhzvypdeKNqSCVZ0GhDc5yqpZfB+SvWJGd0
-	 0tnv8/+re4BPgxKElUyArj8Uahcou5cTqpz42TjEBgyLvki2TbrfOqRSvqbdbMdggLw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rbkrMy8c;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=uv/v5PkmbuUdyJmIB8qod5BIvcX+clyTKDNBjZOhTz0=;
+	b=rmx7fapzA69Ry3M6l6P9EVJ5394NvAO52LNhCnDWo4Ji5sNC/c9Cyf+5ljrfal/egXfO
+	 qWx3hIBv64MSrvbqsZlPsDATNpveNo04QTG6b5Ki3HhRiCIgqd0XuhKayXY5NBDvI7FBU
+	 TSJCNwsNUELrRXyWH24Sstofhuz1cFGCO+3s8y4WbP6i5lmhWGjqfzk5EblcCbv/3RDus
+	 Y4vmg2quM47JuxfuUPg79tv6xlMFTX8VqpYRrLTmman8sTbVgAr3eaJ/iDsfQ8f5rZy9f
+	 47pvwy0jVmW81n1tkuk7pErjcEhxrjucdAZNloD7pPLBOz4DQphnWv/3cic0u282d4g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=amutable.com;
+	spf=pass smtp.mailfrom=amutable.com;
+	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CqZvJKYY;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0CB4606A331
-	for <gfs2@lists.linux.dev>; Fri, 18 Dec 2026 09:30:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0CB4606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3719606A32D
+	for <gfs2@lists.linux.dev>; Fri, 18 Dec 2026 09:53:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3719606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rbkrMy8c
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5678b92ac1so254912066b.0
-        for <gfs2@lists.linux.dev>; Fri, 18 Dec 2026 01:30:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797586246; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Zj1LOaBmF2NH6RWzSumtUB31rZ1aT/ZO7ZMpBwEv8yyVlN3Cs9L5UJpHfmGsOarROF
-         e1dgchzqONDDsEnpuONRmgINkNQjtNC+FqAP7kmtF1WVuUcc8kRCdgpg995D1i/+dgqo
-         xhPC2U+hgt/EqCzCZkNBpBmeunOUoWqk7Tuo4OoPYFQ4OlzJYbnbGJtamRBz9tPG6gxZ
-         KVBl/+YjA9JdK5ECcua/I7CaeNrW9yKL3vJ5xCLtOkAEdWMCTqmeCwhvSbLglu9egd4h
-         LA3iIvD+2FVi+b17hyuEC6FCBmezU2bz9v00RF2+HEQaNML4RG4fvf3z/wFfYWGCXejN
-         xz2A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=hzBn576z8VlNKtj8ybl8LnyndXMpe5U/muoXXAq5464=;
-        fh=LGpcNBvmzAr3DTw4rkcjYLNZ69UMKf5nTtHMAo778yw=;
-        b=iRCsjXtoAvSzxU9mypBZtrKUt9ZpyWDvt2iuFSvti82ivR4TyR9CeYqWkQD6IVjp1k
-         SIUac9FUS0XTIIcsE0GBL7N+sLV4kPCCxF1NRNBEQ6vBdHVeNJzo0hglwhXrdN+buVHT
-         JUQrYYPviJf8RodyB2HnbQ9BRbiUG78ai050SvD8KzXApJ+tUesp9mvojOkZRv55yBRP
-         ooSBxtBljyZPLptKBZWpsNsCcceaPJdU5idkX1V+/unhvjSJjay51kwYqYoANF9InHss
-         0fjVA54gy8STlXs0PPS4PQ2tBs7BOwTfi5GQghvRipLFqJXDV5HwTlY8irF3PnBRh6E1
-         UdnQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CqZvJKYY
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ebc89fc808so1165233f8f.3
+        for <gfs2@lists.linux.dev>; Fri, 18 Dec 2026 01:53:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797586246; x=1798191046; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hzBn576z8VlNKtj8ybl8LnyndXMpe5U/muoXXAq5464=;
-        b=rbkrMy8cGw3MhSJBDNjwmgJK0wt048y9HG2W1B7D5fVzKO+9dNvdyBHDJA9l0dWN4P
-         UiPcTQJbh/27ovu/Op93+QeLdCRM2GNFBMOchkox2TbNkPo/ArqbjK7Nj+moy1m58nhN
-         s75Q8yQ6palEZcm82SqOxwwpnL2ckwrh5ZQNiYXUjYmyK86nPF9go76WSkDX1OBBTZSd
-         iWz5OOatX+RqDO2OmBUoW4yv9A0d2vCSwCOyGK5ZYke5V9DUsiQ46QGV8bdCcApVcqAL
-         I2c3bbJCcsu0oQTx7yte0dDEI+dsO9z4Hkh99r0UfWu5zILONHv4kGeds3piqiuB3141
-         DUJQ==
+        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1797587590; x=1798192390; darn=lists.linux.dev;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=uv/v5PkmbuUdyJmIB8qod5BIvcX+clyTKDNBjZOhTz0=;
+        b=CqZvJKYY8ym6fOgOzhJMCQPGItdA+a939YsM7Juq4lvR2ncjcqnb1+/m5kWqRymU8q
+         0iH+93bd5ekrAvcyfo09R3sDIXgsUJCC8OZHcKTofQKuqNhQi7tly87h+zQmjXPQGYg3
+         oFTYeN4arWiJSokgLUXDf4mIghjXAbP8WAkKA3DQ5cVHRLGt3kUhOPye1loSgZILkCuC
+         IR+mxXoeiANG0VzMzsxrD9Ng0SKS7AJY4ZOOXXMzSaWUlr3b81KgfgZAsOhHpTxBy3w5
+         i+KAkD4E01pyswnhSv9bpRe6vvIvtlEokXg28reV8wQqm7aeK9dPyFdeXdRirP9oXYOA
+         TvNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797586246; x=1798191046;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797587590; x=1798192390;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hzBn576z8VlNKtj8ybl8LnyndXMpe5U/muoXXAq5464=;
-        b=nrmb1zdlYxGQiOzF24Z7sE13RhzhOB5tQAtvRHc8BBCU94rKeLakTXMykI+KMODdnv
-         k+DJyNHspG/iGA1L/OMqInE8SxTfjPskAoFE8FL+lFELY2Yn9MjQrTL9/vs1EiJSmo/S
-         5lh8Fcbqci1DzhIxuIG8yVLCuKiExo9L78Y428P5nHbejaYkPvrwUIaWZd4SsQj8MEbT
-         qnUb9IQ/zaOJSY3xRz+11KXCe37NbqjRPD2uftoI8MA8EZue4ElNR+deDgjk454eyraB
-         miVst1UHmHLFfzjxauA7Fe1ZAuWCMenDhpSk1VcERwGbJ2x1WQLTXRKCmohiIpkUscsD
-         w46Q==
-X-Forwarded-Encrypted: i=1; AL+hErFSos1x6e1paChf7FR625mude0epXYC8PkzVvmAocX9qAvAzMP1WS9Znl8DA34z2XfMDhha@lists.linux.dev
-X-Gm-Message-State: AB4q+uF2XE4O+8Vb8OMMg6fAYFNCSwPgKbdBb38daUJ67AqSetePiMOs
-	VSkTaXqdw0ooocdHrvQV9mVyTJ5MV8y3eDhRRt2eKLJy92kRoB1ChCdRq69X3hH2LWZqMZK9fy7
-	RT6Pxix/HT2OFR69i3l/5MuMJqm3QpJzkU3fmKbQRqA==
-X-Gm-Gg: AZFdTZcWsKgXBCioLHjN0yYut48ZNfTdNICoO+o/CNPQurWKHjy31Kr/TvX8iCY/Zr/
-	KMniWCE/PNoJs7c+AB9CLwzH2Hm9TKEfy7tFqLfcJHaJyXQBapJpeN7lELYwdp/q3Mnpx/2PAL2
-	fwDP1qK/MkWazSzx03xmqBbfIcn6IcV2QJDGA8UmZENfpBTL4+7fH4t5DcHx1HFrYewuIT8dCu5
-	ui1y4BHEaFzBEyiqoUBew7QPusNmM7cNxvSZobo4UCqnlCX6+wkyD6rvFGEcyZvsgrKSqBp4a33
-	dDz8C7UZADL7pfQt7XGBKmasjA2F58p5QG1KmPHlCxywJ9CYVvcAHorgkeYnWXPVxkNkUK4Df0/
-	628WXIYalsnTgnVle6T4HAGqgnu3rxuCODFybCYvubV4FkcJvIkJf3XFOzA==
-X-Received: by 2002:a17:907:7b8f:b0:c55:9f2c:c351 with SMTP id
- a640c23a62f3a-c56a378114bmr340471966b.34.1797586246112; Fri, 18 Dec 2026
- 01:30:46 -0800 (PST)
+        bh=uv/v5PkmbuUdyJmIB8qod5BIvcX+clyTKDNBjZOhTz0=;
+        b=WPMPNU+ncZa1NMHeZiRkb90blwIWaMS2hX1FCU8VZuD6oUEgta8dXmlJ8BBtYrzKWY
+         QMrt8qQD2YhpvAG0a02phGNuziFU72p6tK+OqUyKPkRabgCcdI3dYhiY6Li4jxr55lVS
+         320P37w3W6u3y2vtJoWOg2b+tx6PslGaNUua6G42/q3pv+sFwtXpaNiZ9fnDyyBd4C7n
+         j7DYoNdFa8WOyK1xroGEx3HKLYL1Mwo9SDTzxQaVGyIMlOzkznCSJy833jD5yplDlTka
+         O5lNqyYx9vrF+UqZi5QBlDkqTKSAPFGMO+//73FpkHLSbLMQZlQhUNDe2jaj6Moz4FtV
+         TyJw==
+X-Gm-Message-State: AB4q+uFAB63UCiZPXKHxZkw3Jo3RvmMoIEShcstW3WfR/gafCMYEGO2U
+	qRC6LzunDa21H8ZYRNScSGv2FGfxQXikNRSdPNtg5X4DaNEfZ/il6JRhyE8QHzAN6Fbs
+X-Gm-Gg: AZFdTZeLSUVK72l8EheonAioeZr8FtISCiPVuLl5NKWsWcPPF2vp2tAYI/n7ajelPdm
+	os1aGhzh0yzxuFeH2g2+iaGMSwljhNcf8AYh27v4CmxupyuQ4W0XktYW18DvqbsMtzC+lwGc3SW
+	7pei+ZasnyG5uw+XuzmnP/7jWjVPWICML0SHMTJCW7sUI6iYI0gw+NXpcXotjlwa/L4G/2SU9QR
+	/riRi++i+grtT/SVRn1BwonapixKc26ZA2Std53iO1T91PxOms2+vAL1lo6nQL9Wl54fZHDGv30
+	lHSeKMMXRLYorxwMtJv8Ke2Cc6mmN+CiyVQQCt5OGNdFsq1WoXM0uV3fIbBEcG/LyD77RfX9+Mk
+	Q1ZkCQKGJhwtU16XE6Hdc2+z9MKv02osnopn6UqGdnr0EgrwH3+inFVYqRAijObOeJ0YoaWWd6w
+	22AopoJcyQhiW34GAIaX/2b71fkNWUurNW84tw9JUOKnFtJhWmj6p6nMBQvVQ/FuvwHNB0T1DJm
+	BOmLZW3LKUsR5wuUcshizsbLED2nlF49kLhTg9KF/uT8tp+MEJtfs1BzUKv7Kx+8ef5QW5HjYR0
+	gOrBTSE6Ney2liw4OSoaHfYpKa5FJ1S5OdYuXiAaQZ7hejaJIBotOvPNH9XycANcNmkhbCNldVx
+	NnF1v97Xp5Q==
+X-Received: by 2002:a05:6000:250e:b0:4eb:d1b:e51e with SMTP id ffacd0b85a97d-4ec2001b027mr9152446f8f.34.1797587590176;
+        Fri, 18 Dec 2026 01:53:10 -0800 (PST)
+Received: from [10.0.0.233] (tmo-074-49.customers.d1-online.com. [80.187.74.49])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89f134sm19816723f8f.19.2026.12.18.01.53.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 01:53:09 -0800 (PST)
+Message-ID: <cb091a4c6d757cf60c581eeb318a76acf78754a6.camel@amutable.com>
+Subject: Re: [PATCH] gfs2: hash the quota id instead of struct kqid
+From: Alexander Mikhalitsyn <alex@amutable.com>
+To: Josef Bacik <josef@bacik.io>, Andreas Gruenbacher <agruenba@redhat.com>
+Cc: gfs2@lists.linux.dev, linux-kernel@vger.kernel.org
+Date: Fri, 18 Dec 2026 10:53:08 +0100
+In-Reply-To: <20261215-b4-gfs2-quota-hash-v1-1-cbfa3c30a880@bacik.io>
+References: <20261215-b4-gfs2-quota-hash-v1-1-cbfa3c30a880@bacik.io>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -104,79 +99,52 @@ List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218083232.251194-1-r772577952@gmail.com> <20261218083232.251194-3-r772577952@gmail.com>
- <sashiko-outbox-277031@kernel.org>
-In-Reply-To: <sashiko-outbox-277031@kernel.org>
-From: Jiaming Zhang <r772577952@gmail.com>
-Date: Fri, 18 Dec 2026 17:30:09 +0800
-X-Gm-Features: Aa3M54q8c6GMlwLBqRi23FFw1mDytM6FSjbLjn1lVSsek-ZeJ5yqPobSWc1uEP0
-Message-ID: <CANypQFaNE1_L3GMe_GQPPWR2zjiSOwxeCZddJ3OMTUUNXvn1sw@mail.gmail.com>
-Subject: Re: [PATCH v4 2/2] gfs2: discard mismatched I_NEW inode in gfs2_inode_lookup
-To: sashiko-reviews@lists.linux.dev
-Cc: Andreas Gruenbacher <agruenba@redhat.com>, gfs2@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-<sashiko-bot@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=8818=E6=97=A5=E5=91=
-=A8=E4=BA=94 16:46=E5=86=99=E9=81=93=EF=BC=9A
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] gfs2: discarding mismatched I_NEW inode breaks stale NFS
->   lookup caching
-> --
->
-> commit 362d4cc4e7b5e0a9ece836d663de7d8f81e43ac9
-> Author: Jiaming Zhang <r772577952@gmail.com>
->
-> gfs2: discard mismatched I_NEW inode in gfs2_inode_lookup
->
-> This commit checks for a no_formal_ino mismatch during DT_UNKNOWN
-> instantiation in gfs2_inode_lookup() and discards the newly allocated
-> inode via iget_failed() before unlock_new_inode().
->
-> > diff --git a/fs/gfs2/inode.c b/fs/gfs2/inode.c
-> > index b8a06007e62e4..bfa30b1fa06a1 100644
-> > --- a/fs/gfs2/inode.c
-> > +++ b/fs/gfs2/inode.c
-> > @@ -215,6 +215,12 @@ struct inode *gfs2_inode_lookup(struct super_block=
- *sb, unsigned int type,
-> >                               glock_clear_object(gl, ip);
-> >                               goto fail;
-> >                       }
-> > +                     if (no_formal_ino && ip->i_no_formal_ino &&
-> > +                         no_formal_ino !=3D ip->i_no_formal_ino) {
-> > +                             error =3D -ESTALE;
-> > +                             glock_clear_object(gl, ip);
-> > +                             goto fail;
-> > +                     }
-> >               } else {
-> >                       ip->i_no_formal_ino =3D no_formal_ino;
-> >                       inode->i_mode =3D DT2IF(type);
->
-> [Severity: Medium]
-> Does discarding the newly instantiated inode here cause repeated stale NF=
-S
-> lookups to thrash cluster glocks and remote page caches?
->
-> When a stale file handle hits a block reused by a live inode (di_nlink > =
-0)
-> with a cold glock LVB, retaining the live inode on the VFS LRU lets
-> subsequent lookups via gfs2_get_dentry() -> gfs2_lookup_by_inum() find it
-> cached in iget5_locked() and return -ESTALE in memory with no glocks take=
-n.
->
-> Jumping to fail calls iget_failed() and drops the inode, while the LVB
-> stays cold because gfs2_inode_remember_delete() only runs on unlinked
-> eviction.  Each repeated stale RPC then re-runs the I_NEW path, taking th=
-e
-> inode glock in LM_ST_EXCLUSIVE, checking the rgrp, and reading the dinode=
-.
->
-> If another cluster node is actively using that live file, each repeated
-> LM_ST_EXCLUSIVE acquisition forces it to demote its glock and run
-> inode_go_inval(), truncating its page and metadata caches.
->
+Hi Josef,
 
-Hmm, looks like this patch cannot fix this issue definitively and may
-also introduce new issue, maybe it should be dropped in v5.
+On Wed, 2026-12-16 at 15:17 -0500, Josef Bacik wrote:
+> gfs2_qd_hash() hashes all the bytes of struct kqid.=C2=A0 That only works
+> because it doesn't have any padding.=C2=A0 If somebody makes kuid_t
+> bigger,
+> there'd be padding, and the same id could end up in different
+> buckets.
+>=20
+> Hash the id and the type instead.=C2=A0 No functional change.
+>=20
+
+If I understood it right, your point is that once we go with
+k{u,g}id_t extension, padding can contain garbage after passing
+struct kqid by value or returning it (or even copying), right?
+
+> Signed-off-by: Josef Bacik <josef@bacik.io>
+
+Anyways, this change makes code cleaner, because we should never
+rely on how (struct kqid) is built. Please feel free to add:
+
+Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+
+Kind regards,
+Alex
+
+> ---
+> =C2=A0fs/gfs2/quota.c | 2 +-
+> =C2=A01 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/fs/gfs2/quota.c b/fs/gfs2/quota.c
+> index b2984fb7b35c3..ade7e341be3fb 100644
+> --- a/fs/gfs2/quota.c
+> +++ b/fs/gfs2/quota.c
+> @@ -88,7 +88,7 @@ static unsigned int gfs2_qd_hash(const struct
+> gfs2_sbd *sdp,
+> =C2=A0	unsigned int h;
+> =C2=A0
+> =C2=A0	h =3D jhash(&sdp, sizeof(struct gfs2_sbd *), 0);
+> -	h =3D jhash(&qid, sizeof(struct kqid), h);
+> +	h =3D jhash_2words(from_kqid(&init_user_ns, qid), qid.type,
+> h);
+> =C2=A0
+> =C2=A0	return h & GFS2_QD_HASH_MASK;
+> =C2=A0}
+> ---
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+> change-id: 20261215-b4-gfs2-quota-hash-1ce700f487af
