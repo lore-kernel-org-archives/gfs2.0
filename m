@@ -1,91 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797572729;
-	b=kIhjsG4FqdvYV7M9X+UsO9hCFbpOwLKK4cMKCD2sH/KGVly54yiLfYMRRWMZv4PuWoC/
-	 YnbtkeWQlQmt764CKChSod6+MqgkOEcLXPuNwgzks4ZmSvtx3+KC55JPXwcVNf3UvvcA8
-	 OLfFgldQWfCAOnswxa3t16YYSZZY8gVC4fJl4YjTpeFZxnMhOGJJFeqzQ5jORxWDCLJMR
-	 94HZ28I3eSHsKr52D5FQwdHsxqRJpp5TLu5PyxK6LzZcrKwHWZDGYrmK7vKHcS3oINUtk
-	 3FRd467WmErdEZy0Bnb5kofJwVl6ycCkcasGe+UHZ6l738/6Z0buncqWRw6KHN6nlkQ==
+	t=1797572732;
+	b=iUtn5TafwFPBj+2m+exoEoz5ZlkLFAKpbA2s+TmHMcyTmyg54KW7ZAuaaXJ1Mdul0W4H
+	 RPN2vHWw2S/gfS0tx6KmPmKOnOAOeCAe3waNIYXeG/CYDOiujDTAszVQFxtAqhnOgHUfH
+	 K9F33GoSi/c8Gt6juH1qavWJBB2sw5vEmbOpVSnxLnb7a8EPYzP0PNf3mvG6BLaGuEzZc
+	 F0A8ZYUKFSKQ6ef6QBL5ke1QiIfuWmn5LUafbmjCgw347iOfpLa6dkTasIplHwlH6bD9R
+	 Nmh53oNgli+CTbESlaSGG0IJd+B570ijSZAmV4knzjGQHBi7h2wiCsNnF2FuIyqanuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797572729;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797572732;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=We5Cl+6c7ZamFdfsqDY8Cz+Pk7X0wqXuK5gY3q8eNBU=;
-	b=pOnedMoZbxeTXec1u5Zu3MMQ3E20c6gy20wv49LspKsS9vBUIp66XuNWU3iaxGT2Efol
-	 q2GlBz6UocGj4bnMnE4ONUXOIumlHAO0BBJQJ4+5CBf8t88J0bkMSwSwz4foyybt9zvJ9
-	 bLT4IlYI9Q9FmjJZJHfc9D4TWuR/O2hLE0zxncJ7G9HeyaqV/+zVAuJhO1S8FqO6rwdMe
-	 2XkxBhPaEqJbnd28micPqINm4AywDZl79hC/FuN37h9jC5HPY86Z56mgsiftrhKQglWCm
-	 YDABGRsXV9qiNQE9ue7/mNZiX6FnWV156GAQ0o/MbUKoiZk08mGe5L1LVVRk9LBtzpg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/ToScl3+YyHRgevB3l7N/GLWQCTkQaXWygz3cRTYaVg=;
+	b=bwCc5oxnU5jyVTMlwQ+T8XIrrU0+pelsKxObM4ZIRKPLdnYQB2KIE9Kgj9hHEPy6LrNj
+	 I/J7ALdkRY9fOioNhItutdk1eRgHhAC5fSXF9GujJGz9qjzE5lQUhy6vRzWyJgb1G1Lqq
+	 lW0rw+y/x7RfvQM97gB+L6wYBokAUYIkRktRpdhhUrWeQbXChqNrebrRpko39/qSYN2yk
+	 MxDlOI9K+psiu4/UTseXlBGwuI23S1nRogIX0hFVkbkdKSAopiDa/DFVLh0JSINkkcWo5
+	 Gi1A7C0ahPbOjQ36bz9zI+8keTNxK3uMppTRL7ce6gfH2veNqNovtrWbSO19/2JOJAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VyYmterC;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w5Q1ft2V;
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8EF6606A32C
-	for <gfs2@lists.linux.dev>; Fri, 18 Dec 2026 05:45:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8EF6606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16D87606A31D
+	for <gfs2@lists.linux.dev>; Fri, 18 Dec 2026 05:45:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16D87606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VyYmterC
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1a6b24b52so858078a12.3
-        for <gfs2@lists.linux.dev>; Thu, 17 Dec 2026 21:45:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w5Q1ft2V
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce1a8387e58so1416308a12.0
+        for <gfs2@lists.linux.dev>; Thu, 17 Dec 2026 21:45:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797572728; x=1798177528; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=We5Cl+6c7ZamFdfsqDY8Cz+Pk7X0wqXuK5gY3q8eNBU=;
-        b=VyYmterCUiQMe6/WQtKj4PCQGbfgfLEY3QuqftZ7/mY9LYljiT0Ab/H7wLtsYv93AX
-         lkoVa0Ka7sHbNxWY6q6+6T1n5pyvud0BSWZ4b0Rt8IOrpq0xlvT2YbudzN0+H/dVE4WV
-         H61x7F4a9JlVRE5kp2HUk5mnYSytYQSUdsBNdnzy42AKBAasrl0PJNb1pxTDJcZ/Nq6t
-         CApMO7mR2oAZePcBuKAbRW1RICtCxTZIGRzHi/AdZ7U0PoQW6nnfmmcjzQZHIZvMnWW/
-         z1rTrHBfnaEdfY8mypadlVxsfIbC30ykVEe0G8EDx14hWaUDpcuzIQF98x3PuqC0UWQO
-         s2Ew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797572728; x=1798177528;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797572731; x=1798177531; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=We5Cl+6c7ZamFdfsqDY8Cz+Pk7X0wqXuK5gY3q8eNBU=;
-        b=w4X4heEfdC3+B1v03038lvTTb+NDQR7+u2mV7HRwK/Qh5oP4fg5jnYGUowL3TkfjhS
-         JivrzSbH+tkBCsAJcsYB1f3cLNVnuCnE3G6CMdOe7IXuArmBcxr9QXxlfXRHAzGtGgVA
-         Gzcimw/l9IgKYG5HplhaMNf71EUH058TVVg4Cc7HEpUyzgP5/2xG7FVChTuZVvisAUhn
-         5mxNajlLnmYPz5y6+Lg/W3wdwbu+gHTyZM6xlYKp58hQYy0TeJ16XSyUASQtfBTa8edj
-         t39VBTONoZWzU7pFDkoF6dnQmYO9O+M8f8hWQIXrG0DCB/UlmzF2DfgRpicIQAET5Q1i
-         2M9g==
-X-Forwarded-Encrypted: i=1; AL+hErEsXrW1OHqRyjAho0+9rZXZpCRGBZhO4Z4C1oBahHR7C1ycHz3B7+oH5EktxAkwJ4/AUQf4@lists.linux.dev
-X-Gm-Message-State: AB4q+uFRSFMtoMRg++bha0929Cy42TyS668jMRLuyzYoCBPvTPzcbxLH
-	TJdvJqHyYFtP8QpvYL7Dho3Og8DVTIP+SOxYXSP0t+85/a8zztQ2db5s
-X-Gm-Gg: AZFdTZfMPGQ/TBMrNkxdFVNvz5NC0Kaw91aV65pI+fAXmF26AGImFWYQqQvaL1aWyqE
-	+OpBCZ/uwGPLzwlaQcluAnO+2P9fh5k5KR+VwJUMoWWMyGpjq6cXT8gWXGpMJ97kE3fyMXEQ80m
-	PYph/qjzRc/Hye2QP7Iq1jXCCYzlBfYrY4jrBGo9mKp0crQ3jIvzOSOivQVagNaJi8bh4gzeKhx
-	f0blTMq2JeX/5yzeBHc3NKc4hs/hD0abFmPV8oYdINtnKpQckkXDbMzhYjwVoHnzLBUS/o3j24P
-	3jL5muTHQY45RtdiyK3NIpNBg7P2iEXmnySZaHFVz4Tn/hbrJgPKORZYTmfa3GdaREmJNGh0CRG
-	ECfP2+lB1VomktJmFlnnUk6JbnO7zC/HNk4AM0SE68p1dMxSa97OIBDSV/hW4XNxZSGFZuM+Ivs
-	FBqyT8nyTq/Pe9BSf+yvSbfnFJr0TSku6dbK27qAREriRtzy0OYuOJ/oD9Gux6wzCAdu8DBb661
-	WGzeE3czwfZ+B2nmAFtb6QkR2VGzcphooZF0uvBlaXJV4JMQ0m8kD3dbpQm0cvX2WzyDdJ9/Vhd
-	rMaHk4Q1SoRzJ+pGU+1PoZ/8o7hYrd0fPkJ4bBt+isRY7UqV45LjFquLdPNI4TQ=
-X-Received: by 2002:a05:6a21:e083:b0:423:7f9a:cfd6 with SMTP id adf61e73a8af0-429e8c9ca78mr4496848637.17.1797572727837;
-        Thu, 17 Dec 2026 21:45:27 -0800 (PST)
+        bh=/ToScl3+YyHRgevB3l7N/GLWQCTkQaXWygz3cRTYaVg=;
+        b=w5Q1ft2VB9rCgcryMe/U9nNxeEPMaUbMf3F9dZnXictAR/o5zUEbhR/jw9W+kJu5PC
+         ocLfi1/O1/Yw3Tzsb/DUc8jXx0CBLZWdxP1al3K0rqpy7gaVzOwCONCgpUQ72+j3uzVU
+         2oVnNsb71FfqJUH1tmbYcL65yxTzSM5lkjOfYZwVNDTftTcNOGb6uLYo+qcUgmRlN5Sd
+         N02mMjIlV+8mL8BocUFCW5ErGmpX2AE619yEQYMIIKF+5evp/5p/ptins0gKdvG/Rsq2
+         jsIlnBCS2bgOQ1MyIB7uuPVTg46Wc2BEvMtgo2cV+6DFzBUZ1yWkT3KvzoAk+TyBNNnJ
+         18/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797572731; x=1798177531;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/ToScl3+YyHRgevB3l7N/GLWQCTkQaXWygz3cRTYaVg=;
+        b=xewbQtC/R5hwf86lxKuA/aQkeUWkX3WJc1IB9999m4Vl98vxAffMnCDnVZ+At1H7yq
+         0gmA37wfD4c7lR2BTgds02f914PsVHI2XL7GiQtvIZSvaUj0jswlOf5rmRYjrNMs1V29
+         shiAjWFzDp9Gu5lgZRpTXCmqtfRsd9SmWIf8ZGIvx+Qc18Ietd3XJWrBUKjxj8roSkyk
+         cb25XfgM2OaCckLlfu/dlWJlF4QTHGhK4uIQQDkdZBzw1UT3/eIfkzzoZN3oJ3l8xM0t
+         Zt6WFAD63TDAwBWnm2zNrINVhysO0uoGlU/j8zVLiQ57ukk4+7VPXADYNtHtF5cEE8yG
+         Ir7w==
+X-Forwarded-Encrypted: i=1; AL+hErGHr1tkBhC5S3DfA+AWfRBIsdVI4Bde0N/4vETTARbphw6GHD/zZ5rArzDjgyoMiohQSs9Y@lists.linux.dev
+X-Gm-Message-State: AB4q+uEMweRWr2qXdhNUWCfWoNoF/JgmclUgAMvXbJvrJGOP+i3SXGuA
+	tA65Nk/P8EuDpgq8chf4ncTF2r+++CV7ykJ0fWjA8ZjLx1p3D15KLs1A
+X-Gm-Gg: AZFdTZdU4q7UhUPAtvVUeYeW1qklyaCHg0x6KmEcmio9oNSexIzFPKXVEcD/VmyMgRY
+	j/lSiIQ+UG5OeSTP5DNBf4iwYMYaPcJTgTcW6ujTCi7YU7H8PFKtlSSgKtPUB0IAa/LBJ2qXpGt
+	9dIa6xhZd25VE1g/lR/gDg+IrqKza/D17AoKnkLDtc6g2YNGDYAAa6l+XJScQqtI8my3Ig86rlN
+	qRg9Fua8FU3yslxeJrphNxMneL92juPppi0zA/kz1VxaY0JZS3uKLkuHkMHj3zQzvd37kdfrMUT
+	sbJ/CUkjTLOdoR6snSS4hdyaKP0EWQE+uFeVJfEyooAwryKXMalMAQSoCj3DQ25Ad+e/rHLZalI
+	qMnR+onHCXirtJJG57u48bO6jTo1tyWC/RZ5kCJ9fs+K35EJMPp2oHHf6/YqcfczIO96W6gidhb
+	JFXjkRlWCEsRGREBM9eCham/eyApWY9VkqA8Tood38lZDn1Tv+IyOwsdjNIWOHvtoEqk73hQyD8
+	DvIp2vjm1NooF/OJJd+fFbGlB3gdFdUchvGdFB/PofAFumF/ad57aWk4nJqzUaoUqGGfpljVI+b
+	bR4mTRNiAC9Rr4ZiVSoHT21qBYdC4UuHWORIIklg+LBYTdi+m/0IEpEqA1CD6qgFmisMDFAIVOQ
+	LXmGK1EJh
+X-Received: by 2002:a05:6a21:6116:b0:408:d8f0:5424 with SMTP id adf61e73a8af0-42b4640f34cmr1151127637.68.1797572731242;
+        Thu, 17 Dec 2026 21:45:31 -0800 (PST)
 Received: from ustb520lab-MS-7E07.. ([115.25.44.221])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf8b2f9sm7813076a12.23.2026.12.17.21.45.25
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf8b2f9sm7813076a12.23.2026.12.17.21.45.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 21:45:27 -0800 (PST)
+        Thu, 17 Dec 2026 21:45:30 -0800 (PST)
 From: Jiaming Zhang <r772577952@gmail.com>
 To: Andreas Gruenbacher <agruenba@redhat.com>,
 	gfs2@lists.linux.dev
 Cc: linux-kernel@vger.kernel.org,
-	Jiaming Zhang <r772577952@gmail.com>
-Subject: [PATCH v3 0/2] gfs2: avoid infinite retry on inode hash collision in gfs2_create_inode
-Date: Fri, 18 Dec 2026 13:45:18 +0800
-Message-ID: <20261218054520.84792-1-r772577952@gmail.com>
+	Jiaming Zhang <r772577952@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v3 1/2] gfs2: avoid infinite retry on inode hash collision in gfs2_create_inode
+Date: Fri, 18 Dec 2026 13:45:19 +0800
+Message-ID: <20261218054520.84792-2-r772577952@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261218054520.84792-1-r772577952@gmail.com>
+References: <20261218054520.84792-1-r772577952@gmail.com>
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -97,53 +102,140 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series fixes infinite -EBUSY retries in gfs2_create_inode() on
-inode hash collisions:
+When creating a new file or directory, gfs2_create_inode() allocates a
+dinode block via alloc_dinode() and inserts the new inode into the
+inode hash table keyed by its block address, retrying unconditionally
+on -EBUSY:
 
-- Patch 1 checks the inode hash table with find_inode_nowait() inside
-  gfs2_alloc_blocks() before modifying a resource group bitmap, catching
-  corrupt bitmaps that mark a live dinode block as GFS2_BLKST_FREE
-  without touching the bitmap, and defers gfs2_cancel_delete_work(io_gl)
-  and io_gl->gl_no_formal_ino assignment until after
-  insert_inode_locked4() succeeds.
-- Patch 2 checks no_formal_ino inside gfs2_inode_lookup()'s DT_UNKNOWN
-  instantiation path before unlock_new_inode(), so a stale lookup (such
-  as NFS file handle lookup) discards mismatched I_NEW inodes via
-  iget_failed() instead of leaving stale inodes on the LRU.
+	if (error == -EBUSY)
+		goto retry;
+	if (error)
+		goto fail_gunlock2;
 
-Changes in v3:
-- Split into a 2-patch series.
-- Patch 1: Detect live cached dinodes in gfs2_alloc_blocks() via
-  find_inode_nowait() before gfs2_alloc_extent() modifies the bitmap,
-  failing via rgrp_error (-EIO) instead of checking after allocation.
-- Patch 1: Drop ilookup5(), the 5-second timeout, -EBUSY create
-  failures, and deferred ip->i_gl assignment in gfs2_create_inode().
-- Patch 1: Defer gfs2_cancel_delete_work(io_gl) until after
-  insert_inode_locked4() succeeds and add cond_resched() on retry.
-- Patch 2: Discard mismatched I_NEW inodes in gfs2_inode_lookup() before
-  unlock_new_inode().
-- v2: https://lore.kernel.org/lkml/20261217181651.3636178-1-r772577952@gmail.com/
+If a corrupt resource group bitmap marks a live dinode block (such as
+statfs, rindex, quota, root, or an open-unlinked file) as
+GFS2_BLKST_FREE, gfs2_alloc_blocks() hands out that live block address
+and marks it allocated.  insert_inode_locked4() then finds the live
+inode still hashed, drops its temporary reference, and returns -EBUSY.
 
-Changes in v2:
-- Keep insert_inode_locked4() and inspect collisions via ilookup5().
-- Unwind transient SIGKILL (-EINTR) and 5-second timeout (-EBUSY) via
-  fail_gunlock2 without withdrawing the filesystem.
-- Defer ip->i_gl assignment until after gfs2_trans_begin().
-- Use a boolean retry flag and sample the deadline before each attempt.
-- Report corruption on GFS2_I(old) instead of dip.
-- v1: https://lore.kernel.org/lkml/20261206115601.482515-1-r772577952@gmail.com/
+Given a corrupted image, gfs2_create_inode() then spins forever while
+holding inode_lock(dir) and the exclusive directory glock.  Concurrent
+lookups block forever in gfs2_permission().
 
-Jiaming Zhang (2):
-  gfs2: avoid infinite retry on inode hash collision in
-    gfs2_create_inode
-  gfs2: discard mismatched I_NEW inode in gfs2_inode_lookup
+Check the inode hash table with find_inode_nowait() in
+gfs2_alloc_blocks() when allocating a dinode, before
+gfs2_alloc_extent() modifies the bitmap.  While the exclusive resource
+group glock is held and the block is still GFS2_BLKST_FREE, a live
+cached inode proves bitmap corruption.
 
- fs/gfs2/inode.c | 16 +++++++++++++---
+Skip inodes with I_NEW, I_CREATING, I_FREEING, or I_WILL_FREE so
+concurrent lookups, failing creates, and in-progress evictions are
+unaffected; on a live collision, jump to rgrp_error to mark the
+resource group read-only and return -EIO without touching the bitmap.
+
+Also defer gfs2_cancel_delete_work(io_gl) and io_gl->gl_no_formal_ino
+assignment in gfs2_create_inode() until after insert_inode_locked4()
+succeeds, and yield with cond_resched() on transient -EBUSY retries.
+
+Fixes: 4ec3c19d058f ("gfs2: Handle -EBUSY result of insert_inode_locked4")
+Closes: https://lore.kernel.org/lkml/CANypQFZ_xTpeMAMNh_yQBsyEMvGYEQ-NeHv=tGghj3LHpR=muA@mail.gmail.com/
+Cc: stable@vger.kernel.org
+Assisted-by: Antigravity:Gemini
+Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
+---
+ fs/gfs2/inode.c | 10 +++++++---
  fs/gfs2/rgrp.c  | 35 ++++++++++++++++++++++++++++++++++-
- 2 files changed, 47 insertions(+), 4 deletions(-)
+ 2 files changed, 41 insertions(+), 4 deletions(-)
 
-
-base-commit: 14f0bcf3021bd53d58a5a0edaa37c64521f9c6f0
+diff --git a/fs/gfs2/inode.c b/fs/gfs2/inode.c
+index 75fb1a0c9142..b8a06007e62e 100644
+--- a/fs/gfs2/inode.c
++++ b/fs/gfs2/inode.c
+@@ -18,6 +18,7 @@
+ #include <linux/iomap.h>
+ #include <linux/security.h>
+ #include <linux/fiemap.h>
++#include <linux/sched.h>
+ #include <linux/uaccess.h>
+ 
+ #include "gfs2.h"
+@@ -845,16 +846,19 @@ static int gfs2_create_inode(struct inode *dir, struct dentry *dentry,
+ 	error = gfs2_glock_get(sdp, ip->i_no_addr, &gfs2_iopen_glops, CREATE, &io_gl);
+ 	if (error)
+ 		goto fail_dealloc_inode;
+-	gfs2_cancel_delete_work(io_gl);
+-	io_gl->gl_no_formal_ino = ip->i_no_formal_ino;
+ 
+ retry:
+ 	error = insert_inode_locked4(inode, ip->i_no_addr, iget_test, &ip->i_no_addr);
+-	if (error == -EBUSY)
++	if (error == -EBUSY) {
++		cond_resched();
+ 		goto retry;
++	}
+ 	if (error)
+ 		goto fail_gunlock2;
+ 
++	gfs2_cancel_delete_work(io_gl);
++	io_gl->gl_no_formal_ino = ip->i_no_formal_ino;
++
+ 	error = gfs2_glock_nq_init(io_gl, LM_ST_SHARED, GL_EXACT | GL_NOPID,
+ 				   &ip->i_iopen_gh);
+ 	if (error)
+diff --git a/fs/gfs2/rgrp.c b/fs/gfs2/rgrp.c
+index 3ac751eea055..a775d7fdac5b 100644
+--- a/fs/gfs2/rgrp.c
++++ b/fs/gfs2/rgrp.c
+@@ -2410,6 +2410,33 @@ static void gfs2_set_alloc_start(struct gfs2_rbm *rbm,
+ 	}
+ }
+ 
++static int gfs2_inode_in_cache_match(struct inode *inode, u64 hashval,
++				     void *data)
++{
++	bool *found = data;
++
++	if (GFS2_I(inode)->i_no_addr != hashval)
++		return 0;
++
++	spin_lock(&inode->i_lock);
++	if (!(inode_state_read(inode) &
++	      (I_NEW | I_CREATING | I_FREEING | I_WILL_FREE))) {
++		*found = true;
++		spin_unlock(&inode->i_lock);
++		return -1;
++	}
++	spin_unlock(&inode->i_lock);
++	return 0;
++}
++
++static bool gfs2_inode_in_cache(struct super_block *sb, u64 no_addr)
++{
++	bool found = false;
++
++	find_inode_nowait(sb, no_addr, gfs2_inode_in_cache_match, &found);
++	return found;
++}
++
+ /**
+  * gfs2_alloc_blocks - Allocate one or more blocks of data and/or a dinode
+  * @ip: the inode to allocate the block for
+@@ -2451,8 +2478,14 @@ int gfs2_alloc_blocks(struct gfs2_inode *ip, u64 *bn, unsigned int *nblocks,
+ 		goto rgrp_error;
+ 	}
+ 
+-	gfs2_alloc_extent(&rbm, dinode, nblocks);
+ 	block = gfs2_rbm_to_block(&rbm);
++	if (dinode && gfs2_inode_in_cache(sdp->sd_vfs, block)) {
++		fs_warn(sdp, "dinode block %llu already in inode cache\n",
++			(unsigned long long)block);
++		goto rgrp_error;
++	}
++
++	gfs2_alloc_extent(&rbm, dinode, nblocks);
+ 	rbm.rgd->rd_last_alloc = block - rbm.rgd->rd_data0;
+ 	if (!dinode) {
+ 		ip->i_goal = block + *nblocks - 1;
 -- 
 2.43.0
 
