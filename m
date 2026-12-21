@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797829499;
-	b=4iFAxlaQrAhFxdZAZRuBJ2pzvEsDJHJbTUOv53Cjuef7iBHvvHZK64IADIAqxaGwa7Z3
-	 cDzDwrQTUIma3yk10cuaMBXrRQnZHR8PaxEBJsT+9wmR6G+3G+PqfBjdLSBReqWh22Xa0
-	 LqP+Jp4I1M7j0Th4SCKlg7IEQrxoU0sCpgQ0pI/fKme1P8qbPWXmzei27LY17iEln1G42
-	 OUr9JpcFKeweWer+wzuYLXKBWmrFwC7ajPbdWVoWh2KE6S0ClyaNhzwZ2nwLn4RRjddj5
-	 Z3HZHfHyiWa/Swk6FiSSUK90dhEwYcM/Mf1Bp3fz/C0MgbLR0d3JRdDaKyv/5PsLJVw==
+	t=1797829500;
+	b=u1iCL9eJDhgMBWzrH+C8Vu8JG3CZRq3kZQYiD9vQ2XSBadzYWhqiQ3ms7qHheY32WT1Z
+	 VrDfJRoJydO4gCLQCoSxLVedJePiBsaiJ/ycyGbfSP0uB72h/8OMUo5g1Ka3tPWip4m9l
+	 JN1sdC4YRYBiiOcG1UUOTRuBQfHuOQwbB8o12rcawcLtid9cecfJ/UbO5+XUKzy/OpcUQ
+	 1sarkID8DY9vLfDypkOKAQqAZfSH4e7z1OUzy68MumD9jJCfKZr35/jvRzhxIHXDGxMac
+	 3BAiKJNYIYIxinNEYtYNboB0Sh2QjnKC0MOzpEgf/H0l6Q+5dSpXTZKr5xywO1n4Acg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797829499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797829500;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=lcHe+r5v861UvyPMyf/UGMOUDDNmx5z7d7V/gI02b5M=;
-	b=WyorzKfVRgXBeTdemuL27r2VAIT/qWz6wPYP6jBa2l3M59yRghQq63P07h6q/7Ix/lb5
-	 kcSpbBGhbqc3clfuVE8JY3QWtgHhi4dkTbWEyGhbtaxiQVddbqvg6YcLCFZAYLX3JtjiZ
-	 P+Ivrv9z7vNpZoJ+btNsIM37WKxIeA0dVaFuvCltK8Bq2C6/oU0E9nTl6Y+Ryy8EJYTxr
-	 Y3t8YufgnPc6kaQlUO8Dw+aJMyg6CJTXXTuLDes1KzMDU2LHI9VrrB2m/z5maA9Y2ChMB
-	 PLqjTFTgyQMI3+X/qzjq533PObp2v0XlPqnPgxct8XMr7HZWU0jcgNXBRRzDR/0nimQ==
+	bh=YxlK/J0IJ1sMIM9p4j4d7O0jb/tTpHH1dyfvcB5Ivo4=;
+	b=QX27VzcTFzNmRSMFniljYukJFiFVVfpSK+7UiDhXCID0EWfYSZcpZcZQBMgKzeG/F2Zf
+	 ooaMdmuwROVtetoTE15ivmfnK+GZC7UHim+Xcu1w3sgMtXgxLJk8sWvNgkjsUe3VX/QdG
+	 pvdRTN7dZGrj1IklxerorBjKme/FOWJBXGIq7dUrBPGpXCKJ1M/8C/NNBfdsghR1ePEb6
+	 CKkDcDWKMrIOt0HK9i83+GlbWxdw11vhlavOjE2ZgmM7FsvcFLuJav7PX3EOgSLZEK8vt
+	 ml3VfUYFTgjeV4HsIlbzgDWDiuiPG1Tk+PQzNAZfdqSLhmmvc7QO/qEL/ArwMuMcJvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=otcaix.iscas.ac.cn;
 	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
@@ -25,21 +25,21 @@ Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 458C4606A33B
-	for <gfs2@lists.linux.dev>; Mon, 21 Dec 2026 05:04:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 458C4606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4DFC606A33B
+	for <gfs2@lists.linux.dev>; Mon, 21 Dec 2026 05:04:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4DFC606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
 Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-05 (Coremail) with SMTP id zQCowACnCkRdsyhrn4eBAA--.2269S12;
-	Mon, 21 Dec 2026 13:04:55 +0800 (CST)
+	by APP-05 (Coremail) with SMTP id zQCowACnCkRdsyhrn4eBAA--.2269S13;
+	Mon, 21 Dec 2026 13:04:57 +0800 (CST)
 From: wangyang <wangyang25@otcaix.iscas.ac.cn>
 To: Andreas Gruenbacher <agruenba@redhat.com>
 Cc: gfs2@lists.linux.dev
-Subject: [PATCH] gfs2: add smp_mb__after_atomic() before wake_up_bit() in
- gfs2_clear_glop_pending()
+Subject: [PATCH] gfs2: add smp_mb__after_atomic() before checking
+ sd_log_blks_needed in gfs2_log_release()
 Date: Mon, 21 Dec 2026 05:04:29 -0000
-Message-ID: <179782946959.3834726.6501716882243598480@otcaix.iscas.ac.cn>
+Message-ID: <179782946959.3834726.9439892894269840582@otcaix.iscas.ac.cn>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: gfs2@lists.linux.dev
@@ -51,10 +51,10 @@ List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:zQCowACnCkRdsyhrn4eBAA--.2269S12
-X-Coremail-Antispam: 1UD129KBjvJXoWxJr17JrWxuFW7GF1fuF4xCrg_yoW8Gr45p3
-	W8AFyrCFZIq34DW3ykKr10gw1j9FZ5Cw4vy393u3ZxZrZFq34xtw1SkF4DGw1rAFZ7uFWf
-	Ww13Cws3Aas8ZrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:zQCowACnCkRdsyhrn4eBAA--.2269S13
+X-Coremail-Antispam: 1UD129KBjvJXoWxJr18ZryxGw1DKw1xWw17KFg_yoW8XF4kpr
+	s7Kr15GF1DWr4UXa9xKr1Fqw1kKF95CFyfXr48Wa13XFZFqasIva17uwsrJFn3ArsrZr1U
+	Za4UCasrJryUAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUUPvb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
 	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
@@ -71,44 +71,45 @@ X-Coremail-Antispam: 1UD129KBjvJXoWxJr17JrWxuFW7GF1fuF4xCrg_yoW8Gr45p3
 	vjxUgvJmDUUUU
 X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-Insert `smp_mb__after_atomic()` between `clear_bit_unlock()` and `wake_up_bit(&ip->i_flags, GIF_GLOP_PENDING)` in `gfs2_clear_glop_pending()` (`fs/gfs2/glops.c`).
+Insert `smp_mb__after_atomic()` after `atomic_add(blks, &sdp->sd_log_blks_free)` in `gfs2_log_release()` (`fs/gfs2/log.c`).
 
 Affected Location:
 - Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
-- File: `fs/gfs2/glops.c:277`
+- File: `fs/gfs2/log.c:473`
 
 ```c
-static void gfs2_clear_glop_pending(struct gfs2_inode *ip)
 {
-	if (!ip)
-		return;
-
-	clear_bit_unlock(GIF_GLOP_PENDING, &ip->i_flags);
-	wake_up_bit(&ip->i_flags, GIF_GLOP_PENDING);
+	atomic_add(blks, &sdp->sd_log_blks_free);
+	trace_gfs2_log_blocks(sdp, blks);
+	gfs2_assert_withdraw(sdp, !sdp->sd_jdesc ||
+			atomic_read(&sdp->sd_log_blks_free) <=
+			sdp->sd_jdesc->jd_blocks);
+	if (atomic_read(&sdp->sd_log_blks_needed))
+		wake_up(&sdp->sd_log_waitq);
 }
 
 /**
- * gfs2_inode_metasync - sync out the metadata of an inode
- * @gl: the glock protecting the inode
- *
+ * __gfs2_log_try_reserve - Try to make a log reservation
+ * @sdp: The GFS2 superblock
 ```
 
 Analysis:
-`wake_up_bit()` missed-wakeup defect in `fs/gfs2/glops.c:276-277`.
+Dekker missed-wakeup defect in `fs/gfs2/log.c:468-474` (`gfs2_log_release`).
 
 Verification:
 `herd7 7.58` litmus verification: AArch64 release-only clear before `waitqueue_active()` load yields `Sometimes 1 3` (`0:X2=0 /\ 1:X2=0`, missed wakeup), fixed to `Never 0 3` with `DMB ISH`; RISC-V yields `Sometimes 1 3` without `fence rw,rw` and `Never 0 3` with `fence rw,rw`.
 
 Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
 ---
-diff --git a/fs/gfs2/glops.c b/fs/gfs2/glops.c
---- a/fs/gfs2/glops.c
-+++ b/fs/gfs2/glops.c
-@@ -274,6 +274,7 @@
- 		return;
- 
- 	clear_bit_unlock(GIF_GLOP_PENDING, &ip->i_flags);
+diff --git a/fs/gfs2/log.c b/fs/gfs2/log.c
+--- a/fs/gfs2/log.c
++++ b/fs/gfs2/log.c
+@@ -466,6 +466,7 @@
+ void gfs2_log_release(struct gfs2_sbd *sdp, unsigned int blks)
+ {
+ 	atomic_add(blks, &sdp->sd_log_blks_free);
 +	smp_mb__after_atomic();
- 	wake_up_bit(&ip->i_flags, GIF_GLOP_PENDING);
- }
+ 	trace_gfs2_log_blocks(sdp, blks);
+ 	gfs2_assert_withdraw(sdp, !sdp->sd_jdesc ||
+ 			atomic_read(&sdp->sd_log_blks_free) <=
 
