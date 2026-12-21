@@ -1,56 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797831045;
-	b=H5gYEKeDSuH5jJ4o3nU2DBUiehb35qazskQCN8LFftgYBM8W4Bqpu1nf3rAHQy/5PmQw
-	 YjGqjIV3v/m8X9gZk42mkUjpKrjIIP49RlZ79azDILl/QMZxlz4nY+Mt5EBGusJfHuA7U
-	 Q7RESdUJE6BjC1vTWwky8pdp/iSA71sxHzKudnXgBWS5a+85otIWA67ffBfeyXs7tNy+g
-	 oL9/rFKja6AlwbeVivEPCvzgxFdRTlvnffcmaUemPt4RSaJIeIHuPvdkqBLEMDlJJfx+o
-	 7pYLwzLWLgMwYukQxri8Kq3zxP/8A1Iszs1pe5sdYlvnXk+f8EBwORapppai10fnfrA==
+	t=1797856708;
+	b=wsJUeGA9wMh25ra84WY0IxQb8uQO7tOECE1f5AK4sZPh3A3QlOMFDH3Wd/f01DO/9S9/
+	 Yrf0bSn5ARwF6qBY95IgtfDHwxYiTEyspyOqdLq7Q3/dltYSBQ1fmJ9igDhkZBwrkeESk
+	 hqpYu+lKnenKjN+J+D6aqwd4HLQ8rkCgmS432EWJ6/FV3KscMqryL27mz6u1uQy5RQkol
+	 Js1QmabOvdGi0Tb+rmnzcXTGmyGjsj1TvbG7M0rZNE4+5n9uxIjVg5IEi5ZEy/iaQDC6N
+	 Fkyu+ZCMMwd9tFV/DTbavMxb+fEG8C+/oVrRLqId8MImmMM9XLa9ExngZBXasoQYzyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797831045;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=85lyYi/LlcfPQds+BypNQjscApQJwV0POEsOClOtw7k=;
-	b=QLgsr9aqj3qnmUqyG5293+ayx7n0cJ42nQREuSW57Sng6mY5aIcwVafYsEDM4+n/i5W2
-	 p1iaHtMckMXUgUgvsFpnj7Zj0ZPAYLvx1mLLvoJnWHcr23Zsw/Ll1oMr8PIXhY9XHFNbG
-	 oODCXM9030fW0vxTA0cA9Gdewm5XmtLss90Hjz0das3A3HJ+QQq+ZZTvRndCkMcgqeaKN
-	 iOs4w0Pk8zzJpay8hqFG9D8hkYA2skcjlmPG2o7MAU2A7G5Bw8O2RnO8b8GtoI/hmzM47
-	 78bhf1gy6cS4xzdx5vSsj19hIUEZbNlWKrxy0UZLaE4WEcm1GiArmYoBg34QXUmhYuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797856708;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=8Y9tSs2T0lk1Wjwg7maoEaJQgYGTuzoUVrAZpyOqKAI=;
+	b=4ZFIviRg+wHmhJHakbUnmc15kMeTIrqwtEqyZ4XTsYtjvZXatE9jqTZ625wdOEF+1wyC
+	 TG5D861ssWUp33c+iMRUz5N/lpz5FW2q5YEJoXiy3Vm3Jzb1j9dJ+Iop/O03gh+Qif8CY
+	 saBm+rd1pQxjRHku3GEeM4cALBiveECQ9GXiat1GI7JaP9naskcQfr5JBfImq1PSctsAZ
+	 cnZY/31yohSI5TCYiLpnMRilXl7WMr1S3fEyGdLO8pqhYepjYL0ggLYubsHegv3mVCXLG
+	 h8gEsM97NW0GeLXotmnBV4gx5kl8PtA+A6iV7y3pR6JDISUl/vlNRc4FAyxhFavxr/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o28n4fkS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=otcaix.iscas.ac.cn;
+	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.25
+Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 256A4606A334
-	for <gfs2@lists.linux.dev>; Mon, 21 Dec 2026 05:30:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o28n4fkS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9D1A1F000D9;
-	Mon, 21 Dec 2026 05:30:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797831045;
-	bh=85lyYi/LlcfPQds+BypNQjscApQJwV0POEsOClOtw7k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=o28n4fkS+hoMCw/BcF4i1zFpRYnGI/IdX9DQ6EbyAvO9Hz+TDjh+WVFCgp6KplboV
-	 IbBiIiU/PX4jCfPDq9jkMuOTUPHLlHGrbe8anZ3T4L7arRm+xpoh9zbHQPbE3ojA1f
-	 yqJqkpl8pkNKku2U6hGx7xum6ESgKvlioRZJmaOpHfJRdt0fIDSXdH5sLCKVXqXxtC
-	 aqwnZ8GB7p1+C+M/lCxu5Fi4ZzBOEE2+re9T3o68VD+9Zpjdpa+Q2BYm5xiSQSfAQA
-	 VAAWf8xkhB5SyfTiyksQj/B4AoxAJySBT6CybJlFhiM+fGBk7PZ+zizbf52jZh9a2T
-	 3eqV2C6Xh0khw==
-Message-ID: <sashiko-outbox-280958@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] gfs2: add smp_mb__after_atomic() before checking
- sd_log_blks_needed in gfs2_log_release()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: wangyang <wangyang25@otcaix.iscas.ac.cn>, "Andreas Gruenbacher" <agruenba@redhat.com>
-Cc: gfs2@lists.linux.dev
-In-Reply-To: <179782946959.3834726.9439892894269840582@otcaix.iscas.ac.cn>
-References: <179782946959.3834726.9439892894269840582@otcaix.iscas.ac.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DC5A606A686
+	for <gfs2@lists.linux.dev>; Mon, 21 Dec 2026 12:38:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DC5A606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
+Received: from [127.0.1.1] (unknown [124.16.137.194])
+	by APP-05 (Coremail) with SMTP id zQCowABXukO8HSlrch6HAA--.6070S3;
+	Mon, 21 Dec 2026 20:38:23 +0800 (CST)
+From: wangyang <wangyang25@otcaix.iscas.ac.cn>
+To: Andreas Gruenbacher <agruenba@redhat.com>
+Cc: gfs2@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: [PATCH] gfs2: pair clear_and_wake_up_bit() with test_bit_acquire()
+ for HIF_WAIT
+Date: Mon, 21 Dec 2026 12:37:33 +0000
+Message-ID: <179785665395.729657.2275395529584538916@otcaix.iscas.ac.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -60,77 +51,67 @@ List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 05:30:44 +0000
+X-CM-TRANSID:zQCowABXukO8HSlrch6HAA--.6070S3
+X-Coremail-Antispam: 1UD129KBjvJXoW7tw43KrWDGrW7KrWUJw48Crg_yoW8Xw45pa
+	yrAF1I9a4DGFyDXr4S93yFv34fKa95tas7GrWvkw1UWFW5tr10yrs5KanrGws8tan7Grs0
+	93W3t3y3GF9rtFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPSb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_Jrv_JF4l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv
+	6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcV
+	AaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0E
+	x4A2jsIE14v26F4j6r4UJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2xSY4
+	AK67AK6ryUMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8C
+	rVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUXVWUAw
+	CIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x02
+	67AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr
+	1j6F4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7I
+	U5yqcUUUUUU==
+X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] gfs2: commit message contradicts gfs2_log_release() code and
-  line numbers
-- [Low] gfs2: missing Fixes trailer for commit 5ae8fff8d031 in
-  gfs2_log_release()
---
+gfs2_holder_wake() clears HIF_WAIT with clear_bit() +
+smp_mb__after_atomic() + wake_up_bit() (fs/gfs2/glock.c:327-332),
+while gfs2_glock_poll() checks HIF_WAIT with a plain relaxed
+test_bit() (fs/gfs2/glock.c:1542-1545).
 
-commit fede1c88937cc30c34bd29649a55f71315d356c5
-Author: wangyang <wangyang25@otcaix.iscas.ac.cn>
+Callers such as gfs2_upgrade_iopen_glock() (fs/gfs2/super.c:1252,
+1257) poll gfs2_glock_poll(gh) and then inspect HIF_HOLDER
+(super.c:1267) and gfs2_glock_holder_ready(gh) (super.c:1273).
+On weakly ordered architectures (e.g. arm64/riscv/powerpc), the
+relaxed test_bit() in gfs2_glock_poll() does not provide an acquire
+barrier to order subsequent reads after observing HIF_WAIT cleared.
 
-> gfs2: add smp_mb__after_atomic() before checking sd_log_blks_needed in gf=
-s2_log_release()
->
-> Insert `smp_mb__after_atomic()` after `atomic_add(blks, &sdp->sd_log_blks=
-_free)` in `gfs2_log_release()` (`fs/gfs2/log.c`).
->
-> Affected Location:
-> - Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
-> - File: `fs/gfs2/log.c:473`
->
-> ```c
-> {
->         atomic_add(blks, &sdp->sd_log_blks_free);
->         trace_gfs2_log_blocks(sdp, blks);
->         gfs2_assert_withdraw(sdp, !sdp->sd_jdesc ||
->                         atomic_read(&sdp->sd_log_blks_free) <=3D
->                         sdp->sd_jdesc->jd_blocks);
->         if (atomic_read(&sdp->sd_log_blks_needed))
->                 wake_up(&sdp->sd_log_waitq);
-> }
->
-> /**
->  * __gfs2_log_try_reserve - Try to make a log reservation
->  * @sdp: The GFS2 superblock
-> ```
->
-> Analysis:
-> Dekker missed-wakeup defect in `fs/gfs2/log.c:468-474` (`gfs2_log_release=
-`).
->
-> Verification:
-> `herd7 7.58` litmus verification: AArch64 release-only clear before `wait=
-queue_active()` load yields `Sometimes 1 3` (`0:X2=3D0 /\ 1:X2=3D0`, missed=
- wakeup), fixed to `Never 0 3` with `DMB ISH`; RISC-V yields `Sometimes 1 3=
-` without `fence rw,rw` and `Never 0 3` with `fence rw,rw`.
+Use clear_and_wake_up_bit() in gfs2_holder_wake() and pair it with
+test_bit_acquire() in gfs2_glock_poll().
 
-[Severity: Low]
-Does the verification description match gfs2_log_release()?
+Not build- or runtime-tested on a live GFS2 cluster (patch context
+verified against current mainline).
 
-The Verification section describes an AArch64 release-only clear before a
-waitqueue_active() load, whereas gfs2_log_release() performs an unordered
-atomic_add() on sd_log_blks_free followed by atomic_read() on
-sd_log_blks_needed.
+Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
+---
+diff --git a/fs/gfs2/glock.c b/fs/gfs2/glock.c
+--- a/fs/gfs2/glock.c
++++ b/fs/gfs2/glock.c
+@@ -326,9 +326,7 @@
+ 
+ static void gfs2_holder_wake(struct gfs2_holder *gh)
+ {
+-	clear_bit(HIF_WAIT, &gh->gh_iflags);
+-	smp_mb__after_atomic();
+-	wake_up_bit(&gh->gh_iflags, HIF_WAIT);
++	clear_and_wake_up_bit(HIF_WAIT, &gh->gh_iflags);
+ }
+ 
+ /**
+@@ -1541,7 +1539,7 @@
+ 
+ int gfs2_glock_poll(struct gfs2_holder *gh)
+ {
+-	return test_bit(HIF_WAIT, &gh->gh_iflags) ? 0 : 1;
++	return test_bit_acquire(HIF_WAIT, &gh->gh_iflags) ? 0 : 1;
+ }
+ 
+ static void __gfs2_glock_dq(struct gfs2_holder *gh)
 
-That distinction matters because smp_mb__after_atomic() is only defined to
-order unordered atomic read-modify-write operations, not release-only
-operations (which would need smp_mb()).  The line numbers cited in Affected
-Location and Analysis also do not match gfs2_log_release() in fs/gfs2/log.c.
-
-> Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
-
-[Severity: Low]
-This fixes a missed-wakeup bug introduced when gfs2_log_release() began
-checking sd_log_blks_needed after atomic_add() without a memory barrier.
-Should this include:
-
-  Fixes: 5ae8fff8d031 ("gfs2: Clean up gfs2_log_reserve")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179782946959.383472=
-6.9439892894269840582@otcaix.iscas.ac.cn?part=3D1
