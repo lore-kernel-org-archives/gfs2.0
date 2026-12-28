@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798463514;
-	b=oT6HbRE0TFByWhGfEZJbkLy4IlKRjlgPxHqOAtd+w90p3DKmsEjLtIZ3ksi0+dqYznmR
-	 fDarQs24mZtbEGUesSZ0MNlrF5yQcyc4DbnwT8bD3HstWPvnsRx1AVxRsXiRoP2ASA3BY
-	 RRHG/COkl3sdD5IK+BU3H3N6OY11UaFNGgs1v6QDDpTI2v+haKuJJ14UNV9sJDzQajoEM
-	 7SASx5H62qnKggMR9nBznC9LRlc9A0KpBJVfyWzkdIqELJsCnEzKQGnf0vkXT/ytzgzg3
-	 MYYACwzWo755YIrwZMR1LqD9GUt0ooRnzFt07t7eYBQcag6irQHiS+2oRnRfUb6wHxQ==
+	t=1798478115;
+	b=pWIx9gkH9YfmBB4Ir7AkZpeHrdPMEj+3l4TRGn5sSRGT5G8KoMGLc1Hu6PXtrbnw4r7f
+	 BKQaAwo7ggevuqRQp7CCySCD5cUoLOJ8alqq3lVQTIZESOkxZ+77rcAwot0EDpZxgmOWJ
+	 q8G7QPzy9kQqNzcG7sh2+tKp1QicM7nqEVR57cIgQ1KtOLnyBmGrFjnemEsDXmXWtJ/9O
+	 iB7Ile7gNJZJZIhSNPpZ85ch6yWBYA/mAU4J1bCSr3YSTXw+vQdmaev+BQc9YRfi3COud
+	 rap5HjGhGLnSX7m44kRmMFt7TTKwXh5LoE0dBWabD+AJwqY8S3xh/WgX/yeqRa2gArA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798463514;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=MK99+8oG6OAxqrlx2phdTLvB5QdGWSBh3pG5Y4HVJaA=;
-	b=IjLNEif3DKgADYzh3tpYqbRiY8oErNpG5Iq8fbnlJstz+QQhRNZruO2M1P1cYW4r7hp0
-	 ytlgIddNuLTV6wYd1dehYkAGLy7Bqj17vqN2aydUXMkQSGXix9xCmQf/CRA79T+43l7Hj
-	 f82C0Lqta0EX9ynJqOXORuNOR8A3hsRQ+ysnrvEfXdvavzjk22E+SzrG9l4xQ/Mrqhr/r
-	 7vkfbsXi6405mWvCP2ohcPiw/t0suwnN7TgutivYwj5gcrq35BhyOtCZ5bG/B1Dx04alE
-	 RqpNdvFrdFT9frnW/vvtshbmaV7Ccy3rvGu5cR9QsiYZQYeeGtPqxZIX25OXwNPvOTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798478115;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=97HXBBON8B5Qm9JJVyHNuPt7b0Yf+g2pRCbpHcJB+4M=;
+	b=YSgSdel1r3OsuUGBipmjnciLrllBG6qGKD257PFnM9Nyu0vBkd7cJAoMLxn6op8jJ2fm
+	 HLjH3a0XPUniy4bhg6ZpiO+lhGRh1z1LqjBYfoE/nTnrKdTDvlKmj00mX+9gnR3AK8FIP
+	 GOA4TqFDzOTu9mhXu5wTmIYK19msmijkG6TY04g8e6p22k4SFFpIatLWbG5p+6KJtCR/P
+	 Jwt1nzouavlIkQed+mJ/zPlkXSWx9LBG+QzKX1v3ncsGEW3L4SOtjxU18HCR0oDoRv1BZ
+	 efive+JPpSJTBHnhwWJ5WDNEeah6XrUbJDNvudiHs5keIyd902L9XaPCWNT8DPqFWJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O/8MbEtu";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dm5IlvBI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61738606A31F
-	for <gfs2@lists.linux.dev>; Mon, 28 Dec 2026 13:11:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9167606A335;
+	Mon, 28 Dec 2026 17:15:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/8MbEtu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 136531F000DA;
-	Mon, 28 Dec 2026 13:11:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dm5IlvBI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 815FD1F008B4;
+	Mon, 28 Dec 2026 17:15:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798463514;
-	bh=MK99+8oG6OAxqrlx2phdTLvB5QdGWSBh3pG5Y4HVJaA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=O/8MbEtukrVb4FsXnrG+qDgU/oL7pKMbKOqyl2Dlu4vhvHj8u96IgTdzuRsLkq9Pb
-	 74gYXD7/FeUxOj2Nfy5lWIe7bJ5Buiak7/qGGjg3n7wuQEWXazeGaY2MuPLM79kI7e
-	 G6F5jeb91jDUfpiQTE/8TGcviWBs372tgrtRVDt94xTDkp+uSFAqinOuNoSRSsAgFg
-	 j7Sw3CDcBND2yoZDI047uBGpWN1GPxmTZsHI0a5YlFdjKvgo7a2vbTeUvHWO4WSRIT
-	 1gncLEioZAkp0L+H175xSwoyFo5z7Ln2E9MwVhKk4DPIE70PrgRdwlCpzBHp8CMuB3
-	 ldIfq9kLeZaGw==
-Message-ID: <sashiko-outbox-290427@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dlm: serialize listen socket data_ready callback with
- sk_callback_lock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bin Luo" <luob87709@gmail.com>, "Alexander Aring" <aahringo@redhat.com>, "David
- Teigland" <teigland@redhat.com>
-Cc: gfs2@lists.linux.dev
-In-Reply-To: <179846272443.393.13221224933193364149.dlm-lowcomms-listen-callback-lock-v1@b4>
-References: <179846272443.393.13221224933193364149.dlm-lowcomms-listen-callback-lock-v1@b4>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798478115;
+	bh=97HXBBON8B5Qm9JJVyHNuPt7b0Yf+g2pRCbpHcJB+4M=;
+	h=From:To:Cc:Subject:Date;
+	b=dm5IlvBIPI/HIDAnXwGMT33a1G+MMHQGFh911+Lo47hrUsp/KPOa9GVgZrlPt8k/v
+	 f3+epTBNUzKRHbO8MT+Zc9/k2PnpZyT5HZub/lC+Fp98g3pVOWtu/EHQgdXAPgUPol
+	 E6x+bPw6ZDNXcxNSCc9oxAVeNVM+Zi4CpEEP355WCg1Iz63J4Ua3EN4BwTibxnowvY
+	 bbqliq8E4Mn1S5wsYPCdiXjIOhwtjKDcoYlHBVVfUMiTwnEaT/+W1HP1Ez7iQMZBeg
+	 Em8z1hmGIy837cL9OAj/FWH57bmdTdDg8/I4nvVRPO3XRFXVPzO0UcWfJGkIKni5/1
+	 JLzGaFDz7mVYQ==
+From: Sasha Levin <sashal@kernel.org>
+To: Andreas Gruenbacher <agruenba@redhat.com>
+Cc: gfs2@lists.linux.dev,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	David Teigland <teigland@redhat.com>,
+	Steven Whitehouse <swhiteho@redhat.com>,
+	Sasha Levin <sashal@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] gfs2: limit the fallocate chunk by the journal size
+Date: Mon, 28 Dec 2026 12:15:12 -0500
+Message-ID: <20261228171513.467827-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -61,63 +60,60 @@ List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 13:11:53 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dlm: unlocked plain store to sk_data_ready in
-  restore_callbacks()
---
+On a filesystem with small blocks, a small journal and large resource
+groups, fallocate() of a large range fails with -EINVAL and
 
-commit 0012241ae90dc85c8169ca3511076d2b38ff0c8c
-Author: Bin Luo <luob87709@gmail.com>
+  warning: assertion "tr->tr_reserved <= sdp->sd_jdesc->jd_blocks" failed
 
-dlm: serialize listen socket data_ready callback with sk_callback_lock
+A range just below that size is worse: the call never returns. The task
+loops in __gfs2_log_reserve(), cannot be killed and keeps the inode
+glock, and gfs2_logd spins on a CPU. With 1 KiB blocks, an 8 MiB journal
+and 2 GiB resource groups this starts at about 900 MiB.
 
-This commit protects updates to the DLM listening socket's sk_data_ready
-callback with sk_callback_lock and WRITE_ONCE(), and checks both
-sk_data_ready and sk_state under sk_callback_lock in
-lowcomms_listen_data_ready().
+__gfs2_fallocate() allocates a chunk of up to half of the largest
+resource group in one transaction. That transaction reserves log space
+for the indirect blocks of the chunk and, for a jdata inode, for its
+data blocks, and nothing relates their number to the size of the
+journal.
 
-> diff --git a/fs/dlm/lowcomms.c b/fs/dlm/lowcomms.c
-> index 3929b164dc0d4..837d9fbdea7de 100644
-> --- a/fs/dlm/lowcomms.c
-> +++ b/fs/dlm/lowcomms.c
+Limit a chunk so that these blocks come to about sd_log_thresh1, two
+fifths of the journal. That leaves room for the bitmap blocks of the
+resource group, which are part of the transaction as well.
 
-[ ... ]
+Found while analysing a report from slockdep, a static lock-order checker.
 
-> @@ -1721,7 +1725,10 @@ void dlm_lowcomms_shutdown(void)
-> =20
->  	/* stop lowcomms_listen_data_ready calls */
->  	lock_sock(listen_con.sock->sk);
-> -	listen_con.sock->sk->sk_data_ready =3D listen_sock.sk_data_ready;
-> +	write_lock_bh(&listen_con.sock->sk->sk_callback_lock);
-> +	WRITE_ONCE(listen_con.sock->sk->sk_data_ready,
-> +		   listen_sock.sk_data_ready);
-> +	write_unlock_bh(&listen_con.sock->sk->sk_callback_lock);
->  	release_sock(listen_con.sock->sk);
-> =20
->  	cancel_work_sync(&listen_con.rwork);
+Fixes: 3921120e757f ("GFS2: fallocate support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ fs/gfs2/file.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-[Severity: Low]
-Does dlm_close_sock(&listen_con.sock) right after cancel_work_sync()
-bypass the sk_callback_lock and WRITE_ONCE() protection on
-sk->sk_data_ready?
+diff --git a/fs/gfs2/file.c b/fs/gfs2/file.c
+index 3798ac4bce6f4..4c8971349ba85 100644
+--- a/fs/gfs2/file.c
++++ b/fs/gfs2/file.c
+@@ -1286,6 +1286,16 @@ static long __gfs2_fallocate(struct file *file, int mode, loff_t offset, loff_t
+ 	bytes = sdp->sd_max_rg_data * sdp->sd_sb.sb_bsize / 2;
+ 	if (!bytes)
+ 		bytes = UINT_MAX;
++	/*
++	 * A chunk is allocated in a single transaction, which reserves log
++	 * space for the indirect blocks of the chunk and, for a jdata inode,
++	 * for its data blocks.  Limit the chunk so that the transaction fits
++	 * into the journal.
++	 */
++	max_blks = atomic_read(&sdp->sd_log_thresh1);
++	if (!gfs2_is_jdata(ip))
++		max_blks *= sdp->sd_inptrs;
++	bytes = min(bytes, max_blks << sdp->sd_sb.sb_bsize_shift);
+ 	bytes &= bsize_mask;
+ 	if (bytes == 0)
+ 		bytes = sdp->sd_sb.sb_bsize;
 
-dlm_close_sock() calls restore_callbacks() under lock_sock() before
-sock_release() unhashes the listening socket, and restore_callbacks()
-performs a plain store to sk->sk_data_ready without sk_callback_lock or
-WRITE_ONCE().
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.53.0
 
-Because the listening socket is still hashed in TCP_LISTEN, a concurrent
-tcp_child_process() reading parent->sk_data_ready or an in-flight
-lowcomms_listen_data_ready() checking sk->sk_data_ready under
-sk_callback_lock causes a data race with restore_callbacks().
-
-Updating sk->sk_data_ready in restore_callbacks() with
-write_lock_bh(&sk->sk_callback_lock) and WRITE_ONCE(), or avoiding the
-redundant restore on listen_con.sock, would keep all writers consistent.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179846272443.393.13=
-221224933193364149.dlm-lowcomms-listen-callback-lock-v1@b4?part=3D1
