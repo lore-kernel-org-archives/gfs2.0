@@ -1,64 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.129
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798510650;
-	b=j0GUPebB64OfTkZ8InKaIuGzy6JxuvQLOCOv69zOfH72boMgbvemCyWlnweVTIdNRHeA
-	 Zx+nTxiAWqpnpPvesgY2qJ2nTfzpiGkdoMtK+8ZxcpI0dQgJOZnA3jIWPK/eXazDQUV+n
-	 Gv2qnhQIe1vsaKRrkWtxq4pfASIo8RrcqZ/egQUK8TjzXEXFjfQceFADHJUKpR2OyD8oo
-	 v/LFMWUj1SotoT+yGQdSj7xWL7pQznWpCVGJFtUBsR0f1rs0pqOVefzkU6LaybUR0LP1m
-	 w2VHtCVoHW6lG1Nvy9Zl0RHlu8H4EE96IJ/QfMHsC8BvcokbpQmingOaM7KAivM1AOw==
+	t=1798617377;
+	b=d2036GTScxyhjVTPQeEXev2TBViVG9kLj9UAHzV27NHZmQkXvJO+OYL1CHrscUcZ1ScS
+	 oqqgCS82pC+UZFETVLVSDsDh6OAfPEKqRyWiCp2thyzPaV3lEeu+2NCe+q6krqF0OGYXL
+	 0TicJZVQY/kv8wIjWQSXPseBRuxt/N8qkuoG+uMLMehKuwk5O+TFB1qZU4f02+F+E/XPO
+	 iiksivarYFlmejksXGRrGCgmXcmNqQC9QBFerS6Egoww/8Whlxf3gTPkKZNFRx7FCZDbI
+	 eBtM7M36c089WaN5OnIV6TLX/JNmnKgXsaRIAg74fyjujfRarQLrrPHPUctghDbIdlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798510650;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=HWUTyDolLVAKy/tybmfG1PkW2+QWPnjSh13zJfzg1DI=;
-	b=uI59oFosoGvlr+7vD1HIo1hb4LYVO09YhQMtyeRCZPfrHHtOaUAnJ/N/K7QRd0hy5VeM
-	 xbqB/uHGfvIcWyPxzJPr36a8F1BCqFMK858zu1z17pH1Q29wNYjh8uQdaKh2RwwxgzLfw
-	 CJ1HzzR2y+2BBKk7wiR1ju8iUF1PGDx4f/Hg62lfniyFowMDrvbfn9qejTw8Zx7fkG/hN
-	 9C8RQ4wueLxJpP9L6/5z3CXCNfPmbZsCH/J55nlXxArq/FiFbz9MV9CTDJo6PxFZY6/H9
-	 mYX+Ly9D50THTpWCe5TuB+1mpe7MCAQNVoEaF3/AAZEqu40WNmmCX7GmvlC5yfFYdng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798617377;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=XtQOJkj1Ov59MTUOgonclLI9zPpbsUhrRJBGfRItj40=;
+	b=RDY8RMfZ8ErEhSyyaygSrUvvLPmdsaGR+x39G7SZnZiKgP74vjwm74G3iGNFWvH8byLt
+	 biU5jkFUwZvjtMv3pkJ0zFc79/gGUN1SNxCJ/1dxOy4K86Udhh2qMLY9tXrsqcmdUQGk/
+	 5XBrtkTFLTBu/SF8cQHX2P7jZW2vmeP3SflnNVsW8PtDzilCWOQEGGseJfwgF2AdQDF0k
+	 uf4Due341czeNuDfQgJu/u6A1Fk9Nuj0RjIvVVFdnBFgYjYE4oR7ush19BpkaG7yqtQGS
+	 blABw51ZZL9VPShoVUen/CFVVUvzNmiKoLX5b2dtzmANde+7r9XBozpysDus+t4x1eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniontech.com;
-	spf=pass smtp.mailfrom=uniontech.com;
-	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b="hz+AH/Ff";
-	arc=none smtp.remote-ip=54.204.34.129
-Received: from smtpbguseast1.qq.com (smtpbguseast1.qq.com [54.204.34.129])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VFJ8Rwzt;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63F89606A31F
-	for <gfs2@lists.linux.dev>; Tue, 29 Dec 2026 02:17:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63F89606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3985606A68F
+	for <gfs2@lists.linux.dev>; Wed, 30 Dec 2026 07:56:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3985606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=hz+AH/Ff
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
-	s=onoh2408; t=1798510593;
-	bh=HWUTyDolLVAKy/tybmfG1PkW2+QWPnjSh13zJfzg1DI=;
-	h=From:To:Subject:Date:Message-Id:MIME-Version;
-	b=hz+AH/FfWaQ7rUu3ST43moOYz7/+8eLNwUfAKVfQN7Su+WYARBDQOuuyw8l6leU2c
-	 21L50ls75Jnw9DWEPCgK+T1KVyKs92axQ7R6MpkZ8DEqxNZBu0KFYZH04pGK6AzHDP
-	 MT1YnJe02h5p8/r/N96oGzcgoNAm6EwV7J8QWLZA=
-X-QQ-mid: esmtpgz14t1798510587tfc2bd220
-X-QQ-Originating-IP: BNOvPIfQ/KrKCbXwpTQ7GR+Xeg2v28fpFwmnMSHU9U0=
-Received: from localhost.localdomain ( [124.126.19.250])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Tue, 29 Dec 2026 10:16:25 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 9498523638043516151
-From: xuehaolin <xuehaolin@uniontech.com>
-To: Alexander Aring <aahringo@redhat.com>
-Cc: linux-kernel@vger.kernel.org,
-	gfs2@lists.linux.dev
-Subject: Re: [PATCH v4 0/3] dlm: fix out-of-bounds read triggered by short rcom messages
-Date: Tue, 29 Dec 2026 10:16:20 +0800
-Message-Id: <20261229021620.160854-1-xuehaolin@uniontech.com>
-X-Mailer: git-send-email 2.20.1
-In-Reply-To: <20261214020849.550590-1-xuehaolin@uniontech.com>
-References: <20261214020849.550590-1-xuehaolin@uniontech.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VFJ8Rwzt
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3bbf590f4fdso2547859a91.1
+        for <gfs2@lists.linux.dev>; Tue, 29 Dec 2026 23:56:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798617376; x=1799222176; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XtQOJkj1Ov59MTUOgonclLI9zPpbsUhrRJBGfRItj40=;
+        b=VFJ8RwztPn/hz4K59efXlMa6IP9B59CoCSBXqOM+E6ZHuYIjUcjuA7/7nyXgHqr8kf
+         oZgiAu8OzYDV5xfB+2rtyNkZTT8R4aTtNM4Gm/3ealLgT6zHKcnSONhRPARsx4J2YIK0
+         u3dLCjyNJChpnoexjNGmlDoKl2mzkayix0VmPA6gvYQZzSUXNpSNqx4m1nAfq6t89u6p
+         UJEelGjawScXfVp+5lUcH/+G+ghhDU9DCqo+NVdTEBIdR3DOXjaR2/gc9mivWYeO3W5Y
+         Z8UVQ5fB0kIWfFDggAWRJB/akOt+1h1kkuYJsxtTFlfuCVPMDj7ZkXbLvUFPcu73UJf4
+         jP9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798617376; x=1799222176;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XtQOJkj1Ov59MTUOgonclLI9zPpbsUhrRJBGfRItj40=;
+        b=vg9AIUU/J1PpRzDjAcN2UBpaLx9qPSll+DLrHYOaiUNu6VUARs5HMfMPzhLAX6R/AP
+         e0XXOQ9lkYzdn0tOSZ+DhopGlSCXqUXlwym9kgTvo5aBr7+sgrOC64mKPwGlQfQcsC64
+         o1fV+eGuInkRxX4RwB5QUaNFBgGaNXwzlM7GbJAsLLQGOnc4EN7J9M7dwPntuZcDl+lW
+         IoVe2VZ9a2ZapR4JSBy1iDC5KK2SjFrID2NNdPr95OV7Tz1cHIV7l827wpOHYanoyl7b
+         cWz/Od/7riA92dZqbrO+pFlWgwhXlXMz76SA1N3jRUf6EDf372RXkpnuUnDYldMknkQk
+         PCyw==
+X-Gm-Message-State: AB4q+uEJsZZOi0OKw5B9rOVbioR8TP0zQ8hQf7CooTneemtJoakjSdDA
+	HOPO6TCrg5EPCxMk8OIXZX/qJV4bTY1nHL8z9hoZLIqnnrXyRFFnYw1+
+X-Gm-Gg: AZFdTZc+JUNWE7srF1MosNwPQxFxqiuit9o9h114/4PJ1qfYBdbL91HP3GNVYW/VJW/
+	uNykmhoptIBT1shvzFQeDH8c7igEl0Ko0onkrTWlzpu8VfYV005mN75FHjIMo/TNlwP3z1L7/B9
+	cud9uLeYtLHzKB4v2DoABm19lCIXdez6aFTkeTt+OxJrPFFp29eFPP3j4l7ZlJR/ijIX+8fd4vK
+	dpkq6/BzHSyTfb9WaUztuywXfM43XjFgu+Mg0hrpWItlDn3zoj+/bJnyulmoujt8lx+dF9um6ud
+	x1bUxmB1frzXzclH1J9Bzm0v4Av6h0OqfFTRKKzEyU/AbpvJoAzMbWfK6CLy/uG6bomdcKtaGcs
+	SERAc6ifYNp4Cz86uEZU45+brljjBe+swKRK534U67Lx0/QZzpm7Zd/X2JGGBYANYDinHCm19lg
+	LIDXPlNcnFdEw1b+gP4XNwzKjM4VlY+Q0VkBNc9+amhQ66Y/1px9+hmwZsLx3GWiWnKMipmEb51
+	5T2y3bhLUqSTmaBZTOyi6ESnwG5iIlSqRREL//Is1ZiCfv9WUIWN42hrHixo9GpkIJOCP80Kw5I
+	1kXiZ9A2ghPF6gr1QjJ3BOL0w6W1jctlReT0QLxxKNTpnxWYvi1C1cuLtug=
+X-Received: by 2002:a17:90b:384d:b0:3b7:e55b:c579 with SMTP id 98e67ed59e1d1-3bbbbbce3d8mr19386316a91.63.1798617375705;
+        Tue, 29 Dec 2026 23:56:15 -0800 (PST)
+Received: from [127.0.1.1] ([216.195.223.48])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6fb3441asm52549369a91.5.2026.12.29.23.56.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 23:56:15 -0800 (PST)
+From: Yangxi Xiang <xyangxi5@gmail.com>
+To: Andreas Gruenbacher <agruenba@redhat.com>
+Cc: gfs2@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Yangxi Xiang <xyangxi5@gmail.com>
+Subject: [PATCH] gfs2: Fix double put in the glockfd iterator
+Date: Wed, 30 Dec 2026 15:56:06 +0800
+Message-Id: <20261230075606.274038-1-xyangxi5@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -69,37 +95,45 @@ List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpgz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: M6x2tnEVru4e/aFWwxeSCMyk7vVhIuYfnIzMhZcYusPtxT6zQwGblxRY
-	AjkJ1qPYNvMmyG/LYBQYjRkP+3A4zHbBuX35Lih+wKgjax+zcfexBwKOJl3W9iNc0/W4265
-	9knJtNcS+DDXuLz858nMriKwRPFFA4yuPVfmQnuFh4c8WwtV3LsyKze8Avu91DVToWTsxZl
-	Q1vfLTUofKpKD+PBFBR1epdbvWxez6a/G+3kB73r1DmTlD5e915a6MWiPjc5aWCHk77Nq1W
-	HtyQLdGN9dN59coIWf+AYbXOgevXPguM6Xiu05ndi0bztnX8q/7JXNkrYTYzNDSXiOzArKN
-	QbBqVbQxjt0qdkxddnAyEfLyOFUn2chUhyHkIRxqfBBeFbDz58Oaiu/MpcNUzxlzuwpdV48
-	0UuTDiNZZaFmwEq4712DEfcuKzcTfAsBgtHEphbxtNmqv3KE2zo6RF//WQ4p07or5tNMZmY
-	X6CqXV5pcLfufi1QsKOhRtlsWaWLaD7kfDhND+UGujkNrkpsDKH+3TBXJlIRnea++ZVqWhd
-	ikDLYihoPpGzWuCxpBYuzU/Sdd89I11rkJO7dsWYx2cSbNxN0ku1QS3DXeyjP81HsCNClsz
-	W0trgS77My01fjhVE4SlTtaC9Pj0AQsa8/DyjDzJXLtFpBhRxDJhhbMbGa+53Bs39LShm+U
-	fTyM7IEcwY2Nm4sBKiPL3KQaB707ArLqgZZn6Q2ib8Wv4n4ay1FBvKekEVga4UKiF4Z5BB8
-	tOYh8D4Z532CL4BmRfzPCZz7rWvrp/TSEt3doO8utTsvVqz+eEQ/+p7H1naONKRLCG/F2lk
-	a/3ycTQnnD9oVvpqfgyLionos5MaCCMNHR1WulA2Z6eo/5Y3WcdqkeomnH1NxyUZ4Xd+Y5+
-	8GDI+QqnJz5KOrfZkiddykVMeLlIxh4EKkGTdB5+iNuYdzGEimK9QQYol4lHP6pKU0fKCO3
-	8jcnrkPqHkMOi9gLVUcwxElwdgxXWwp0v597L7Ku5HuNePAtkcLvubgtYp3XuMA6I1c7oIj
-	9ifA/6Fw==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-X-QQ-RECHKSPAM: 0
 
-Hi Alexander,
+seq_read_iter() can stop filling its buffer with the glockfd iterator
+already pointing at the next file. gfs2_glockfd_seq_stop() drops the
+file and task references but leaves both pointers in the iterator.
 
-Gentle ping on this v4 series. I've addressed both review comments
-from your v3 feedback:
+On a subsequent read, gfs2_glockfd_seq_start() returns NULL for a
+nonzero position. seq_read_iter() still calls ->stop(), dropping
+the same references a second time. This can lead to a use-after-free.
 
-  - Split the single patch into three, each with its own Fixes tag
-  - Changed _dlm_master_lookup() len parameter to unsigned int
-    instead of adding a "len < 0" guard (marked Suggested-by: you)
+Clear i->file and i->task after dropping their references.
 
-Please let me know if there's anything else that needs to be changed.
+Fixes: 4480c27ca3ea ("gfs2: Add glockfd debugfs file")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
+---
+ fs/gfs2/glock.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Thanks,
-xuehaolin
+diff --git a/fs/gfs2/glock.c b/fs/gfs2/glock.c
+index 21b71fe286b7..44bd37c5be8c 100644
+--- a/fs/gfs2/glock.c
++++ b/fs/gfs2/glock.c
+@@ -2575,10 +2575,14 @@ static void gfs2_glockfd_seq_stop(struct seq_file *seq, void *iter_ptr)
+ {
+ 	struct gfs2_glockfd_iter *i = seq->private;
+ 
+-	if (i->file)
++	if (i->file) {
+ 		fput(i->file);
+-	if (i->task)
++		i->file = NULL;
++	}
++	if (i->task) {
+ 		put_task_struct(i->task);
++		i->task = NULL;
++	}
+ }
+ 
+ static void gfs2_glockfd_seq_show_flock(struct seq_file *seq,
+-- 
+2.34.1
+
