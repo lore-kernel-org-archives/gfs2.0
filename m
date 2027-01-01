@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798810112;
-	b=2EY1LN1RiVdAuufENGRyzWwoFJGCp3dlBj+rPRIgVWyb6QFXQV6OQKRJ3SLUwPI+FqOo
-	 W+0ydWyoEpejUAWblyIx2kzHzQIN/z56YydpH4y8qCucgtQMaq4w5eaEeopzgU5CqL8uD
-	 hXhz8IkeZjHl7BVqqOn0ecRVFXtOHJCRU7G4ZU6MIsyRuTGbIwtCaDXpAKZ/O0gYVNfxu
-	 6kr/iG3oiitrX/EuhuQdXkqxk8bZWtg5wmvIXud7+hJNrg+QLJI+5FsLhln+GoPlUU0KH
-	 S8yjLcEW570TnNs5iTGGemQeh9JGEwXiM+fIFdXf0Ur6WSlrq8GkmS1mB9VXg1uMmvQ==
+	t=1798810335;
+	b=wZgOdKM6fFYYLECdKF9wpNl79svluHHvVceDjqXQhPwGgECLmWTWDbLr9AWFhzyz9S3F
+	 M5tWWs7sASEou4kysF6Kxy5mKRQbNdofc2jt//I5aTDyyKaO1mXbM1BG+W+FPcURDdtBt
+	 5Tb1Ni+yknFQrzzq8OcKEJy3gGZb8HLuovJxTpTzTEOBXlYe5SvaYxOnn6RZmKfk+sbEz
+	 pxPexW5KupecsOt+DIG+eGcF2mhL60LZ76OZRYE5OqoTmOdZtjCqeZAFxXhJ5P9JGAqnN
+	 Uxh8kHy6gHSkhlOoEYKkhAmBjxTvoqGmgKtyXZ6Jr9yscGoMjnhRJGU/ygSyRg9zkhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798810112;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798810335;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=bBYjDIYCRf9aWka4cAuTMvVvlixCokOC/Gr3A9LW1eE=;
-	b=v1s6TKiInHK0dJqwD1BBnjZdx3RnHj8rlROe/q9iky8ohx6HZhG/itbEujOKqm+dQ3+m
-	 fGjoX0HKTcaXC8Z4Gvsuvi/pOvshzoxUX94IYB5j+jrHt4Q3HoheqHoJ/wUHWrX4Frn5v
-	 niI64IlrQJww1+mXyF1Bs1686yVhE62BaXvSwGA28NOfBzhVfJc4Q87Ck0e+hf8aId7v/
-	 f0fBmrqeaBirf6oRiLU23hYrCrMRaP/CgauzVJNMkB7TgSRYPWjHHa28VwP1aJx0qCjAG
-	 4MhmM6uzW9J35p/L6scQR7PUBdqnp7ie0RSdC26VkVCoPzUIXLWss5HQDVZ4tuTZZ5w==
+	bh=rRT6a+/nchsrWg5Vkfa+4/iHS2uh37cDAFqdA4Pi1+4=;
+	b=mvSf5EWgsb56dxx0EJzeY5BQ2rh5JQ0FuT1Kf1WbWa46pABInm4evrYM6ZaF9o8fX/7e
+	 xZa7be4wKjIg/fUNldZz3VPQXN5AP+/NOxytBOi3/1vWfx1ERL6nDOvuVCL+6HSfH6y8S
+	 g3QSFVnL8kc7fRqQefojWH6W+KLG+jGQUg2hcbjZm5gSrtP9E8K8XlNWhai+RNII7EdV4
+	 sO+QYjrSmUCwX6DGeExrRIwHw6Kwps4xEYdGFL3biNBNalmN3gsQVQ0pwyd9TNYP8H4BM
+	 2QLJWrTyibVkSrZnegLK9z+UdDUn1slhhsF/kgVQYBIFrBJ5Ws/h7XWDwFscC3nscCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mktuAumj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NmzeDBLU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7DB0606A31F
-	for <gfs2@lists.linux.dev>; Fri,  1 Jan 2027 13:28:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B08606A31F
+	for <gfs2@lists.linux.dev>; Fri,  1 Jan 2027 13:32:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mktuAumj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 290BB1F000CA;
-	Fri,  1 Jan 2027 13:28:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NmzeDBLU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27AFB1F000C4;
+	Fri,  1 Jan 2027 13:32:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798810112;
-	bh=bBYjDIYCRf9aWka4cAuTMvVvlixCokOC/Gr3A9LW1eE=;
+	s=k20260515; t=1798810335;
+	bh=rRT6a+/nchsrWg5Vkfa+4/iHS2uh37cDAFqdA4Pi1+4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mktuAumj/WKTcWnAfQvWR8JuYemm9hTBZnzcIhaPykieBLh7rp9fjf9lt7zfkiiTx
-	 OTdsnoUEIF6DrYBnNuevht6dOU6vmSGtJBhI9qE1m+nqDsIHerpvXbIS/z+eHF8rx4
-	 a3PkWdG/byNbClptjmxZUpTM3EEt++CC9rykPBXVzU2AX3JzvYmo27yTbFfYd3JW/m
-	 3/VQx1OsODaif0b7NvG9GlNStLVT/V1/xGgMpE6b6Bd5F55SQoAMRq0ZqVtpG3yXM2
-	 7IKKCcF4E7caLKNkX4qv7B/f4psqMXiuClbzwPYqxL+Q3/iAeCGwvJnAk2FMSEnhmf
-	 q5GMT1eaIs66Q==
-Message-ID: <sashiko-outbox-294730@kernel.org>
+	b=NmzeDBLUtiARBqTFBbyN6yJpGy2+RGA+EK+vAwsLdnPgLkpzD6KPJVZiM2tR5avKV
+	 uifZAks7M3MaRBf0QSvvbtD+olBvHMzGR7U4mZWf3tAdakN4w86xLyr/oBgbhFMZEj
+	 pkC/QTaLX6WEhpKpCovJ7Pn/kcvMvPD+ta1e0+rxyKz1VZeD5Y9DZYZTC8g9QJjE9u
+	 JQAOczyTB0j4wAoCH6lb5WpaKwEY6DH8MqP4eMwahYLiER7lgpfDf5FfDo9wZFN1So
+	 ztg2sF7vTXrNCqKyobkWwRXPgyfE+sIkvOOIerQeNPRhR4sdsv9GuFhDDpAzmnTbFY
+	 Ttr8xY2sJA+fg==
+Message-ID: <sashiko-outbox-294732@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dlm: drop WARN_ON_ONCE on callback allocation failure
- in dlm_get_cb
+Subject: Re: [PATCH] dlm: reject unlock-only flags in lock and deadlock
+ requests
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yihuai Zhang" <ptilopsis@cuc.edu.cn>, "Alexander Aring" <aahringo@redhat.com>, "David
  Teigland" <teigland@redhat.com>
 Cc: gfs2@lists.linux.dev
-In-Reply-To: <20270101130116.904206-1-ptilopsis@cuc.edu.cn>
-References: <20270101130116.904206-1-ptilopsis@cuc.edu.cn>
+In-Reply-To: <20270101131125.905647-1-ptilopsis@cuc.edu.cn>
+References: <20270101131125.905647-1-ptilopsis@cuc.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: gfs2@lists.linux.dev
@@ -61,95 +61,58 @@ List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 13:28:31 +0000
+Date: Fri, 01 Jan 2027 13:32:14 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] dlm: dropping WARN_ON_ONCE in dlm_get_cb() hides silent
-  callback loss
-- [Low] dlm: commit message contradicts WARN_ON_ONCE on get_rsb_struct()
-  OOM
-- [Low] dlm: Fixes tag cites 68bde2a67a6d instead of 61bed0baa4db
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dlm: stale DLM_LKF_CANCEL in lkb_exflags breaks repeat
+  deadlock cancel
 --
 
-commit 3879ae4c0abecb4d8267990bb0ef2c0cbceaa141
+commit efadf04b8b76ffe3d5cdaed9784f6ce81fcf09c7
 Author: Yihuai Zhang <ptilopsis@cuc.edu.cn>
 
-> dlm: drop WARN_ON_ONCE on callback allocation failure in dlm_get_cb
->
-> dlm_get_cb() allocates a dlm_callback object via dlm_allocate_cb(),
-> which calls kmem_cache_alloc(cb_cache, GFP_ATOMIC) because callers hold
-> spinlocks (such as proc->asts_spin or ls->ls_cb_lock).
->
-> Under transient atomic memory pressure or failslab fault injection,
-> kmem_cache_alloc(..., GFP_ATOMIC) can legitimately return NULL. All
-> other GFP_ATOMIC slab allocators in fs/dlm propagate allocation failure
-> without triggering kernel warnings, and the callers of dlm_get_cb()
-> already handle -ENOMEM. Using WARN_ON_ONCE(!*cb) on an allocation
-> failure violates kernel conventions and panics systems running with
-> panic_on_warn=3D1.
+dlm: reject unlock-only flags in lock and deadlock requests
 
-[Severity: Low]
-Is that accurate for rsb_cache?  dlm_allocate_rsb() also allocates with
-GFP_ATOMIC via get_rsb_struct(), whose only error return is -ENOMEM, and
-its callers in fs/dlm/lock.c (find_rsb_dir(), find_rsb_nodir(), and
-_dlm_master_lookup()) all run WARN_ON_ONCE(error) on failure.
+This patch rejects DLM_LKF_FORCEUNLOCK in set_lock_args(), enforces
+DLM_LKF_CANCEL in dlm_user_deadlock(), and restricts the WARN_ON(1) on
+-EINVAL in validate_unlock_args() to in-kernel locks.
 
-> Drop WARN_ON_ONCE() in dlm_get_cb() and simply return -ENOMEM when
-> dlm_allocate_cb() returns NULL.
->
-> Fixes: 68bde2a67a6d ("dlm: implement LSFL_SOFTIRQ_SAFE")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yihuai Zhang <ptilopsis@cuc.edu.cn>
+> diff --git a/fs/dlm/lock.c b/fs/dlm/lock.c
+> index 934afc93464fc..f2828625e95b1 100644
+> --- a/fs/dlm/lock.c
+> +++ b/fs/dlm/lock.c
 
-[Severity: Low]
-Should this cite 61bed0baa4db ("fs: dlm: use a non-static queue for
-callbacks") instead?
+[ ... ]
 
-Commit 68bde2a67a6d ("dlm: implement LSFL_SOFTIRQ_SAFE") only moved the
-existing WARN_ON_ONCE(1) checks from dlm_add_cb() and dlm_user_add_ast()
-into dlm_get_cb().  The warning on dlm_allocate_cb() failure was
-introduced by 61bed0baa4db ("fs: dlm: use a non-static queue for
-callbacks") and converted to WARN_ON_ONCE() by 740bb8fc10d2 ("fs: dlm:
-ast do WARN_ON_ONCE() on hotpath"), so the current Fixes tag misses
-older stable trees.
-
-> diff --git a/fs/dlm/ast.c b/fs/dlm/ast.c
-> index 7dd38e15bd25c..3d5c28e46c18e 100644
-> --- a/fs/dlm/ast.c
-> +++ b/fs/dlm/ast.c
-> @@ -126,7 +126,7 @@ int dlm_get_cb(struct dlm_lkb *lkb, uint32_t flags, i=
-nt mode,
->  	struct dlm_ls *ls =3D rsb->res_ls;
+> @@ -6072,7 +6076,7 @@ int dlm_user_deadlock(struct dlm_ls *ls, uint32_t f=
+lags, uint32_t lkid)
 > =20
->  	*cb =3D dlm_allocate_cb();
-> -	if (WARN_ON_ONCE(!*cb))
-> +	if (!*cb)
->  		return -ENOMEM;
+>  	ua =3D lkb->lkb_ua;
 > =20
->  	/* for tracing */
+> -	error =3D set_unlock_args(flags, ua, &args);
+> +	error =3D set_unlock_args(flags | DLM_LKF_CANCEL, ua, &args);
+>  	if (error)
+>  		goto out_put;
 
 [Severity: Medium]
-Does dropping WARN_ON_ONCE(!*cb) here make an unrecoverable callback drop
-completely silent?
+Can unconditionally ORing DLM_LKF_CANCEL leave a stale DLM_LKF_CANCEL bit in
+lkb->lkb_exflags and break repeat dlm_user_deadlock() calls?
 
-Despite the commit message stating that callers already handle -ENOMEM,
-both call paths -- dlm_add_cb() via dlm_get_queue_cb() in fs/dlm/ast.c
-and dlm_user_add_ast() in fs/dlm/user.c -- return void and silently
-discard the callback when dlm_get_cb() returns -ENOMEM.
+When dlm_user_deadlock() cancels a pending conversion with flags =3D=3D 0,
+validate_unlock_args() sets lkb->lkb_exflags |=3D args->flags.  Neither
+revert_lock() nor receive_flags_reply() clears DLM_LKF_CANCEL when the
+lock returns to DLM_LKSTS_GRANTED.
 
-Because queue_cast() and queue_bast() invoke dlm_add_cb() after lock
-state transitions have completed, a dropped DLM_CB_CAST leaves kernel
-users or userspace readers in device_read() permanently hung waiting for
-completion, and a dropped DLM_CB_BAST blocks cluster waiters
-indefinitely.  Removing WARN_ON_ONCE(!*cb) removes the only diagnostic
-when this happens.
+On a subsequent dlm_user_deadlock() call while the lock is granted,
+validate_unlock_args() checks lkb->lkb_exflags & DLM_LKF_CANCEL before
+the DLM_LKSTS_GRANTED check and returns -EINVAL instead of -EBUSY (which
+dlm_user_deadlock() converts to 0, as repeat flags =3D=3D 0 calls did befor=
+e).
 
-Consider either replacing it with non-panicking error logging (such as
-log_error() or pr_err_ratelimited()) or making callback allocation
-resilient via preallocation or a mempool, and updating the commit message
-regarding caller error handling.
+Clearing DLM_LKF_CANCEL from lkb->lkb_exflags when a conversion cancel
+reverts the lock to granted would avoid this regression.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101130116.9042=
-06-1-ptilopsis@cuc.edu.cn?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101131125.9056=
+47-1-ptilopsis@cuc.edu.cn?part=3D1
