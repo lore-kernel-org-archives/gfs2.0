@@ -1,57 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798808985;
-	b=F/wCwk0q7NHRUobpC8g8IG6o8pPhgLsGFODhoGzxQ9c0jBedRy8ovg+Y+m/0S/I56O8R
-	 1gAbVz4tGXE8/O9+yS0GbIQ92EEo+mJWb/AC+y8SovC03vZJOUorFJ0kf9poj08KAimKH
-	 YjaH4UVhiHpgE5aZwyFSFuXXUAQnwQQva+pPeTUWz2wBbgelAhj4AT78VHvOrF2CG0gWA
-	 eBFcnxuCovlDyYKIp1Zi66iAVNr22gF0HtETvIa07UGnjLFnJvDICPUNMW1HyklEUZOJ7
-	 pFqOKKvp6L7h0cpjUltnbAss8qpXHmHjFx54ltYK3bEEm89lY2XfeqYtqBVCqxylh8A==
+	t=1798809091;
+	b=lBtGSNTOyHmjTrfzjP4xgh0TzUjYgo8NYKIOx3h65p4ojSIOPl+k6NZ6wx4LL/jowbtB
+	 5U1JGv24UCJX2qWhUrVFvqOkqnZQKP5fK6tko7bt/zPVMG1tGTfyvLVI915N7rxg8lyvV
+	 gbJFpv0CPDbNIwYatGphzGVm2QX5D4cjrFDOHZuOHMr/PavhxOtDMMy5TIVEex/HlqZvj
+	 ioebbQP0vwWmcyavHHmlnnw5E+ajd6i4VfqsiXGwAJo9s2Z3kOUsDMSHELMIBdHrDqvh6
+	 3XIQoUcY9oHBlVI0jPKqJmnNbEu9xkbaX+w34iCOEJ9rqWHKIsmdQpw8puICCNFo+Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798808985;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/HfUb+7qutm/iV4GKsNuHJBKHx/VtJIOG5Ckxus3Rqk=;
-	b=lgwtEZ0jENGRhGwwjaOLhnU/JZqsmeXA/5Vw8k53m0M+6WN9kyHUpir1C01HCF/EYvjp
-	 BTnzygVvH/VGv6/vRAzwbkCyAgaQhyBahHtU2yUhniZfgan0NpOLWk+rSQVHEs4xzDxIU
-	 +P1Yo+pKqcg5ZOp/x4yfQvVIXBFN5NoGh8Q+W4ONADXCqUKBV2jtYAEbq5Ds2e3pshSH5
-	 0Pma+rqiH769JKen1zKEOTPaxT2ZVRYc0yWKNhVbsu/wF2kwerIQ9jZE/3rBoevTKhrZh
-	 FmFUmKYTY4wq3UTNI03sbNPhVjnb7zmkRakTSOoB6dvknHALd3oJcrkEPqrbLHUeuGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798809091;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=pISaPQINGu2dgnLU+CF4n03Op/UW97H1W8RdTg14yi0=;
+	b=zzzEQXvKuG0yWHLps9jZow9+gJidFX0QV3Tm+48ZduT/lLXewr1vm0CWI9R6LYTHZ9iV
+	 kumAAZODEwu3XFcqJzWyh2fTekJuGvNPgzd+QDIM40TLiGII5l/5LhktvWcuuZkr7xRcL
+	 zurtz8DPknmPXU8Wc+N/8xoc/N9NWyeaGDywmwD5N7hFWAI5pai4asjZenjF2tuHIi0Kt
+	 ls1J7uVWZ9FyFvOUT8VKZU5MIgsDcAtQGhE7VsiyarnIRYnSZOD6GI3+v/CfpDqqN9EcW
+	 /MES/2F+2pWdloWk1bh7zMddW6hfxt1/s+ao+DTZQaLxcPjcSTwXJ6adnFqo0YCohZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=adVYkOWP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=cuc.edu.cn;
+	spf=pass smtp.mailfrom=cuc.edu.cn;
+	dkim=pass header.d=cuc.edu.cn header.i=@cuc.edu.cn header.a=rsa-sha256 header.s=default header.b=QJowb1ee;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A46F3606A684
-	for <gfs2@lists.linux.dev>; Fri,  1 Jan 2027 13:09:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4A71606A683
+	for <gfs2@lists.linux.dev>; Fri,  1 Jan 2027 13:11:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4A71606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cuc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cuc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=adVYkOWP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D2F01F000C4;
-	Fri,  1 Jan 2027 13:09:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798808985;
-	bh=/HfUb+7qutm/iV4GKsNuHJBKHx/VtJIOG5Ckxus3Rqk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=adVYkOWPB8TOP/hMAdRk++FqTyrN/VGFIBWiaGS93nWAwt8cS6e3dLKv9zPMgSsLo
-	 OkZR9PPJPNZCuX3m5VndGV88FLhRS5Sp6OC/0KjqdyNv/8uBJ85f6Z4AVLnEFXlURr
-	 nDWPIrsB4d7obR2cVqXXvR8YVBURXxCPxtDPhQR9CqUzBJncaLsSxaNL8QqeA21oBC
-	 8AKURrOIaw66joy8gW13Q3hQ11DS0NM2HW/7P36lpNyjrnYrTmdTWZctMhabYk1gS8
-	 Sqmp1hwFK/vuH5/3b3mQlbEh5zrvYABhVzU/NBnyLLjmkinTyT5hrgRZOryU//1PQA
-	 rJECJtKvT/hpw==
-Message-ID: <sashiko-outbox-294720@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dlm: validate target nodeid membership in
- dlm_user_purge
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yihuai Zhang" <ptilopsis@cuc.edu.cn>, "Alexander Aring" <aahringo@redhat.com>, "David
- Teigland" <teigland@redhat.com>
-Cc: gfs2@lists.linux.dev
-In-Reply-To: <20270101125200.903293-1-ptilopsis@cuc.edu.cn>
-References: <20270101125200.903293-1-ptilopsis@cuc.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=cuc.edu.cn header.i=@cuc.edu.cn header.a=rsa-sha256 header.s=default header.b=QJowb1ee
+Received: from zyh-syzfuzzing.b903.lab (unknown [36.112.162.225])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 72f3ba7e6;
+	Fri, 1 Jan 2027 21:11:25 +0800 (GMT+08:00)
+From: Yihuai Zhang <ptilopsis@cuc.edu.cn>
+To: Alexander Aring <aahringo@redhat.com>,
+	David Teigland <teigland@redhat.com>
+Cc: gfs2@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Yihuai Zhang <ptilopsis@cuc.edu.cn>
+Subject: [PATCH] dlm: reject unlock-only flags in lock and deadlock requests
+Date: Fri,  1 Jan 2027 13:11:25 +0000
+Message-Id: <20270101131125.905647-1-ptilopsis@cuc.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -61,88 +55,101 @@ List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 13:09:44 +0000
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2d160663203a2kunm80eb8cf1af738
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGE5CVh0dTB5IH0NIQkoZGVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlITVVKSklVSk1JVUlJTllXWRYaDxIVHRRZQVlPS0hVSktJSE
+	5DQ1VKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=QJowb1eeuyQh45+uj3L3CbmkHHsECMlZN0QX7jNcosHIPaTNvIQnIrC9nLafGOqLpV/UpQYyk4BLQQj1WE936TvLJvXVgptlmwmopBwp6SdchsWJ/vOp56HNRkR33rH8a4+5GKDlL527EGEzzcxw/FeAtn4Na1Sw/MgQwiL7ddc=; s=default; c=relaxed/relaxed; d=cuc.edu.cn; v=1;
+	bh=pISaPQINGu2dgnLU+CF4n03Op/UW97H1W8RdTg14yi0=;
+	h=date:mime-version:subject:message-id:from;
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dlm: nodeid < 0 check in dlm_user_purge() rejects valid
-  unsigned nodeids
-- [Medium] dlm: dlm_is_member() in dlm_user_purge() races with
-  release_lockspace()
---
+set_lock_args() rejects DLM_LKF_CANCEL on lock request and conversion
+paths, but does not reject DLM_LKF_FORCEUNLOCK. Likewise,
+dlm_user_deadlock() passes raw userspace flags to set_unlock_args()
+without enforcing DLM_LKF_CANCEL, allowing DLM_LKF_FORCEUNLOCK to be
+recorded in lkb->lkb_exflags on a granted lock that _cancel_lock()
+leaves active.
 
-commit 631fd2380bb5be52cfb10da36148bdb72d93be94
-Author: Yihuai Zhang <ptilopsis@cuc.edu.cn>
+When lkb->lkb_exflags carries DLM_LKF_FORCEUNLOCK on an owned userspace
+lock and the file descriptor is closed, dlm_clear_proc_locks() calls
+unlock_proc_lock() with DLM_LKF_FORCEUNLOCK | DLM_LKF_IVVALBLK.
+validate_unlock_args() sees DLM_LKF_FORCEUNLOCK already set in
+lkb->lkb_exflags, returns -EINVAL, triggers WARN_ON(1), and aborts the
+cleanup unlock while dropping the process list reference.
 
-dlm: validate target nodeid membership in dlm_user_purge
+Reject DLM_LKF_FORCEUNLOCK alongside DLM_LKF_CANCEL in set_lock_args(),
+enforce DLM_LKF_CANCEL in dlm_user_deadlock() so set_unlock_args()
+rejects DLM_LKF_FORCEUNLOCK and validates through the cancel path, and
+restrict the WARN_ON(1) on -EINVAL in validate_unlock_args() to
+in-kernel locks (!DLM_DFL_USER_BIT).
 
-This commit rejects negative nodeids in dlm_user_purge(), holds
-dlm_lock_recovery() across both branches, and checks dlm_is_member()
-before sending a remote purge.
+Fixes: e7fd41792fc0 ("[DLM] The core of the DLM for GFS2/CLVM")
+Fixes: 8b4021fa436f ("[DLM] canceling deadlocked lock")
+Fixes: 9ac8ba46a701 ("fs: dlm: handle -EINVAL as log_error()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yihuai Zhang <ptilopsis@cuc.edu.cn>
+---
+Discovered with a customized syzkaller instance on mainline 72b3a0e6557f.
+An LLM assistant was used to help minimize the standalone C reproducer
+and draft the fix/changelog; all changes were manually reviewed and
+verified in QEMU/KVM (CONFIG_DLM=y, KASAN, lockdep) by the author. A
+standalone C reproducer has been shared privately with the DLM
+maintainers.
 
-> diff --git a/fs/dlm/lock.c b/fs/dlm/lock.c
-> index 934afc93464fc..cb1e0b170aba6 100644
-> --- a/fs/dlm/lock.c
-> +++ b/fs/dlm/lock.c
-> @@ -6298,16 +6298,22 @@ int dlm_user_purge(struct dlm_ls *ls, struct dlm_=
-user_proc *proc,
->  {
->  	int error =3D 0;
-> =20
-> +	if (nodeid < 0)
-> +		return -EINVAL;
+ fs/dlm/lock.c | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-[Severity: Medium]
-Can this check reject valid unsigned 32-bit nodeids?
+diff --git a/fs/dlm/lock.c b/fs/dlm/lock.c
+index c715e171bab7..19665becf1d5 100644
+--- a/fs/dlm/lock.c
++++ b/fs/dlm/lock.c
+@@ -2769,7 +2769,7 @@ static int set_lock_args(int mode, struct dlm_lksb *lksb, uint32_t flags,
+ 	if (!(flags & DLM_LKF_CONVERT) && (namelen > DLM_RESNAME_MAXLEN))
+ 		goto out;
+ 
+-	if (flags & DLM_LKF_CANCEL)
++	if (flags & (DLM_LKF_CANCEL | DLM_LKF_FORCEUNLOCK))
+ 		goto out;
+ 
+ 	if (flags & DLM_LKF_QUECVT && !(flags & DLM_LKF_CONVERT))
+@@ -3014,13 +3014,17 @@ static int validate_unlock_args(struct dlm_lkb *lkb, struct dlm_args *args)
+ 	case 0:
+ 		break;
+ 	case -EINVAL:
+-		/* annoy the user because dlm usage is wrong */
+-		WARN_ON(1);
+-		log_error(ls, "%s %d %x %x %x %x %d %s", __func__, rv,
+-			  lkb->lkb_id, dlm_iflags_val(lkb), lkb->lkb_exflags,
+-			  args->flags, lkb->lkb_wait_type,
+-			  lkb->lkb_resource->res_name);
+-		break;
++		if (!test_bit(DLM_DFL_USER_BIT, &lkb->lkb_dflags)) {
++			/* annoy the user because dlm usage is wrong */
++			WARN_ON(1);
++			log_error(ls, "%s %d %x %x %x %x %d %s", __func__, rv,
++				  lkb->lkb_id, dlm_iflags_val(lkb),
++				  lkb->lkb_exflags, args->flags,
++				  lkb->lkb_wait_type,
++				  lkb->lkb_resource->res_name);
++			break;
++		}
++		fallthrough;
+ 	default:
+ 		log_debug(ls, "%s %d %x %x %x %x %d %s", __func__, rv,
+ 			  lkb->lkb_id, dlm_iflags_val(lkb), lkb->lkb_exflags,
+@@ -6044,7 +6048,7 @@ int dlm_user_deadlock(struct dlm_ls *ls, uint32_t flags, uint32_t lkid)
+ 
+ 	ua = lkb->lkb_ua;
+ 
+-	error = set_unlock_args(flags, ua, &args);
++	error = set_unlock_args(flags | DLM_LKF_CANCEL, ua, &args);
+ 	if (error)
+ 		goto out_put;
+ 
+-- 
+2.34.1
 
-struct dlm_purge_params defines nodeid as __u32, and device_user_purge()
-passes params->nodeid into dlm_user_purge() as a signed int.  Configfs
-(make_comm() and make_node()) parses nodeids with kstrtouint(), so valid
-nodeids >=3D 0x80000000 (for example IPv4-derived nodeids) become negative.
-
-This breaks local and remote DLM_USER_PURGE for such nodes by returning
--EINVAL before checking dlm_our_nodeid() or dlm_is_member().  Since
-dlm_is_member() already rejects unconfigured nodeids regardless of sign,
-dropping the nodeid < 0 check avoids this regression.
-
-> +
-> +	dlm_lock_recovery(ls);
->  	if (nodeid && (nodeid !=3D dlm_our_nodeid())) {
-> -		error =3D send_purge(ls, nodeid, pid);
-> +		if (!dlm_is_member(ls, nodeid))
-> +			error =3D -EINVAL;
-> +		else
-> +			error =3D send_purge(ls, nodeid, pid);
-
-[Severity: Medium]
-Can dlm_is_member() race with release_lockspace() freeing ls->ls_nodes?
-
-When removing the last lockspace, release_lockspace() stops dlm_recoverd
-(which releases ls->ls_in_recovery) and calls dlm_clear_members() without
-holding ls->ls_in_recovery for write, before remove_lockspace() waits for
-ls->ls_count to drain.
-
-An already-open /dev/dlm_<lockspace> fd can still enter dlm_user_purge()
-via device_user_purge(), acquire down_read(&ls->ls_in_recovery), and walk
-ls->ls_nodes while clear_memb_list() unlinks and frees each dlm_member:
-
-CPU0                                CPU1
-release_lockspace()                 device_user_purge()
-  dlm_device_deregister(ls)           dlm_find_lockspace_local(...)
-  dlm_recoverd_stop(ls)               dlm_user_purge()
-    /* releases ls_in_recovery */       dlm_lock_recovery(ls)
-  dlm_clear_members(ls)                 dlm_is_member(ls, nodeid)
-    clear_memb_list(&ls->ls_nodes)        find_memb(&ls->ls_nodes, ...)
-      list_del(&memb->list)
-      kfree(memb)                           memb->nodeid  <-- use-after-free
-  dlm_midcomms_shutdown()
-  remove_lockspace(ls)
-
-This causes a slab use-after-free or poisoned list dereference in
-find_memb().  If dlm_is_member() succeeds just before teardown,
-send_purge() can also race with dlm_midcomms_shutdown() and trigger
-WARN_ON_ONCE in dlm_midcomms_get_mhandle().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101125200.9032=
-93-1-ptilopsis@cuc.edu.cn?part=3D1
