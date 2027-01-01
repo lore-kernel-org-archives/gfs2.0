@@ -1,51 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798808483;
-	b=hBkx+ar+4IhjyRRW+nNBxaGDaIAa+8qM7ZWWRDUdK1DXXkBuAkxJ87y3aFdKLzqj+7I4
-	 NGB9uph8kDsCeyLK5Mo5yJdiorrDYJyJKOH5j0bWNvxS9lEQArXsxQUgPHMdLdgZUZoQE
-	 8GTsKxersvemvxoEgDQj/FhZ3dia0Oy87DgkeWdSw0+FCwDhcpo7WV9Nt1kjq3ZpxpqrJ
-	 61AuSyHThd5le/HrVc8Zr9ZmlZpjwjT/2ploLu48FK4d2wVaaP/SjV6DOct3Syy3FNqhh
-	 CXzxq18YY6xS+AkR8iHLPvMZ0HsWE5N/R0I4mPkOVRD424/+NCsheroYAaQRwqTDdEA==
+	t=1798808985;
+	b=F/wCwk0q7NHRUobpC8g8IG6o8pPhgLsGFODhoGzxQ9c0jBedRy8ovg+Y+m/0S/I56O8R
+	 1gAbVz4tGXE8/O9+yS0GbIQ92EEo+mJWb/AC+y8SovC03vZJOUorFJ0kf9poj08KAimKH
+	 YjaH4UVhiHpgE5aZwyFSFuXXUAQnwQQva+pPeTUWz2wBbgelAhj4AT78VHvOrF2CG0gWA
+	 eBFcnxuCovlDyYKIp1Zi66iAVNr22gF0HtETvIa07UGnjLFnJvDICPUNMW1HyklEUZOJ7
+	 pFqOKKvp6L7h0cpjUltnbAss8qpXHmHjFx54ltYK3bEEm89lY2XfeqYtqBVCqxylh8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798808483;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=7kpncvRw9IRiZXaqDKHM6ewOl4pGiC0KCd8Kt91Nr7s=;
-	b=RppfOu5PAQDYXdx29UnYLXRtYQXVfsnBVdmuWuYe60k6ZkastSay5dDvYopbi8i75MB1
-	 ZE9gdk9EM6XIQXILYqw94HZhcrSVXSCKfzemVDpuVn7ookodTsf8MjbPZKeGMdkEfpvhc
-	 W3NjQsNEnIEhbUQAEVIPum4j0sCxlLEztvqpIo6Tabu3K3BeWtZQM4Jdnwv37Q+oH1FgD
-	 hbvF8pc5s9iYTKByzAJSPBeUzPcXXLaqv8Pa2TAPsL4ey5bF1sYMdfdMihzZOSHRe/U8J
-	 EVovvObS5U+ixgANiam0XVjGCjaRv9Ss4HqjjP3jT9kkTEfntK8pgNk4T2dcGGmmA1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798808985;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=/HfUb+7qutm/iV4GKsNuHJBKHx/VtJIOG5Ckxus3Rqk=;
+	b=lgwtEZ0jENGRhGwwjaOLhnU/JZqsmeXA/5Vw8k53m0M+6WN9kyHUpir1C01HCF/EYvjp
+	 BTnzygVvH/VGv6/vRAzwbkCyAgaQhyBahHtU2yUhniZfgan0NpOLWk+rSQVHEs4xzDxIU
+	 +P1Yo+pKqcg5ZOp/x4yfQvVIXBFN5NoGh8Q+W4ONADXCqUKBV2jtYAEbq5Ds2e3pshSH5
+	 0Pma+rqiH769JKen1zKEOTPaxT2ZVRYc0yWKNhVbsu/wF2kwerIQ9jZE/3rBoevTKhrZh
+	 FmFUmKYTY4wq3UTNI03sbNPhVjnb7zmkRakTSOoB6dvknHALd3oJcrkEPqrbLHUeuGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cuc.edu.cn;
-	spf=pass smtp.mailfrom=cuc.edu.cn;
-	dkim=pass header.d=cuc.edu.cn header.i=@cuc.edu.cn header.a=rsa-sha256 header.s=default header.b=I50WYP5K;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=adVYkOWP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18B6D606A683
-	for <gfs2@lists.linux.dev>; Fri,  1 Jan 2027 13:01:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18B6D606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cuc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cuc.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A46F3606A684
+	for <gfs2@lists.linux.dev>; Fri,  1 Jan 2027 13:09:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cuc.edu.cn header.i=@cuc.edu.cn header.a=rsa-sha256 header.s=default header.b=I50WYP5K
-Received: from zyh-syzfuzzing.b903.lab (unknown [36.112.162.225])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72f39d8e5;
-	Fri, 1 Jan 2027 21:01:17 +0800 (GMT+08:00)
-From: Yihuai Zhang <ptilopsis@cuc.edu.cn>
-To: Alexander Aring <aahringo@redhat.com>,
-	David Teigland <teigland@redhat.com>
-Cc: gfs2@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Yihuai Zhang <ptilopsis@cuc.edu.cn>
-Subject: [PATCH] dlm: drop WARN_ON_ONCE on callback allocation failure in dlm_get_cb
-Date: Fri,  1 Jan 2027 13:01:16 +0000
-Message-Id: <20270101130116.904206-1-ptilopsis@cuc.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=adVYkOWP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D2F01F000C4;
+	Fri,  1 Jan 2027 13:09:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798808985;
+	bh=/HfUb+7qutm/iV4GKsNuHJBKHx/VtJIOG5Ckxus3Rqk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=adVYkOWPB8TOP/hMAdRk++FqTyrN/VGFIBWiaGS93nWAwt8cS6e3dLKv9zPMgSsLo
+	 OkZR9PPJPNZCuX3m5VndGV88FLhRS5Sp6OC/0KjqdyNv/8uBJ85f6Z4AVLnEFXlURr
+	 nDWPIrsB4d7obR2cVqXXvR8YVBURXxCPxtDPhQR9CqUzBJncaLsSxaNL8QqeA21oBC
+	 8AKURrOIaw66joy8gW13Q3hQ11DS0NM2HW/7P36lpNyjrnYrTmdTWZctMhabYk1gS8
+	 Sqmp1hwFK/vuH5/3b3mQlbEh5zrvYABhVzU/NBnyLLjmkinTyT5hrgRZOryU//1PQA
+	 rJECJtKvT/hpw==
+Message-ID: <sashiko-outbox-294720@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] dlm: validate target nodeid membership in
+ dlm_user_purge
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yihuai Zhang" <ptilopsis@cuc.edu.cn>, "Alexander Aring" <aahringo@redhat.com>, "David
+ Teigland" <teigland@redhat.com>
+Cc: gfs2@lists.linux.dev
+In-Reply-To: <20270101125200.903293-1-ptilopsis@cuc.edu.cn>
+References: <20270101125200.903293-1-ptilopsis@cuc.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -55,71 +61,88 @@ List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2d1571e0603a2kunm1db9b8fbaf168
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSxoeVhlCGBlPGB9CTUgdTVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlITVVKSklVSk1JVUlJTllXWRYaDxIVHRRZQVlPS0hVSktISk
-	5MTlVKS0tVSkJLS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=I50WYP5KF/lQZ2lgYdK3T1EuqyoC0bfpaRwDfFO+EPuFlRVol7JoBcZdgn5L0NYOwdgIiKATaC6vAZnnRGdyNtkYBv7sssKOzNBan1h2tQ0HahN3Er85yw7eO4wTw2d9CumdSCy367koxJtuthpZKDakNxmCYn9qPIEz3UrkTuQ=; s=default; c=relaxed/relaxed; d=cuc.edu.cn; v=1;
-	bh=7kpncvRw9IRiZXaqDKHM6ewOl4pGiC0KCd8Kt91Nr7s=;
-	h=date:mime-version:subject:message-id:from;
+Date: Fri, 01 Jan 2027 13:09:44 +0000
 
-dlm_get_cb() allocates a dlm_callback object via dlm_allocate_cb(),
-which calls kmem_cache_alloc(cb_cache, GFP_ATOMIC) because callers hold
-spinlocks (such as proc->asts_spin or ls->ls_cb_lock).
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dlm: nodeid < 0 check in dlm_user_purge() rejects valid
+  unsigned nodeids
+- [Medium] dlm: dlm_is_member() in dlm_user_purge() races with
+  release_lockspace()
+--
 
-Under transient atomic memory pressure or failslab fault injection,
-kmem_cache_alloc(..., GFP_ATOMIC) can legitimately return NULL. All
-other GFP_ATOMIC slab allocators in fs/dlm propagate allocation failure
-without triggering kernel warnings, and the callers of dlm_get_cb()
-already handle -ENOMEM. Using WARN_ON_ONCE(!*cb) on an allocation
-failure violates kernel conventions and panics systems running with
-panic_on_warn=1.
+commit 631fd2380bb5be52cfb10da36148bdb72d93be94
+Author: Yihuai Zhang <ptilopsis@cuc.edu.cn>
 
-Drop WARN_ON_ONCE() in dlm_get_cb() and simply return -ENOMEM when
-dlm_allocate_cb() returns NULL.
+dlm: validate target nodeid membership in dlm_user_purge
 
-Fixes: 68bde2a67a6d ("dlm: implement LSFL_SOFTIRQ_SAFE")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yihuai Zhang <ptilopsis@cuc.edu.cn>
----
-Discovered with a customized syzkaller instance (failslab) on mainline
-72b3a0e6557f. An LLM assistant was used to help minimize the standalone
-C reproducer and draft the fix/changelog; all changes were manually
-reviewed and verified in QEMU/KVM by the author (reproducer available
-upon request):
+This commit rejects negative nodeids in dlm_user_purge(), holds
+dlm_lock_recovery() across both branches, and checks dlm_is_member()
+before sending a remote purge.
 
-  WARNING: fs/dlm/ast.c:129 at dlm_get_cb+0x3b7/0x4a0
-  Call Trace:
-   <TASK>
-   dlm_user_add_ast+0x3a1/0xb30
-   dlm_add_cb+0x244/0xb60
-   queue_cast.constprop.0+0x148/0x2e0
-   grant_lock_pending+0x17a/0x230
-   grant_pending_locks+0x22f/0x6c0
-   _unlock_lock+0x287/0x370
-   dlm_clear_proc_locks+0x659/0xd50
-   device_close+0x84/0x100
-   </TASK>
+> diff --git a/fs/dlm/lock.c b/fs/dlm/lock.c
+> index 934afc93464fc..cb1e0b170aba6 100644
+> --- a/fs/dlm/lock.c
+> +++ b/fs/dlm/lock.c
+> @@ -6298,16 +6298,22 @@ int dlm_user_purge(struct dlm_ls *ls, struct dlm_=
+user_proc *proc,
+>  {
+>  	int error =3D 0;
+> =20
+> +	if (nodeid < 0)
+> +		return -EINVAL;
 
- fs/dlm/ast.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+[Severity: Medium]
+Can this check reject valid unsigned 32-bit nodeids?
 
-diff --git a/fs/dlm/ast.c b/fs/dlm/ast.c
-index 7dd38e15bd25..3d5c28e46c18 100644
---- a/fs/dlm/ast.c
-+++ b/fs/dlm/ast.c
-@@ -126,7 +126,7 @@ int dlm_get_cb(struct dlm_lkb *lkb, uint32_t flags, int mode,
- 	struct dlm_ls *ls = rsb->res_ls;
- 
- 	*cb = dlm_allocate_cb();
--	if (WARN_ON_ONCE(!*cb))
-+	if (!*cb)
- 		return -ENOMEM;
- 
- 	/* for tracing */
--- 
-2.34.1
+struct dlm_purge_params defines nodeid as __u32, and device_user_purge()
+passes params->nodeid into dlm_user_purge() as a signed int.  Configfs
+(make_comm() and make_node()) parses nodeids with kstrtouint(), so valid
+nodeids >=3D 0x80000000 (for example IPv4-derived nodeids) become negative.
+
+This breaks local and remote DLM_USER_PURGE for such nodes by returning
+-EINVAL before checking dlm_our_nodeid() or dlm_is_member().  Since
+dlm_is_member() already rejects unconfigured nodeids regardless of sign,
+dropping the nodeid < 0 check avoids this regression.
+
+> +
+> +	dlm_lock_recovery(ls);
+>  	if (nodeid && (nodeid !=3D dlm_our_nodeid())) {
+> -		error =3D send_purge(ls, nodeid, pid);
+> +		if (!dlm_is_member(ls, nodeid))
+> +			error =3D -EINVAL;
+> +		else
+> +			error =3D send_purge(ls, nodeid, pid);
+
+[Severity: Medium]
+Can dlm_is_member() race with release_lockspace() freeing ls->ls_nodes?
+
+When removing the last lockspace, release_lockspace() stops dlm_recoverd
+(which releases ls->ls_in_recovery) and calls dlm_clear_members() without
+holding ls->ls_in_recovery for write, before remove_lockspace() waits for
+ls->ls_count to drain.
+
+An already-open /dev/dlm_<lockspace> fd can still enter dlm_user_purge()
+via device_user_purge(), acquire down_read(&ls->ls_in_recovery), and walk
+ls->ls_nodes while clear_memb_list() unlinks and frees each dlm_member:
+
+CPU0                                CPU1
+release_lockspace()                 device_user_purge()
+  dlm_device_deregister(ls)           dlm_find_lockspace_local(...)
+  dlm_recoverd_stop(ls)               dlm_user_purge()
+    /* releases ls_in_recovery */       dlm_lock_recovery(ls)
+  dlm_clear_members(ls)                 dlm_is_member(ls, nodeid)
+    clear_memb_list(&ls->ls_nodes)        find_memb(&ls->ls_nodes, ...)
+      list_del(&memb->list)
+      kfree(memb)                           memb->nodeid  <-- use-after-free
+  dlm_midcomms_shutdown()
+  remove_lockspace(ls)
+
+This causes a slab use-after-free or poisoned list dereference in
+find_memb().  If dlm_is_member() succeeds just before teardown,
+send_purge() can also race with dlm_midcomms_shutdown() and trigger
+WARN_ON_ONCE in dlm_midcomms_get_mhandle().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101125200.9032=
+93-1-ptilopsis@cuc.edu.cn?part=3D1
