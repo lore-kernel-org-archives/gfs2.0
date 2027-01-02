@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798894587;
-	b=UmJRO7iM2iDGstZJN0rk3A1gl7c25My9iEP3VyWbAVtD8PetryCt9WxK+KfBqJbVzSeX
-	 syxPuAKjxr2HLBHTjZj5uzlhVuAozAavSabnwbjsyy/iNHxTydqq/hqy9NNW70/ODGLF1
-	 ELxX/VDs9CZqR8839yHvxcMXorBKwCAl1+47ubXh45Br8Nj5DPx0IAvRseqF9i91bVRra
-	 MyKR6z5iaWnMatE/QpZIKLjLBRKGvuyRkqqDIRQZN8VWFG5BaVDslwwgoNieLO+zo6qyv
-	 wWv/SIY4Azt2t0FuO6osZ+RxoVY+kUX7yePiD9tR2jxbbejeFw86fcNEqsLwR2Ymqkw==
+	t=1798894895;
+	b=xFryH3tuMzVE8qee/85Y9U6uRwtDRzox8YneMDbkzM4DWERblG6y+R5lOcu9xhxPq2Cj
+	 vXfBHjmb/+TzBehlPCO8/oZP88nihJfCyt31aCv+ySqd9vIUZU3t5dtaF2FjFdfzubaKM
+	 SpiiE6LrzZCqZ95b0KjLZxUXZ+QKLvf80DLJFsQoBe3YkWV0qlKMA8DU1nMvojCdpFoBA
+	 ZU7hFFz2++n42olDHTt3pfM/V8ASeTP3U4iVi/hVU9nQKwdhvIqZx24Bgfjjpla4+tokl
+	 NxHwpI/n3154GFzh++mBsV1kOstXuUrr+5KnRNsj6Kde6F2GlcLMrF/Ln0lc2/4iZiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798894587;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798894895;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=QmRXXxHdwsqOg5J4at6RFcwdIyfkPnk58hiEOVOqzfo=;
-	b=FrjzjJGtQRdWYd5Wr0QX1jkiPsSP8Z6x3EkS12qdzcePxgJehWuzkRGMRfuhMzLuoz0T
-	 IhkxOMTTlF1bv253Yev3rAZKI0mttbm0yBL2nCutTrOnvfMA/FlyXJlC1SuOvA6VG7szr
-	 8bh2Zlnzt+TFn6LZ62qCtS3ZIYdG8KYFvtLrMKaavdaOpgD9Pch46dYW5bZdKuSfErSWw
-	 v6XOPMeXVUR/HNboelpdxiewH6ACJxoOaLopmcJIHikMEPHzsTwNr6FBNEu5/rW4b2qe6
-	 /ETJY3A1XMkQZwL/IFce7vbsWXR0hzqojf22oAQqduDf1WAnH1Z5FUuihxaZoUUa/WA==
+	bh=R2aiXrbf3nEwI8sk8pDz6bpoRVWwSgyQnMuZEuQesCo=;
+	b=eZDrYSg7eJ9n3NScgWgVq0RjLs5GmpBuT6n5l+OAAaZHTPj2huJBtR0ygy1u9A7GhRaf
+	 jorhRbdc3w90yJuvYUYexYwKyg37r7Ad2mgiU7vkY5/rp2H0/PEDIRT/Ghq5AkZvATVhH
+	 QvsTIQve529Iv9+4rnfGP6CRY0Hych1ZLDTxMYORDDDRpSLa6jRdVmfvDUuIEz0K7Aa+a
+	 syLN3gjsTQOBSDl/MLzeIUCm+hV4VvJTSLfH7kW+IXrev2lKjgbtix0crbwH93+QfbHjF
+	 lx/JBaW+hmnzBlVuhUxPYhbh4pzF0yVYcM35ZJES/RlDxBC0VyOjxl1qeoqeTWLS8SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RiHjV4Ua;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X7yX8cLe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE532606A683
-	for <gfs2@lists.linux.dev>; Sat,  2 Jan 2027 12:56:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA2F606A31F
+	for <gfs2@lists.linux.dev>; Sat,  2 Jan 2027 13:01:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RiHjV4Ua
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 271DC1F000CA;
-	Sat,  2 Jan 2027 12:56:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X7yX8cLe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D563F1F000C4;
+	Sat,  2 Jan 2027 13:01:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798894587;
-	bh=QmRXXxHdwsqOg5J4at6RFcwdIyfkPnk58hiEOVOqzfo=;
+	s=k20260515; t=1798894895;
+	bh=R2aiXrbf3nEwI8sk8pDz6bpoRVWwSgyQnMuZEuQesCo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RiHjV4Ua+SQQ2ZKw5G9aigvm7uroNOShJKkKJoxxZC7P//ah3LEAdtqfpIpvRRXwV
-	 CoBn11L66FTYrLwM9Xef2cXnOMi5glo4jzPpEmc7t7EkpCk3DdR17ec+VyWnAaU8Zg
-	 R/3MqFSig5Vp3PQa30dGr+zjBRe0CpsYv6STAZxe1AiwUBk5FzMpyU5GAHwiPpQS7/
-	 IEgONv4kXmZKFXxpu9Fc20vlP2EiWd0gqVT+eOnOPWOgBerPazrK7rkcBJoqTZxoNG
-	 Yg26o3GA1aCO8VA/LlORdJOQFKgUGiXzJB3zOY4DwKIY/jf5oWSdm8aPxcuUEB4/e6
-	 lj8qRgE13uRiw==
-Message-ID: <sashiko-outbox-295416@kernel.org>
+	b=X7yX8cLeF7V8lv2GSFIoBiSGY4mnbU2LWYFf5WboSBBC+7m0g1b0yosmWs8onq+cK
+	 QJawHNo6wt1qrtPbwB2g7FPlTk7fTaTps0ybyDZGAFUUWR1MyeIKgo/OSdARnsiMqb
+	 +FuiyA0X4lfj8ozcd778DjUn4kJQrlF9VtZuwdaPzV7NrvitSAa/kB3GXeea+67SWj
+	 kXQgCfU5JCAzvi6LIu7f2tEZj5P1GEXbW8Eb1lDzo7ZWIL28NRBf7/ggcxKmNea+Ll
+	 PCTPed8xEUjAZHkMGHuqViGxMv681Y76xYaC9MeL/Pa8fVASFHyVeP5fo+/VBM8ETB
+	 H7KCwUKqXwzRw==
+Message-ID: <sashiko-outbox-295430@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] dlm: validate target nodeid membership in
- dlm_user_purge
+Subject: Re: [PATCH v2] dlm: reject unlock-only flags in lock and deadlock
+ requests
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yihuai Zhang" <ptilopsis@cuc.edu.cn>, "Alexander Aring" <aahringo@redhat.com>, "David
  Teigland" <teigland@redhat.com>
 Cc: gfs2@lists.linux.dev
-In-Reply-To: <20270102124259.1392968-1-ptilopsis@cuc.edu.cn>
-References: <20270102124259.1392968-1-ptilopsis@cuc.edu.cn>
+In-Reply-To: <20270102124428.1394019-1-ptilopsis@cuc.edu.cn>
+References: <20270102124428.1394019-1-ptilopsis@cuc.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: gfs2@lists.linux.dev
@@ -61,114 +61,132 @@ List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 12:56:26 +0000
+Date: Sat, 02 Jan 2027 13:01:34 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dlm: dlm_user_purge() still races with lockspace teardown
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] dlm: dlm_user_deadlock() skips DEADLOCK_CANCEL_BIT on -EBUSY
+  cancel paths
+- [Medium] dlm: stale DEADLOCK_CANCEL_BIT left set on failed or moot
+  remote cancel
+- [Low] dlm: unlocked lkb_exflags reads race with remote cancel flag
+  clears
 --
 
-commit 73ba655bd20bb72f3d051ca34a715d5b885146b7
+commit 76a6e422c0850c46e4143053e479324281d42eda
 Author: Yihuai Zhang <ptilopsis@cuc.edu.cn>
 
-dlm: validate target nodeid membership in dlm_user_purge
+dlm: reject unlock-only flags in lock and deadlock requests
 
-This commit holds dlm_lock_recovery() across both branches of
-dlm_user_purge(), checks dlm_is_member() before calling send_purge(),
-and takes ls->ls_in_recovery for write around member and midcomms
-teardown in release_lockspace().
+This commit rejects DLM_LKF_FORCEUNLOCK alongside DLM_LKF_CANCEL in
+set_lock_args() and device_user_lock(), enforces DLM_LKF_CANCEL in
+dlm_user_deadlock(), clears DLM_LKF_CANCEL on several cancel completion and
+failure paths, and limits the -EINVAL WARN_ON(1) in validate_unlock_args()
+to in-kernel locks.
 
 > diff --git a/fs/dlm/lock.c b/fs/dlm/lock.c
-> index 934afc93464fc..ca9fd88f77f1c 100644
+> index 934afc93464fc..e9595e8201013 100644
 > --- a/fs/dlm/lock.c
 > +++ b/fs/dlm/lock.c
-> @@ -6298,16 +6298,19 @@ int dlm_user_purge(struct dlm_ls *ls, struct dlm_=
-user_proc *proc,
->  {
->  	int error =3D 0;
-> =20
-> +	dlm_lock_recovery(ls);
->  	if (nodeid && (nodeid !=3D dlm_our_nodeid())) {
-> -		error =3D send_purge(ls, nodeid, pid);
-> +		if (!dlm_is_member(ls, nodeid))
-> +			error =3D -EINVAL;
-> +		else
-> +			error =3D send_purge(ls, nodeid, pid);
->  	} else {
-> -		dlm_lock_recovery(ls);
->  		if (pid =3D=3D current->pid)
->  			purge_proc_locks(ls, proc);
->  		else
->  			do_purge(ls, nodeid, pid);
-> -		dlm_unlock_recovery(ls);
+> @@ -1828,6 +1828,7 @@ static int _remove_from_waiters(struct dlm_lkb *lkb=
+, int mstype,
+>  			  lkb->lkb_id);
+>  		lkb->lkb_wait_type =3D 0;
+>  		lkb->lkb_wait_count--;
+> +		lkb->lkb_exflags &=3D ~DLM_LKF_CANCEL;
+>  		unhold_lkb(lkb);
+>  		goto out_del;
 >  	}
-> +	dlm_unlock_recovery(ls);
->  	return error;
+
+[Severity: Low]
+Can clearing DLM_LKF_CANCEL here (and in _receive_cancel_reply(),
+revert_lock(), and send_cancel()) introduce a data race on lkb->lkb_exflags
+with device_close()?
+
+Remote reply handlers update lkb->lkb_exflags under lock_rsb(r), while
+del_proc_lock() and dlm_clear_proc_locks() read lkb->lkb_exflags without
+holding lock_rsb(r) or using READ_ONCE():
+
+CPU0 (device_close)               CPU1 (remote reply)
+dlm_clear_proc_locks()            _receive_convert_reply()
+  del_proc_lock()                   lock_rsb(r)
+    lkb->lkb_exflags & ...            _remove_from_waiters()
+      <-- data race                     lkb->lkb_exflags &=3D ~DLM_LKF_CANC=
+EL
+
+Although the two sides access disjoint bits (DLM_LKF_PERSISTENT vs
+DLM_LKF_CANCEL), the unmarked concurrent access is a data race under KCSAN.
+Using WRITE_ONCE() and READ_ONCE() on lkb->lkb_exflags would avoid it.
+
+[ ... ]
+
+> @@ -3686,7 +3692,12 @@ static int send_unlock(struct dlm_rsb *r, struct d=
+lm_lkb *lkb)
+> =20
+>  static int send_cancel(struct dlm_rsb *r, struct dlm_lkb *lkb)
+>  {
+> -	return send_common(r, lkb, DLM_MSG_CANCEL);
+> +	int error;
+> +
+> +	error =3D send_common(r, lkb, DLM_MSG_CANCEL);
+> +	if (error)
+> +		lkb->lkb_exflags &=3D ~DLM_LKF_CANCEL;
+> +	return error;
 >  }
 > =20
-> diff --git a/fs/dlm/lockspace.c b/fs/dlm/lockspace.c
-> index 2dccd080a10f6..5e3a614bd82d7 100644
-> --- a/fs/dlm/lockspace.c
-> +++ b/fs/dlm/lockspace.c
-> @@ -758,6 +758,7 @@ static int release_lockspace(struct dlm_ls *ls, unsig=
-ned int release_option)
-> =20
->  	dlm_recoverd_stop(ls);
-> =20
-> +	down_write(&ls->ls_in_recovery);
->  	/* clear the LSFL_RUNNING flag to fast up
->  	 * time_shutdown_sync(), we don't care anymore
->  	 */
-> @@ -768,6 +769,7 @@ static int release_lockspace(struct dlm_ls *ls, unsig=
-ned int release_option)
->  		dlm_clear_members(ls);
->  		dlm_midcomms_shutdown();
->  	}
-> +	up_write(&ls->ls_in_recovery);
-> =20
->  	dlm_callback_stop(ls);
+>  static int send_grant(struct dlm_rsb *r, struct dlm_lkb *lkb)
 
 [Severity: Medium]
-Can dlm_user_purge() still race with lockspace teardown here?
+Should send_cancel() also clear DLM_IFL_DEADLOCK_CANCEL_BIT when
+send_common() fails, and similarly in _remove_from_waiters() and
+_receive_cancel_reply() when a remote cancel turns out to be moot?
 
-CPU0 (release_lockspace)          CPU1 (open lockspace fd)
-do_uevent(ls, 0, ...)
-dlm_recoverd_stop(ls)
-down_write(&ls->ls_in_recovery)
-clear_bit(LSFL_RUNNING, ...)
-/* ls_count > 1: members kept */
-up_write(&ls->ls_in_recovery)
-remove_lockspace(ls)
-  wait_event(ls->ls_count =3D=3D 0)
-                                  device_user_purge()
-                                    dlm_user_purge()
-                                      dlm_lock_recovery(ls)
-                                      dlm_is_member(ls, nodeid) =3D=3D 1
-                                      send_purge()  <-- sent after leave
+dlm_user_deadlock() sets DLM_IFL_DEADLOCK_CANCEL_BIT before calling
+_cancel_lock(), and queue_cast() only clears that bit when delivering
+-DLM_ECANCEL.
 
-When ls_count > 1, release_lockspace() skips dlm_clear_members(ls) under
-ls->ls_in_recovery and leaves ls->ls_nodes populated while
-remove_lockspace() waits for open fds.
+When a deadlock cancel fails to send or is preempted by a convert grant,
+clearing DLM_LKF_CANCEL lets a subsequent normal dlm_user_cancel() proceed,
+and the stale DLM_IFL_DEADLOCK_CANCEL_BIT causes queue_cast() to report
+-EDEADLK instead of -DLM_ECANCEL.
 
-Because dlm_user_purge() does not check dlm_locking_stopped(ls), an open
-fd passes dlm_is_member() and calls send_purge(), hitting
-WARN_ON_ONCE(!dlm_is_member(...)) in _receive_message() on a peer that
-already removed this node after do_uevent().
+[ ... ]
 
-Even when ls_count =3D=3D 1, if dlm_recoverd held ls->ls_in_recovery for a
-stopped lockspace, dlm_recoverd_stop(ls) releases it before
-release_lockspace() re-acquires down_write(&ls->ls_in_recovery).  A
-waiting dlm_user_purge() can run in that gap and hit WARN_ON_ONCE().
+> @@ -6072,7 +6085,7 @@ int dlm_user_deadlock(struct dlm_ls *ls, uint32_t f=
+lags, uint32_t lkid)
+> =20
+>  	ua =3D lkb->lkb_ua;
+> =20
+> -	error =3D set_unlock_args(flags, ua, &args);
+> +	error =3D set_unlock_args(flags | DLM_LKF_CANCEL, ua, &args);
+>  	if (error)
+>  		goto out_put;
 
-In addition, after dlm_midcomms_shutdown() resets peer node->version to
-DLM_VERSION_NOT_SET and releases ls->ls_in_recovery, a local purge on an
-open fd with remote-mastered locks still reaches dlm_midcomms_get_mhandle()
-via unlock_proc_lock() -> send_unlock(), hitting WARN_ON_ONCE(1).
+[Severity: Medium]
+Does forcing DLM_LKF_CANCEL here cause dlm_user_deadlock() to report
+-DLM_ECANCEL instead of -EDEADLK when validate_unlock_args() returns -EBUSY?
 
-Checking dlm_locking_stopped(ls) under dlm_lock_recovery(ls) in
-dlm_user_purge() and clearing members unconditionally in
-release_lockspace() would close these teardown windows.
+With DLM_LKF_CANCEL set, validate_unlock_args() cancels an lkb on
+lkb_rsb_lookup immediately (queuing -DLM_ECANCEL) or arms
+DLM_IFL_OVERLAP_CANCEL_BIT for a lock waiting on lookup, request, or
+resend, and returns -EBUSY.
+
+In dlm_user_deadlock(), any non-zero return from validate_unlock_args()
+skips setting DLM_IFL_DEADLOCK_CANCEL_BIT:
+
+fs/dlm/lock.c:dlm_user_deadlock() {
+    ...
+	error =3D validate_unlock_args(lkb, &args);
+	if (error)
+		goto out_r;
+	set_bit(DLM_IFL_DEADLOCK_CANCEL_BIT, &lkb->lkb_iflags);
+    ...
+}
+
+Because dlm_user_deadlock() then converts -EBUSY to 0, the lock is canceled
+without DLM_IFL_DEADLOCK_CANCEL_BIT set, so queue_cast() delivers
+-DLM_ECANCEL instead of -EDEADLK.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102124259.1392=
-968-1-ptilopsis@cuc.edu.cn?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102124428.1394=
+019-1-ptilopsis@cuc.edu.cn?part=3D1
