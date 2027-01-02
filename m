@@ -1,84 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798889589;
-	b=TBwLcG6b42jP7K59VwpH0VBIqoOeh1rQ4Kk9i6QETkgmd+1lwnO0YksKCP9CzNoZF43M
-	 P0t+ZjzRsznJhgDYbKxtLGtvwbssKOrcmhvqhCmXqv4aIl35YgnVqDhbUfCLT5SYYcC03
-	 vjxQwBNC5Zx6EqOohwTH5O4KzwdqrJQHsNIY4tYzwMWSktcKz0IOwbEZggBL3tiSkJL50
-	 axtdN73nWxDhWh5H36DLTZzEUFEmvnR7XOpLxEDmtsJHM3qf/283AXSR1sQfnJwZwTAKm
-	 qMVb5fn13PczlL1F3UddomB7HKNKcM9XQBfCI6yd8QPlcVYIIIWdid+m/ficP2olRHw==
+	t=1798893705;
+	b=RMD5q/1hCUF9tBkYinkm/Sle6bj8GVvb7Qg6G4DwmVi7/TVbLq3ZG37l+eH140bqN9mA
+	 JgYiA9qNWAELhDLNjv1KnINwcrfNH8ReItx5cAh/8tBcTSpIxEW3g7/NHLfi1H9al4EEH
+	 GaAEiJ/UOL7KcTH6PfqiUMCxfdgzRX1SLEDf3g+6Tvhtc4ALMD2mDBFh7mhJMOl2uFrgm
+	 8UKC3Nertnw+i/lIqDD/uUZju92zSX+2ndwo6UZmOI3ZvnX3RergZiGdHjoBiw3YLY7Xd
+	 gaGsdOE5zCCBvEEcR6jOgut+gRw5rsDlL0dyVAuXyOix2LoWv6T3O7kayLtzHEI45uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798889589;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Type;
-	bh=X5JqAEHhlVDjqlVfpNJaTlYrs/uU1mwVT627w1uYEgM=;
-	b=qBOJ42qJBcOIdLMeDcfBXEBXl88LhZld9myo9WBPqkplr3IYmLBpKGERVY0nxUrqGPT/
-	 7znKk8oo0+jThkz/YWsch2okqHLNQAHQ2MILGIkUKjJiMemkyjq1WjPeQYhCoTDouDegi
-	 NL+Q997WReuGtKxcmvW96MEZ9Mohd+xM77x5+oL5IXswDwYpDJRFnzQqTjfRqlJ2kg7B2
-	 BTjtL+ZlY+peLg9HqVBLl1iOs+cvjsJM/u6f5Vaxgioabx4RoIQSiBtKCy5pqCtGyQp8r
-	 MVK8SXORINana0Euq9INREJMjUhixXszSyKqOcGfgx9HzJ3VEsnSmKoy2WBJY5CSZog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798893705;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=i831TeGxcb1k4JdV0rFE+8vekDmwCkg2Wdt9+XJwj5s=;
+	b=Jy/KEO4WF5nc0Sl1YkrSRBYTv9GuSHZFyPAgads/1Hz1r6rvs2EXKNImWPbviShYYcjQ
+	 +zp1sMPifI2N7f1SEDbXQok4AKzj7M6qI8q8BjVRV1WVOV5nt9is0qvCAJkIE2kxzmTKr
+	 H0CBcisdUbtSYfQawmfLekpsjsg6WtrjzTHhtp8F3FO1StK9eYy85ql4Xr4fu1ji4f3pZ
+	 +6w5aTa0BUsotYmtr1hHo1KOqo8z2c6kNnib/IhrVV6Se1VYJZxrFQWmEr3fQguyqX+sz
+	 +VsuJlJfe9JroyjKiF+nKdVaoV2QgAkwi/uwfmb7uWKYvQX1osK3sZrqXzQ0VcJYd6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=StcVEMRN;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=cuc.edu.cn;
+	spf=pass smtp.mailfrom=cuc.edu.cn;
+	dkim=pass header.d=cuc.edu.cn header.i=@cuc.edu.cn header.a=rsa-sha256 header.s=default header.b="EVMl4/Wk";
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D18606A31F
-	for <gfs2@lists.linux.dev>; Sat,  2 Jan 2027 11:33:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73D18606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E2C6606A68D
+	for <gfs2@lists.linux.dev>; Sat,  2 Jan 2027 12:41:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E2C6606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cuc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cuc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=StcVEMRN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798889587;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=X5JqAEHhlVDjqlVfpNJaTlYrs/uU1mwVT627w1uYEgM=;
-	b=StcVEMRN22xBLjcaeyPLUYWFdPslm7vkz0yPpLEBJe6xjVWCGiMu530XZJHBohgv5uOuwd
-	0+tykBB2iSlwv6UkEpowWJoIgsul3hSr9i1GId9/hKN8fLIj2MJ0W98q7YSCiTMPFy89rF
-	ve+lmx3kXRKX839NSn9DE2/KGUaCCqw=
-Received: from mail-lf1-f71.google.com (mail-lf1-f71.google.com
- [209.85.167.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-127-JtUTmdmXNvmp5TRyp_djVQ-1; Sat, 2 Jan 2027 11:33:06 +0000
-X-MC-Unique: JtUTmdmXNvmp5TRyp_djVQ-1
-X-Mimecast-MFC-AGG-ID: JtUTmdmXNvmp5TRyp_djVQ_1798889585
-Received: by mail-lf1-f71.google.com with SMTP id 2adb3069b0e04-5c585381dc4so2817108e87.3
-        for <gfs2@lists.linux.dev>; Sat, 02 Jan 2027 03:33:05 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798889584; x=1799494384;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=X5JqAEHhlVDjqlVfpNJaTlYrs/uU1mwVT627w1uYEgM=;
-        b=cB5ENaUiAMiEUUSX4E1ohnGTAofStVjIHJOlNmXKzRF/DqqwlSXmk/s8TcGZPLikb+
-         Xvsts2VsDfnYWXOSWblp627JCMjrIrpe1Zdd9XEn2Igbly3O4TtTL/uEzyyRR+dVvlxU
-         0/P9bKomUydJzLSV2EXZoKQIY1GMQy6GICF5lPnePov39n6AtuLiQaaMl/RicoN3rkl+
-         JQOuv1hVQF2FgdN2voMqS3IZVXV255Qt47M3cL/Nz3mTVRnaFhDXCIPS2w5Bm7QQfy7Z
-         7Mj2X7nlfO83QZ9IfDS1jVpW/lHBdSHGidWvBacCZbtt/KjbPCrdziqvd0V3bURdkr/W
-         pzeg==
-X-Gm-Message-State: AB4q+uE7HcUo5YgMbZYJMinoB8aN+NvwE9SGa1IjlF6uvqhRij5ZtQDC
-	JfQSXkgZYUbJ7SLYdGvssospO1v7PBVBmT5vZx7HOgRAHtNQcumvg0RKZt9sudQtK1IaP6xlndE
-	xXs5ZBInLrbkDY3uRRrPnCc2rhuhnmsmTfvSQy187UDf/qIg6S+uQoGiUk8j/sQEAT1YLZhg545
-	LVhofMoIhaH7TrbmqKQ4z6nOiovyXu82D9I5MRGA==
-X-Gm-Gg: AZFdTZeabn81p5DLWcSnPRjYT7J4u40YskxlPBPw0ytltcjR9m4qXXjaf64coLvxGsn
-	bWy5G4aaAt3Y+0vsfuwKg+Gs3SXiz3wrC2vIlGYMSHHBT0k96T4uBG8xqMwWADe3BznjFXLwgCV
-	2SgBt09TlkC3/8SQTXD/YbF/fViSZ8YN9ZjlRT6Hhz8Hc90QQWvTsNUywfgZfcxs6f9IYocVVWV
-	TRZUHeTdsxc0mS2rT9TRKlCPyPZxSDQl+AZAmcRxzTN4dZPfTEvBHbnhY3d2kPM/8JPxn3OY4TF
-	jp/fMiJZGPqZV/z1
-X-Received: by 2002:a05:6512:684:b0:5c7:801d:8ff0 with SMTP id 2adb3069b0e04-5c7801d90dfmr883057e87.1.1798889584387;
-        Sat, 02 Jan 2027 03:33:04 -0800 (PST)
-X-Received: by 2002:a05:6512:684:b0:5c7:801d:8ff0 with SMTP id
- 2adb3069b0e04-5c7801d90dfmr883050e87.1.1798889583990; Sat, 02 Jan 2027
- 03:33:03 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=cuc.edu.cn header.i=@cuc.edu.cn header.a=rsa-sha256 header.s=default header.b=EVMl4/Wk
+Received: from zyh-syzfuzzing.b903.lab (unknown [36.112.162.225])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 730112630;
+	Sat, 2 Jan 2027 20:41:32 +0800 (GMT+08:00)
+From: Yihuai Zhang <ptilopsis@cuc.edu.cn>
+To: Alexander Aring <aahringo@redhat.com>,
+	David Teigland <teigland@redhat.com>
+Cc: gfs2@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Yihuai Zhang <ptilopsis@cuc.edu.cn>
+Subject: [PATCH] dlm: validate 64-bit request size in compat device_write()
+Date: Sat,  2 Jan 2027 12:41:32 +0000
+Message-Id: <20270102124132.1392248-1-ptilopsis@cuc.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -88,80 +55,82 @@ List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261230142205.647388-1-xyangxi5@gmail.com>
-In-Reply-To: <20261230142205.647388-1-xyangxi5@gmail.com>
-From: Andreas Gruenbacher <agruenba@redhat.com>
-Date: Sat, 2 Jan 2027 12:32:52 +0100
-X-Gm-Features: Aa3M54r2jC01vKR2EjV2pDF7IgkJVIeO74RjPK3lkRSrh65o4pf2nNU9M3q9V5o
-Message-ID: <CAHc6FU7s81NLpQLjGdPX-evkyjkithQxzHo4Sc9FG4gvKccxjg@mail.gmail.com>
-Subject: Re: [PATCH] gfs2: Fix invalid private_data access in glockfd
-To: Yangxi Xiang <xyangxi5@gmail.com>
-Cc: gfs2@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: rvAJnKykDIHaibH-m9zTmOtUZbE5ePs8cV7Bnx0yaks_1798889585
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2d66b660403a2kunm7b31040ce37ea
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTktOVh9LHR9LS04ZGU1LHlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlITVVKSklVSk1JVUlJTllXWRYaDxIVHRRZQVlPS0hVSktISk
+	5MTlVKS0tVSkJLS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=EVMl4/Wk2sEqHMHDkK8N0sDD6ZFpRJNh7gC2YZD5QZgOJP2BVbceH9id/eDTK4mH4S5QlLAInOcbPgLNKwGHRSIzz0D63g2vQNpo7mDMD/7wB6t5j9yGgagAe4OTV1Zrqf+RZqXupICaz9yiMErR4tjJEiO5kdynFFpfNRbKpuA=; s=default; c=relaxed/relaxed; d=cuc.edu.cn; v=1;
+	bh=i831TeGxcb1k4JdV0rFE+8vekDmwCkg2Wdt9+XJwj5s=;
+	h=date:mime-version:subject:message-id:from;
 
-On Wed, 30 Dec 2026 at 15:22, Yangxi Xiang <xyangxi5@gmail.com> wrote:
-> gfs2_glockfd_next_file() matches any open file on the GFS2 superblock,
-> including O_PATH files, FIFOs, and device nodes. For those files,
-> file->private_data is NULL or does not point to a struct gfs2_file,
-> which can cause an oops in gfs2_glockfd_seq_show_flock():
->
->   BUG: KASAN: null-ptr-deref in gfs2_glockfd_seq_show+0xf8/0x1c0 [gfs2]
->   Read of size 8 at addr 0000000000000098 by task repro/73
->   Call Trace:
->    <TASK>
->    dump_stack_lvl+0x66/0xa0
->    kasan_report+0xe4/0x120
->    gfs2_glockfd_seq_show+0xf8/0x1c0 [gfs2]
->    seq_read_iter+0x29d/0x790
->    seq_read+0x20a/0x280
->    full_proxy_read+0x9e/0xd0
->    vfs_read+0x141/0x570
->    ksys_read+0xd2/0x170
->    do_syscall_64+0x10b/0x5f0
->    entry_SYSCALL_64_after_hwframe+0x77/0x7f
->    </TASK>
->
-> Check file->f_op before accessing file->private_data in
-> gfs2_glockfd_seq_show_flock().
->
-> Fixes: 56535dc695f8 ("gfs2: Add flocks to glockfd debugfs file")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
-> ---
->  fs/gfs2/glock.c | 11 +++++++++--
->  1 file changed, 9 insertions(+), 2 deletions(-)
->
-> diff --git a/fs/gfs2/glock.c b/fs/gfs2/glock.c
-> index d22a088..eb44110 100644
-> --- a/fs/gfs2/glock.c
-> +++ b/fs/gfs2/glock.c
-> @@ -2584,10 +2584,17 @@ static void gfs2_glockfd_seq_stop(struct seq_file *seq, void *iter_ptr)
->  static void gfs2_glockfd_seq_show_flock(struct seq_file *seq,
->                                         struct gfs2_glockfd_iter *i)
->  {
-> -       struct gfs2_file *fp = i->file->private_data;
-> -       struct gfs2_holder *fl_gh = &fp->f_fl_gh;
-> +       struct gfs2_file *fp;
-> +       struct gfs2_holder *fl_gh;
->         struct lm_lockname gl_name = { .ln_type = LM_TYPE_RESERVED };
->
-> +       if (i->file->f_op != &gfs2_file_fops &&
-> +           i->file->f_op != &gfs2_dir_fops)
-> +               return;
-> +
-> +       fp = i->file->private_data;
-> +       fl_gh = &fp->f_fl_gh;
-> +
->         if (!READ_ONCE(fl_gh->gh_gl))
->                 return;
->
-> --
-> 2.34.1
->
+On 64-bit kernels with CONFIG_COMPAT enabled, device_write() initially
+only checks count < sizeof(struct dlm_write_request32) (104 bytes)
+before calling memdup_user_nul(buf, count) because kbuf->is64bit is not
+yet known.
 
-Applied, thanks.
+After copying kbuf from userspace, when kbuf->is64bit is non-zero,
+device_write() takes the else branch without verifying that count is at
+least sizeof(struct dlm_write_request) (120 bytes). A write of 104 to
+119 bytes with is64bit != 0 therefore passes a short kmalloc-128 buffer
+as a full 64-bit struct dlm_write_request.
 
-Andreas
+Conversion requests (DLM_LKF_CONVERT) and unlock requests
+(DLM_USER_UNLOCK) bypass the namelen > name_payload check added by
+commit 953753f8ae9b ("dlm: validate userspace lock resource name
+length") and read kbuf->i.lock.lvb (offset 88..120) past the end of
+kbuf, triggering a KASAN slab-out-of-bounds read of up to 15 bytes in
+dlm_user_convert() or dlm_user_unlock().
+
+Reject requests with kbuf->is64bit != 0 and count < sizeof(*kbuf) with
+-EINVAL, matching the !CONFIG_COMPAT entry check while preserving valid
+32-bit compat requests.
+
+Fixes: 597d0cae0f99 ("[DLM] dlm: user locks")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yihuai Zhang <ptilopsis@cuc.edu.cn>
+---
+Discovered with a customized syzkaller instance on mainline 72b3a0e6557f.
+An LLM assistant was used to help draft the fix/changelog; all changes
+were manually reviewed and verified in QEMU/KVM by the author
+(reproducer available upon request):
+
+  BUG: KASAN: slab-out-of-bounds in dlm_user_convert+0x1fa/0x670 fs/dlm/lock.c:5838
+  Read of size 32 at addr ff1100002670c558 by task syz.1.69/1009
+  Call Trace:
+   <TASK>
+   __asan_memcpy+0x24/0x60 mm/kasan/shadow.c:105
+   dlm_user_convert+0x1fa/0x670 fs/dlm/lock.c:5838
+   device_user_lock fs/dlm/user.c:278 [inline]
+   device_write+0x17db/0x1f90 fs/dlm/user.c:591
+   </TASK>
+  Allocated by task 1009:
+   memdup_user_nul+0x2b/0x110 mm/util.c:303
+   device_write+0xc0/0x1f90 fs/dlm/user.c:524
+  The buggy address is located 88 bytes inside of
+   allocated 107-byte region [ff1100002670c500, ff1100002670c56b)
+
+ fs/dlm/user.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/fs/dlm/user.c b/fs/dlm/user.c
+index 0b0a7e1bd109..d7a1541e3979 100644
+--- a/fs/dlm/user.c
++++ b/fs/dlm/user.c
+@@ -564,6 +564,10 @@ static ssize_t device_write(struct file *file, const char __user *buf,
+ 		compat_input(kbuf, k32buf, namelen);
+ 		kfree(k32buf);
+ 	} else {
++		if (count < sizeof(*kbuf)) {
++			error = -EINVAL;
++			goto out_free;
++		}
+ 		if (count > sizeof(*kbuf))
+ 			name_payload = count - sizeof(*kbuf);
+ 	}
+-- 
+2.34.1
+
