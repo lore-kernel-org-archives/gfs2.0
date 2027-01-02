@@ -1,57 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798829047;
-	b=SXAS3LGq+6EFLPI5brt6FxoCZ0OIHwDWY+tRsFcOiXlGkPh+s0627uO2uJlzV+xJdKs8
-	 yVhsfNt4+DM8EoY+Qgh+/jD94mZKl+7GQwwCJonS0SpxvJmRmezq7uBDDePgQpvW5Vknt
-	 +TlJtlJ/O9zgrsBFyfOg8zCkzKlNt8YFEJiATpwL67/l1jrUhnMEOJmTD/wgYKbrgPrQC
-	 uO33FkHR2OJxHpudt9K2vlvpeyddZNKpuxDwlb49yKDdEJoIKL4Zh1whRLFgS2TJzXMxa
-	 dialwvU4q6gHWKyOmXuAI7/sV6sJuHctPfcWCJqDVGognsSL5xYEdDluJNFZPhKYUuQ==
+	t=1798886164;
+	b=KejapEfwbofhRbtyz6JJ7LNLdeiWBO7MTIrJs5El1Su2j0uVZvbWX2v1EGNKvGwWh8zh
+	 Hjg608nL2W5R01nqn9gz4KRLV0jyCgvQS3xDtbC2NVxBZOlFgJGuQTcxXOOu+yM6iiUTS
+	 7nFeXPOyeKCQbeeYP3O5v3Sr3ZfoZIp7tIDGlDJdwkkCKcIZjrPy9H/RjLdjOz70HSK+l
+	 u4C1bHtqpoxvJiSdg2EuOC2SqPfRirwGhP90+6xag+DXBjXLuXtmTO3ctEFe4cOD8xL3e
+	 N5RPlN4hc7CIx9htDe/Q8xgOtnJov2KX7w9/XhOrxBj4sPrG9tGI90ZY9oSk51NAIQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798829047;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=VXj1gzKN+TpLZ9KKh40hKS90iLF6HVguCkaH+wG0V+o=;
-	b=JdTqGAN48JFQ+V8omZTLxyjZt7AmT7oXkz3oF6V5Dvnk7vkr3byaG/wfkJXHQjDhs9eI
-	 IxP64rkEY5nvwOcgzZLxsD6dtSMnNVwmdGSXk/tsz3ixlZinMSjVMCvqqOnERH3KVzaGA
-	 0b05Weg1Fe7ZG/rvle5+cwbaECFimQqbwyWm8Nml2UuoJZH2C/vQD4egMb83Qtior14yY
-	 MXFLicuTmB+JUs+kQh66digD4aetpLJ4sbnrDPao5riOwyyi15sNcxy5o90cy0udBmzML
-	 YzbbxcjVymyLmJZEN1wSxnciArMlCFMwhIgF0VTGcswPs8OULYzN7jY+ix1D9mMVb+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798886164;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Type;
+	bh=m88evznYz/yvBvvjvBEZ6i5JyU7sTbLWl4vW2LWqVvU=;
+	b=B+iH2m5xKScw88wNXzbQPR9VTn5oJnrmXtMt+5cJtk9LahI2OGitp2pdxxBcVo4XYNh3
+	 flEHpOVOQqcNDILQt/cDk45Y5YKjFKiYOWuJO/xU+V1W7pBjnjKn3KafBxw6o2v91RiCG
+	 S6728dwgpbRRHUGCtI0pdra6YE+5GACz6/IRHcdeEmm8P9huenu/j1rCRJeRiJkBgz+LD
+	 kGcmPf1zuYjtmOZ6OeNlwYGfTYmR5CO/he4Pt7/KmEqwk4y0bRW7HGUbyKaa/yglrtOU3
+	 SjhgZUT/fpXZBR8QlOwRtdWpcJm4+y6WM9/2JSHXUdBImUbvhZ+LltqeiOfg3Mfrrjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=juwou7D6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Tgl8pTuL;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B0B2606A6A3
-	for <gfs2@lists.linux.dev>; Fri,  1 Jan 2027 18:44:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 470B5606A683
+	for <gfs2@lists.linux.dev>; Sat,  2 Jan 2027 10:36:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 470B5606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=juwou7D6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C5471F000D4;
-	Fri,  1 Jan 2027 18:44:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798829046;
-	bh=VXj1gzKN+TpLZ9KKh40hKS90iLF6HVguCkaH+wG0V+o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=juwou7D6dQsjOxjdrc+qCOfx7xG7St4FLrahxmW9v7O3UUzCwU1teLNz7IcxoqOY9
-	 NTSQG/l7QGyrfcf1jT9IpMGRpjrpnBXFw8TGuPLD9zKm75gk7C833fB3uXJHIiwAu/
-	 Jg691Ege2tpGkSg+yGLuL8+ABIYgGMgI3PVfBYRDGeugfSNkv920SnwzOzuQuhKigj
-	 MCQx0bjHsoZ7uz++d+ehNH2BqOy69en49DUP5b74FFrKrS/9NPrxHRHXwOJJhqiSOg
-	 8cr+IyGkLrIgL48jspTt4IZZ2AUheMiPkkGSC79+HOsHHOtVeIgtU+PTY6VJXheQhI
-	 0PzyQQfgOn04g==
-Message-ID: <sashiko-outbox-294918@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] gfs2: check buffer status after waiting in
- gfs2_meta_ra()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QWRyacOhbiBHYXJjw61hIENhc2Fkbw==?= <adriangarciacasado42@gmail.com>, agruenba@redhat.com
-Cc: gfs2@lists.linux.dev, cucdylandeng@gmail.com, aisec@cuc.edu.cn
-In-Reply-To: <20270101181755.515322-1-adriangarciacasado42@gmail.com>
-References: <20261224080916.3325498-1-cucdylandeng@gmail.com>
- <20270101181755.515322-1-adriangarciacasado42@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Tgl8pTuL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798886163;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=m88evznYz/yvBvvjvBEZ6i5JyU7sTbLWl4vW2LWqVvU=;
+	b=Tgl8pTuLILz1L1dM0T9c5aoVpJsFTIerd024kS3ty6HkjShkGFPgVVnCoHAWrk2VIt3zrQ
+	nk8Hmnw6P5Jkt4ChFegjdxcmL2WWIxC0tqcL4Myjbvo3h3z9A4Bn641oFfHNhloo992Ra9
+	bLXRCW2ojRGtD0Xt/hKlJI/q+0YeHMA=
+Received: from mail-lj1-f198.google.com (mail-lj1-f198.google.com
+ [209.85.208.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-529-_9kJLtBHOfyjUL3N5angag-1; Sat, 2 Jan 2027 10:36:01 +0000
+X-MC-Unique: _9kJLtBHOfyjUL3N5angag-1
+X-Mimecast-MFC-AGG-ID: _9kJLtBHOfyjUL3N5angag_1798886160
+Received: by mail-lj1-f198.google.com with SMTP id 38308e7fff4ca-3cdd8d67113so6545391fa.3
+        for <gfs2@lists.linux.dev>; Sat, 02 Jan 2027 02:36:01 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798886160; x=1799490960;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=m88evznYz/yvBvvjvBEZ6i5JyU7sTbLWl4vW2LWqVvU=;
+        b=Dz7PwIxtb1Mc2DWzopzgxx3R5a4eiBVA7dFtiOKuc787x2LHh5UD3qN6UhsvqNqF2I
+         E6wAkqMcE2NqQD5l7Rpmu6VakFoI4GsS6wPrprEHH6IvJyysgDoZANSVlTmxIOjxesAV
+         eKYseMzKhvAniJPghzn51WIXvi0JUvcCaR8OXE4oPyRMnxc2PQ+jY9Eb5uTfeK1GaKJL
+         cbrnmE8rUAA96B5OJ5gjlV4v4gEE5pJfpFrocRd9niOZmj4Vxb6AL8lOmmzpACr/C+BW
+         IPSXIigRRgiL/AEIact6BqRdtyMlEjSx3NSetomZLL7k8m52A7OYsXN+e+Z1saEnERbO
+         +f0A==
+X-Gm-Message-State: AB4q+uGWqzozGZwMpxvSna0nNypPGR+Rn84QTPhdv6qgDYbCSoaK6JCy
+	vdDlYPO2NcjOpLInmIx+nETnXMPtpKfJT1l/iSCnM5ErkAC70pDRCCjGkEuwKqpHGnQSSUhpqeg
+	FwhuMvXh1zED6yBC2MO5271gBtnT1KRRmzeeCllcXq0LJALPVAIu+Ky5X6kLHJcKh7MPHb7ztCc
+	2+VnCgCI22LLN0htMtnB82ygu5ssb98g==
+X-Gm-Gg: AZFdTZfIABh/np+S+9pouWtHw8MTAXpHm0W0pRAkDq52tmi8v8KLOqIsv5+xGtldJKI
+	yGbswSGadevb6nbgFJeaO3gT3j1Xs4/wkdN81jShVJgLBrovyFM5ISlKzhtuiS5x82+iYY184ng
+	4AgA9w/cFcifM1/TjE2i5FZQF/M2pQeqD1+2YS+7pbnOuWWeyv8K9mRUEAMhnArDdwaSDFXPvXE
+	B6GZka2nLByRS0yvA26EAfOzQ3Mh7PUItlc0ODgB1oye0Jmwpjzjir+GdDwyr5WhLQhVYZw2Wxt
+	2p5swwLzZ2Aprd63
+X-Received: by 2002:ac2:4e09:0:b0:5c5:ccbe:3070 with SMTP id 2adb3069b0e04-5c5ccbe330cmr6742289e87.11.1798886160149;
+        Sat, 02 Jan 2027 02:36:00 -0800 (PST)
+X-Received: by 2002:ac2:4e09:0:b0:5c5:ccbe:3070 with SMTP id
+ 2adb3069b0e04-5c5ccbe330cmr6742284e87.11.1798886159787; Sat, 02 Jan 2027
+ 02:35:59 -0800 (PST)
 X-Mailing-List: gfs2@lists.linux.dev
 List-Id: <gfs2.lists.linux.dev>
 List-Post: <mailto:gfs2@lists.linux.dev>
@@ -61,128 +88,77 @@ List-Unsubscribe: <mailto:gfs2+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:gfs2+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 18:44:06 +0000
+References: <20261228171513.467827-1-sashal@kernel.org>
+In-Reply-To: <20261228171513.467827-1-sashal@kernel.org>
+From: Andreas Gruenbacher <agruenba@redhat.com>
+Date: Sat, 2 Jan 2027 11:35:48 +0100
+X-Gm-Features: Aa3M54oiIfXkOIfgN-Wcwrbzlkl8fmDZBFVZRVpSs2Ra5sKGF5hEO93qETx1MUI
+Message-ID: <CAHc6FU6sQbNA+bOgj_kesy2ciTeNx4gvAS4_YgAB_2iNW0TTTg@mail.gmail.com>
+Subject: Re: [PATCH 1/2] gfs2: limit the fallocate chunk by the journal size
+To: Sasha Levin <sashal@kernel.org>
+Cc: gfs2@lists.linux.dev, Benjamin Marzinski <bmarzins@redhat.com>, 
+	David Teigland <teigland@redhat.com>, Steven Whitehouse <swhiteho@redhat.com>, stable@vger.kernel.org
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: G7Lo9N1Ay03c5EZf1PVUXONZLwCgIM5Bj14_sjnR3bw_1798886160
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] gfs2: gfs2_dir_read_data() swallows -EIO when copied > 0
-- [Medium] gfs2: gfs2_quota_init() fail path triggers gfs2_qd_dispose()
-  assertions
-- [Low] gfs2: missing Fixes tag for unchecked wait_on_buffer() in
-  gfs2_meta_ra()
---
-
-commit a1a9e67c06fe800b15c1932483c2c1b25b9c3dd6
-Author: Adri=C3=A1n Garc=C3=ADa Casado <adriangarciacasado42@gmail.com>
-
-> gfs2: check buffer status after waiting in gfs2_meta_ra()
+On Mon, 28 Dec 2026 at 18:15, Sasha Levin <sashal@kernel.org> wrote:
+> On a filesystem with small blocks, a small journal and large resource
+> groups, fallocate() of a large range fails with -EINVAL and
 >
-> gfs2_meta_ra() waits for the first buffer in the extent via
-> wait_on_buffer(first_bh) and returns it unconditionally without
-> checking whether the read succeeded or whether the filesystem has
-> been withdrawn.
+>   warning: assertion "tr->tr_reserved <= sdp->sd_jdesc->jd_blocks" failed
 >
-> After a failed read I/O (such as reading past end of device on a
-> loop device), callers receive a non-uptodate buffer_head containing
-> stale or uninitialized data. In gfs2_quota_init(), this leads to
-> mark_buffer_dirty() being called on a non-uptodate buffer (triggering
-> WARN_ON_ONCE(!buffer_uptodate(bh)) in fs/buffer.c) and stale quota
-> entries triggering the !qd->qd_change assertion in gfs2_qd_dispose().
+> A range just below that size is worse: the call never returns. The task
+> loops in __gfs2_log_reserve(), cannot be killed and keeps the inode
+> glock, and gfs2_logd spins on a CPU. With 1 KiB blocks, an 8 MiB journal
+> and 2 GiB resource groups this starts at about 900 MiB.
 >
-> Check gfs2_withdrawn(sdp) before reading and replace
-> wait_on_buffer(first_bh) with gfs2_meta_wait(sdp, first_bh),
-> matching gfs2_meta_read()'s error handling (calling gfs2_io_error_bh()
-> only when a transaction is active and TR_TOUCHED). On failure, drop
-> the buffer reference with brelse() and return NULL.
+> __gfs2_fallocate() allocates a chunk of up to half of the largest
+> resource group in one transaction. That transaction reserves log space
+> for the indirect blocks of the chunk and, for a jdata inode, for its
+> data blocks, and nothing relates their number to the size of the
+> journal.
 >
-> gfs2_quota_init() already sets error =3D -EIO and checks if (!bh).
-> Update the other two callers to handle a NULL return properly:
-> - gfs2_dir_read_data(): set error =3D -EIO and jump to fail to avoid
->   dereferencing a NULL bh in gfs2_metatype_check().
-> - gfs2_replay_read_block(): return -EIO when !*bh (and return 0
->   otherwise); all callers already propagate non-zero errors.
+> Limit a chunk so that these blocks come to about sd_log_thresh1, two
+> fifths of the journal. That leaves room for the bitmap blocks of the
+> resource group, which are part of the transaction as well.
 >
-> Reported-by: Yifan Deng <cucdylandeng@gmail.com>
-> Closes: https://lore.kernel.org/gfs2/20261224080916.3325498-1-cucdylanden=
-g@gmail.com/
-> Signed-off-by: Adri=C3=A1n Garc=C3=ADa Casado <adriangarciacasado42@gmail=
-.com>
+> Found while analysing a report from slockdep, a static lock-order checker.
+>
+> Fixes: 3921120e757f ("GFS2: fallocate support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> ---
+>  fs/gfs2/file.c | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+>
+> diff --git a/fs/gfs2/file.c b/fs/gfs2/file.c
+> index 3798ac4bce6f4..4c8971349ba85 100644
+> --- a/fs/gfs2/file.c
+> +++ b/fs/gfs2/file.c
+> @@ -1286,6 +1286,16 @@ static long __gfs2_fallocate(struct file *file, int mode, loff_t offset, loff_t
+>         bytes = sdp->sd_max_rg_data * sdp->sd_sb.sb_bsize / 2;
+>         if (!bytes)
+>                 bytes = UINT_MAX;
+> +       /*
+> +        * A chunk is allocated in a single transaction, which reserves log
+> +        * space for the indirect blocks of the chunk and, for a jdata inode,
+> +        * for its data blocks.  Limit the chunk so that the transaction fits
+> +        * into the journal.
+> +        */
+> +       max_blks = atomic_read(&sdp->sd_log_thresh1);
+> +       if (!gfs2_is_jdata(ip))
+> +               max_blks *= sdp->sd_inptrs;
+> +       bytes = min(bytes, max_blks << sdp->sd_sb.sb_bsize_shift);
+>         bytes &= bsize_mask;
+>         if (bytes == 0)
+>                 bytes = sdp->sd_sb.sb_bsize;
+>
+> base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+> --
+> 2.53.0
 
-[Severity: Low]
-This fixes the unchecked wait_on_buffer() return in gfs2_meta_ra()
-introduced when it was changed to return struct buffer_head *.  Should
-this include:
+Applied, thanks.
 
-  Fixes: 7276b3b0c771 ("[GFS2] Tidy up meta_io code")
-
-> diff --git a/fs/gfs2/dir.c b/fs/gfs2/dir.c
-> index 89a52b07a0460..553b33dcc584f 100644
-> --- a/fs/gfs2/dir.c
-> +++ b/fs/gfs2/dir.c
-> @@ -305,6 +305,10 @@ static int gfs2_dir_read_data(struct gfs2_inode *ip,=
- __be64 *buf,
->  				goto fail;
->  			BUG_ON(extlen < 1);
->  			bh =3D gfs2_meta_ra(gl, dblock, extlen);
-> +			if (!bh) {
-> +				error =3D -EIO;
-> +				goto fail;
-> +			}
->  		} else {
->  			error =3D gfs2_meta_read(gl, dblock, DIO_WAIT, 0, &bh);
->  			if (error)
-
-[Severity: Medium]
-Does goto fail swallow -EIO when gfs2_meta_ra() fails on a non-first
-extent?
-
-The fail label returns (copied) ? copied : error, so once any earlier
-extent has been copied, error is discarded and a short positive byte
-count is returned.
-
-The sole caller, gfs2_dir_get_hash_table(), allocates hc uninitialized
-and only checks ret < 0, caching the uninitialized tail in
-ip->i_hash_cache.  Later directory operations treat those bytes as disk
-block numbers, and dir_double_exhash() writes them out to disk.
-
-> diff --git a/fs/gfs2/meta_io.c b/fs/gfs2/meta_io.c
-> index 63591a4be10a0..faa6a2d13b3dc 100644
-> --- a/fs/gfs2/meta_io.c
-> +++ b/fs/gfs2/meta_io.c
-
-[ ... ]
-
-> @@ -510,7 +513,10 @@ struct buffer_head *gfs2_meta_ra(struct gfs2_glock *=
-gl, u64 dblock, u32 extlen)
->  			goto out;
->  	}
-> =20
-> -	wait_on_buffer(first_bh);
-> +	if (unlikely(gfs2_meta_wait(sdp, first_bh))) {
-> +		brelse(first_bh);
-> +		return NULL;
-> +	}
->  out:
->  	return first_bh;
->  }
-
-[Severity: Medium]
-Can returning NULL here without withdrawing sdp trigger the assertions
-in gfs2_qd_dispose() during gfs2_quota_init()?
-
-gfs2_quota_init() runs from gfs2_make_fs_rw() with current->journal_info
-as NULL, so gfs2_meta_wait() skips gfs2_io_error_bh() and returns -EIO
-without withdrawing sdp.
-
-On a read error in a later block of sd_qc_inode after earlier blocks
-populated sdp->sd_quota_list, gfs2_quota_init() jumps directly to fail
-and runs gfs2_quota_cleanup() -> gfs2_qd_dispose(), bypassing the
-withdraw in gfs2_metatype_check().
-
-Because gfs2_withdrawn(sdp) is still false, gfs2_qd_dispose() hits
-gfs2_assert_warn() on !qd->qd_change and !qd->qd_slot_ref, dumping a
-stack trace or panicking under debug or errors=3Dpanic mount options.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101181755.5153=
-22-1-adriangarciacasado42@gmail.com?part=3D1
+Andreas
